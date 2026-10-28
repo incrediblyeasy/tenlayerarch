@@ -1,0 +1,32 @@
+{
+  "phase": "Borrowed methods, amendment 1: comparison at matched false-alarm rates (from 'BORROWED_METHODS_PLAN (1).md'). Written 2026-10-28 before any matched-rate run; the first validation run (results/v6_val.json, standard calibration at 0.5 FA/h) was already under way and is kept as the 'standard calibration' table.",
+  "question": "Which detector genuinely catches spoofing, and how fast, at the same false-alarm level, on the same sessions. Methods are judged by outcome, not design.",
+  "matching_rule": "For every method the alarm threshold is set on a fresh clean 'matching' set (sim_b6_match, 83.3 clean hours, 20.8 per aircraft type) as the lowest threshold whose clean false-alarm rate has a 95% upper bound (Poisson, from the event count) of at most 1.0 per hour. The false-alarm rate is then re-measured on a second fresh clean set (sim_b6_verify, 41.7 hours) to show it is held. Both sets are used for nothing else. The Poisson bound ignores that alarms cluster in sessions; the verification set shows whether the rate holds.",
+  "curves": "Each method's threshold is swept over 12 values chosen so that the matching-set false-alarm rate runs from about 0.05 to 5 per hour; at each, detection and median and p90 delay are measured on the attacked validation sessions (sim_b6_val validation split and sim_b6_weakval). X3's three thresholds are scaled together by a factor alpha from a geometric grid around its X3b point (the cascade's Kalman gating depends on the decisions, so each alpha reruns the cascade). The curves are reported for every method so no method wins only by alarming more often.",
+  "groups": {
+    "full_inputs (GNSS plus IMU plus barometer)": [
+      "R0 (old primary)",
+      "B0",
+      "B1",
+      "B2",
+      "B3",
+      "G1 (XGBoost, the 20 features)",
+      "X1",
+      "X2",
+      "X3"
+    ],
+    "gnss_only_inputs": [
+      "N1 (LightGBM, receiver features)",
+      "G1g (XGBoost on the same receiver features, Gormus-style)"
+    ],
+    "rule": "both groups appear in the same tables with the input set labelled; a method that cannot run on an input is reported as not applicable, never as zero. All sessions carry IMU data, so the GNSS-only methods simply do not use it."
+  },
+  "new_method": "G1g: XGBoost with the M1_xgboost settings on the receiver-only columns (the N1 columns), persistence 5; added so the Gormus family is also compared on GNSS-only input.",
+  "new_datasets": {
+    "sim_b6_match": "python -m ten_layer_detector.world_v4 --quiet-json configs/sim_v5.json --seed 88000 --n-clean 1500 --n-per-attack 0",
+    "sim_b6_verify": "--seed 89000 --n-clean 750 --n-per-attack 0"
+  },
+  "extra_metrics": "delay (median and p90) per attack type for every method at the matched rate; detection by attack type; per aircraft type false-alarm rate on the verification set.",
+  "decision_rule_unchanged": "The improvement rule for B1-B3 against B0 (validation, section 5 of the plan) is applied at the matched rate as well as at the standard calibration; a variant is carried to test only if it passes at the matched rate. Claims of one method beating another need the matched-rate numbers.",
+  "labels": "all results simulated"
+}
