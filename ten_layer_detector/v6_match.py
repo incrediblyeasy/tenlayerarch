@@ -122,7 +122,7 @@ def run():
         return n
 
     ms = [s for s, _ in match.items]
-    alphas = np.geomspace(0.3, 3.0, 80)
+    alphas = np.geomspace(0.3, 30.0, 140)  # widened from 3.0 after the validation run showed X3 could not reach the budget on the quantile grid
     ev = {float(a): events(m_stats, ms, a) for a in alphas}
     ok = [a for a, e in ev.items() if e <= ev_cap]
     a_star = min(ok) if ok else float(alphas[-1])

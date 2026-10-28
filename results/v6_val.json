@@ -1,0 +1,1646 @@
+{
+  "variants": {
+    "R0_old": {
+      "val": {
+        "fa_per_platform": {
+          "multirotor_hover": {
+            "events": 0,
+            "hours": 4.402777777777871,
+            "rate": 0.0,
+            "upper95": 0.8378527466757026
+          },
+          "multirotor_maneuver": {
+            "events": 0,
+            "hours": 4.083333333333417,
+            "rate": 0.0,
+            "upper95": 0.9033990499870677
+          },
+          "fixed_wing": {
+            "events": 7,
+            "hours": 3.9722222222223036,
+            "rate": 1.762237762237726,
+            "upper95": 3.630883307841083
+          },
+          "large_slow": {
+            "events": 2,
+            "hours": 4.208333333333421,
+            "rate": 0.47524752475246534,
+            "upper95": 1.716757465597737
+          }
+        },
+        "fa_events": 9,
+        "clean_hours": 16.666666666666707,
+        "fa_per_hour": 0.5399999999999987,
+        "fa_upper95": 1.0250882070851475,
+        "detection": 0.873015873015873,
+        "detection_ci95": [
+          0.8036548163021325,
+          0.9203042230196258
+        ],
+        "delay_median_s": 0.9462759599999995,
+        "delay_p90_s": 17.426330557999997,
+        "consistent_takeover": 0.5,
+        "n_consistent_takeover": 18,
+        "per_type": {
+          "consistent_takeover": 0.5,
+          "dynamic_takeover": 0.6666666666666666,
+          "ramp": 1.0,
+          "ramp_then_step": 0.9444444444444444,
+          "static": 1.0,
+          "step": 1.0,
+          "step_then_ramp": 1.0
+        },
+        "detection_matched": 0.8208955223880597,
+        "detection_ordinary": 0.9322033898305084
+      },
+      "weak": {
+        "fa_per_platform": {
+          "multirotor_hover": {
+            "events": 0,
+            "hours": 0.347222222222227,
+            "rate": 0.0,
+            "upper95": 10.623972827847988
+          },
+          "multirotor_maneuver": {
+            "events": 0,
+            "hours": 0.347222222222227,
+            "rate": 0.0,
+            "upper95": 10.623972827847988
+          },
+          "fixed_wing": {
+            "events": 0,
+            "hours": 0.347222222222227,
+            "rate": 0.0,
+            "upper95": 10.623972827847988
+          },
+          "large_slow": {
+            "events": 0,
+            "hours": 0.347222222222227,
+            "rate": 0.0,
+            "upper95": 10.623972827847988
+          }
+        },
+        "fa_events": 0,
+        "clean_hours": 1.3888888888889117,
+        "fa_per_hour": 0.0,
+        "fa_upper95": 2.65599320696199,
+        "detection": 0.8714285714285714,
+        "detection_ci95": [
+          0.836017607624852,
+          0.9001064538169696
+        ],
+        "delay_median_s": 0.7495178599999974,
+        "delay_p90_s": 14.957387684999999,
+        "consistent_takeover": 0.5833333333333334,
+        "n_consistent_takeover": 60,
+        "per_type": {
+          "consistent_takeover": 0.5833333333333334,
+          "dynamic_takeover": 0.6166666666666667,
+          "ramp": 0.95,
+          "ramp_then_step": 1.0,
+          "static": 1.0,
+          "step": 1.0,
+          "step_then_ramp": 0.95
+        },
+        "detection_matched": NaN,
+        "detection_ordinary": 0.8714285714285714
+      },
+      "fahold": {
+        "fa_per_platform": {
+          "multirotor_hover": {
+            "events": 2,
+            "hours": 10.41666666666693,
+            "rate": 0.19199999999999512,
+            "upper95": 0.6935700161014826
+          },
+          "multirotor_maneuver": {
+            "events": 5,
+            "hours": 10.41666666666693,
+            "rate": 0.4799999999999878,
+            "upper95": 1.120159879614948
+          },
+          "fixed_wing": {
+            "events": 7,
+            "hours": 10.41666666666693,
+            "rate": 0.6719999999999829,
+            "upper95": 1.384576834723393
+          },
+          "large_slow": {
+            "events": 8,
+            "hours": 10.41666666666693,
+            "rate": 0.7679999999999805,
+            "upper95": 1.5132661651385197
+          }
+        },
+        "fa_events": 22,
+        "clean_hours": 41.66666666666671,
+        "fa_per_hour": 0.5279999999999995,
+        "fa_upper95": 0.7993983452910048
+      },
+      "extra": {
+        "ms_per_row_scoring": 0.04923710407105648,
+        "threshold": 0.9964325237500011
+      }
+    },
+    "B0": {
+      "val": {
+        "fa_per_platform": {
+          "multirotor_hover": {
+            "events": 0,
+            "hours": 4.402777777777871,
+            "rate": 0.0,
+            "upper95": 0.8378527466757026
+          },
+          "multirotor_maneuver": {
+            "events": 0,
+            "hours": 4.083333333333417,
+            "rate": 0.0,
+            "upper95": 0.9033990499870677
+          },
+          "fixed_wing": {
+            "events": 14,
+            "hours": 3.9722222222223036,
+            "rate": 3.524475524475452,
+            "upper95": 5.913471051650793
+          },
+          "large_slow": {
+            "events": 3,
+            "hours": 4.208333333333421,
+            "rate": 0.7128712871286981,
+            "upper95": 2.0833124126119937
+          }
+        },
+        "fa_events": 17,
+        "clean_hours": 16.666666666666707,
+        "fa_per_hour": 1.0199999999999976,
+        "fa_upper95": 1.6331188089543929,
+        "detection": 0.8571428571428571,
+        "detection_ci95": [
+          0.7854653227896695,
+          0.9076869489013755
+        ],
+        "delay_median_s": 1.2840873550000005,
+        "delay_p90_s": 15.970437210999998,
+        "consistent_takeover": 0.4444444444444444,
+        "n_consistent_takeover": 18,
+        "per_type": {
+          "consistent_takeover": 0.4444444444444444,
+          "dynamic_takeover": 0.6111111111111112,
+          "ramp": 1.0,
+          "ramp_then_step": 0.9444444444444444,
+          "static": 1.0,
+          "step": 1.0,
+          "step_then_ramp": 1.0
+        },
+        "detection_matched": 0.8208955223880597,
+        "detection_ordinary": 0.8983050847457628
+      },
+      "weak": {
+        "fa_per_platform": {
+          "multirotor_hover": {
+            "events": 0,
+            "hours": 0.347222222222227,
+            "rate": 0.0,
+            "upper95": 10.623972827847988
+          },
+          "multirotor_maneuver": {
+            "events": 0,
+            "hours": 0.347222222222227,
+            "rate": 0.0,
+            "upper95": 10.623972827847988
+          },
+          "fixed_wing": {
+            "events": 0,
+            "hours": 0.347222222222227,
+            "rate": 0.0,
+            "upper95": 10.623972827847988
+          },
+          "large_slow": {
+            "events": 0,
+            "hours": 0.347222222222227,
+            "rate": 0.0,
+            "upper95": 10.623972827847988
+          }
+        },
+        "fa_events": 0,
+        "clean_hours": 1.3888888888889117,
+        "fa_per_hour": 0.0,
+        "fa_upper95": 2.65599320696199,
+        "detection": 0.8738095238095238,
+        "detection_ci95": [
+          0.8386266186800487,
+          0.9022161867453743
+        ],
+        "delay_median_s": 0.9253127699999979,
+        "delay_p90_s": 15.658699050000005,
+        "consistent_takeover": 0.55,
+        "n_consistent_takeover": 60,
+        "per_type": {
+          "consistent_takeover": 0.55,
+          "dynamic_takeover": 0.6333333333333333,
+          "ramp": 0.9666666666666667,
+          "ramp_then_step": 1.0,
+          "static": 1.0,
+          "step": 1.0,
+          "step_then_ramp": 0.9666666666666667
+        },
+        "detection_matched": NaN,
+        "detection_ordinary": 0.8738095238095238
+      },
+      "fahold": {
+        "fa_per_platform": {
+          "multirotor_hover": {
+            "events": 2,
+            "hours": 10.41666666666693,
+            "rate": 0.19199999999999512,
+            "upper95": 0.6935700161014826
+          },
+          "multirotor_maneuver": {
+            "events": 6,
+            "hours": 10.41666666666693,
+            "rate": 0.5759999999999854,
+            "upper95": 1.253709506161762
+          },
+          "fixed_wing": {
+            "events": 7,
+            "hours": 10.41666666666693,
+            "rate": 0.6719999999999829,
+            "upper95": 1.384576834723393
+          },
+          "large_slow": {
+            "events": 7,
+            "hours": 10.41666666666693,
+            "rate": 0.6719999999999829,
+            "upper95": 1.384576834723393
+          }
+        },
+        "fa_events": 22,
+        "clean_hours": 41.66666666666671,
+        "fa_per_hour": 0.5279999999999995,
+        "fa_upper95": 0.7993983452910048
+      },
+      "extra": {
+        "ms_per_row_scoring": 0.03723276505638141,
+        "threshold": 0.996000625
+      }
+    },
+    "B1": {
+      "val": {
+        "fa_per_platform": {
+          "multirotor_hover": {
+            "events": 3,
+            "hours": 4.402777777777871,
+            "rate": 0.6813880126182821,
+            "upper95": 1.9913049243578358
+          },
+          "multirotor_maneuver": {
+            "events": 0,
+            "hours": 4.083333333333417,
+            "rate": 0.0,
+            "upper95": 0.9033990499870677
+          },
+          "fixed_wing": {
+            "events": 9,
+            "hours": 3.9722222222223036,
+            "rate": 2.265734265734219,
+            "upper95": 4.301069400357185
+          },
+          "large_slow": {
+            "events": 2,
+            "hours": 4.208333333333421,
+            "rate": 0.47524752475246534,
+            "upper95": 1.716757465597737
+          }
+        },
+        "fa_events": 14,
+        "clean_hours": 16.666666666666707,
+        "fa_per_hour": 0.839999999999998,
+        "fa_upper95": 1.4093772673101312,
+        "detection": 0.873015873015873,
+        "detection_ci95": [
+          0.8036548163021325,
+          0.9203042230196258
+        ],
+        "delay_median_s": 1.0429590400000013,
+        "delay_p90_s": 15.689619544,
+        "consistent_takeover": 0.4444444444444444,
+        "n_consistent_takeover": 18,
+        "per_type": {
+          "consistent_takeover": 0.4444444444444444,
+          "dynamic_takeover": 0.6666666666666666,
+          "ramp": 1.0,
+          "ramp_then_step": 1.0,
+          "static": 1.0,
+          "step": 1.0,
+          "step_then_ramp": 1.0
+        },
+        "detection_matched": 0.835820895522388,
+        "detection_ordinary": 0.9152542372881356
+      },
+      "weak": {
+        "fa_per_platform": {
+          "multirotor_hover": {
+            "events": 0,
+            "hours": 0.347222222222227,
+            "rate": 0.0,
+            "upper95": 10.623972827847988
+          },
+          "multirotor_maneuver": {
+            "events": 0,
+            "hours": 0.347222222222227,
+            "rate": 0.0,
+            "upper95": 10.623972827847988
+          },
+          "fixed_wing": {
+            "events": 0,
+            "hours": 0.347222222222227,
+            "rate": 0.0,
+            "upper95": 10.623972827847988
+          },
+          "large_slow": {
+            "events": 0,
+            "hours": 0.347222222222227,
+            "rate": 0.0,
+            "upper95": 10.623972827847988
+          }
+        },
+        "fa_events": 0,
+        "clean_hours": 1.3888888888889117,
+        "fa_per_hour": 0.0,
+        "fa_upper95": 2.65599320696199,
+        "detection": 0.8785714285714286,
+        "detection_ci95": [
+          0.8438554975063647,
+          0.9064247958862613
+        ],
+        "delay_median_s": 0.8119606300000015,
+        "delay_p90_s": 15.243975564000001,
+        "consistent_takeover": 0.55,
+        "n_consistent_takeover": 60,
+        "per_type": {
+          "consistent_takeover": 0.55,
+          "dynamic_takeover": 0.6666666666666666,
+          "ramp": 0.9666666666666667,
+          "ramp_then_step": 1.0,
+          "static": 1.0,
+          "step": 1.0,
+          "step_then_ramp": 0.9666666666666667
+        },
+        "detection_matched": NaN,
+        "detection_ordinary": 0.8785714285714286
+      },
+      "fahold": {
+        "fa_per_platform": {
+          "multirotor_hover": {
+            "events": 5,
+            "hours": 10.41666666666693,
+            "rate": 0.4799999999999878,
+            "upper95": 1.120159879614948
+          },
+          "multirotor_maneuver": {
+            "events": 10,
+            "hours": 10.41666666666693,
+            "rate": 0.9599999999999757,
+            "upper95": 1.765474180033662
+          },
+          "fixed_wing": {
+            "events": 8,
+            "hours": 10.41666666666693,
+            "rate": 0.7679999999999805,
+            "upper95": 1.5132661651385197
+          },
+          "large_slow": {
+            "events": 2,
+            "hours": 10.41666666666693,
+            "rate": 0.19199999999999512,
+            "upper95": 0.6935700161014826
+          }
+        },
+        "fa_events": 25,
+        "clean_hours": 41.66666666666671,
+        "fa_per_hour": 0.5999999999999994,
+        "fa_upper95": 0.885718360740728
+      },
+      "extra": {
+        "ms_per_row_scoring": 0.03843483138807977,
+        "threshold": 0.9954387499999999
+      }
+    },
+    "B2": {
+      "val": {
+        "fa_per_platform": {
+          "multirotor_hover": {
+            "events": 0,
+            "hours": 4.402777777777871,
+            "rate": 0.0,
+            "upper95": 0.8378527466757026
+          },
+          "multirotor_maneuver": {
+            "events": 0,
+            "hours": 4.083333333333417,
+            "rate": 0.0,
+            "upper95": 0.9033990499870677
+          },
+          "fixed_wing": {
+            "events": 10,
+            "hours": 3.9722222222223036,
+            "rate": 2.517482517482466,
+            "upper95": 4.62973998260578
+          },
+          "large_slow": {
+            "events": 5,
+            "hours": 4.208333333333421,
+            "rate": 1.1881188118811634,
+            "upper95": 2.7726729693439434
+          }
+        },
+        "fa_events": 15,
+        "clean_hours": 16.666666666666707,
+        "fa_per_hour": 0.8999999999999978,
+        "fa_upper95": 1.484413132289147,
+        "detection": 0.9126984126984127,
+        "detection_ci95": [
+          0.8504222916386699,
+          0.9505536667598711
+        ],
+        "delay_median_s": 1.4908062599999994,
+        "delay_p90_s": 14.591587204000003,
+        "consistent_takeover": 0.4444444444444444,
+        "n_consistent_takeover": 18,
+        "per_type": {
+          "consistent_takeover": 0.4444444444444444,
+          "dynamic_takeover": 1.0,
+          "ramp": 1.0,
+          "ramp_then_step": 0.9444444444444444,
+          "static": 1.0,
+          "step": 1.0,
+          "step_then_ramp": 1.0
+        },
+        "detection_matched": 0.8955223880597015,
+        "detection_ordinary": 0.9322033898305084
+      },
+      "weak": {
+        "fa_per_platform": {
+          "multirotor_hover": {
+            "events": 0,
+            "hours": 0.347222222222227,
+            "rate": 0.0,
+            "upper95": 10.623972827847988
+          },
+          "multirotor_maneuver": {
+            "events": 0,
+            "hours": 0.347222222222227,
+            "rate": 0.0,
+            "upper95": 10.623972827847988
+          },
+          "fixed_wing": {
+            "events": 0,
+            "hours": 0.347222222222227,
+            "rate": 0.0,
+            "upper95": 10.623972827847988
+          },
+          "large_slow": {
+            "events": 0,
+            "hours": 0.347222222222227,
+            "rate": 0.0,
+            "upper95": 10.623972827847988
+          }
+        },
+        "fa_events": 0,
+        "clean_hours": 1.3888888888889117,
+        "fa_per_hour": 0.0,
+        "fa_upper95": 2.65599320696199,
+        "detection": 0.9238095238095239,
+        "detection_ci95": [
+          0.89441996478195,
+          0.9455164642991032
+        ],
+        "delay_median_s": 0.8240900749999991,
+        "delay_p90_s": 14.334104519,
+        "consistent_takeover": 0.55,
+        "n_consistent_takeover": 60,
+        "per_type": {
+          "consistent_takeover": 0.55,
+          "dynamic_takeover": 0.9833333333333333,
+          "ramp": 0.9666666666666667,
+          "ramp_then_step": 1.0,
+          "static": 1.0,
+          "step": 1.0,
+          "step_then_ramp": 0.9666666666666667
+        },
+        "detection_matched": NaN,
+        "detection_ordinary": 0.9238095238095239
+      },
+      "fahold": {
+        "fa_per_platform": {
+          "multirotor_hover": {
+            "events": 2,
+            "hours": 10.41666666666693,
+            "rate": 0.19199999999999512,
+            "upper95": 0.6935700161014826
+          },
+          "multirotor_maneuver": {
+            "events": 4,
+            "hours": 10.41666666666693,
+            "rate": 0.38399999999999024,
+            "upper95": 0.9831925128387297
+          },
+          "fixed_wing": {
+            "events": 7,
+            "hours": 10.41666666666693,
+            "rate": 0.6719999999999829,
+            "upper95": 1.384576834723393
+          },
+          "large_slow": {
+            "events": 9,
+            "hours": 10.41666666666693,
+            "rate": 0.8639999999999781,
+            "upper95": 1.6401411313361984
+          }
+        },
+        "fa_events": 22,
+        "clean_hours": 41.66666666666671,
+        "fa_per_hour": 0.5279999999999995,
+        "fa_upper95": 0.7993983452910048
+      },
+      "extra": {
+        "ms_per_row_scoring": 0.03781970698376309,
+        "threshold": 0.995854375
+      }
+    },
+    "B3": {
+      "val": {
+        "fa_per_platform": {
+          "multirotor_hover": {
+            "events": 0,
+            "hours": 4.402777777777871,
+            "rate": 0.0,
+            "upper95": 0.8378527466757026
+          },
+          "multirotor_maneuver": {
+            "events": 0,
+            "hours": 4.083333333333417,
+            "rate": 0.0,
+            "upper95": 0.9033990499870677
+          },
+          "fixed_wing": {
+            "events": 11,
+            "hours": 3.9722222222223036,
+            "rate": 2.7692307692307123,
+            "upper95": 4.954918786565425
+          },
+          "large_slow": {
+            "events": 2,
+            "hours": 4.208333333333421,
+            "rate": 0.47524752475246534,
+            "upper95": 1.716757465597737
+          }
+        },
+        "fa_events": 13,
+        "clean_hours": 16.666666666666707,
+        "fa_per_hour": 0.7799999999999981,
+        "fa_upper95": 1.333823755089529,
+        "detection": 0.8968253968253969,
+        "detection_ci95": [
+          0.8314608773520775,
+          0.9387083134157506
+        ],
+        "delay_median_s": 1.6243583999999984,
+        "delay_p90_s": 15.804428313999997,
+        "consistent_takeover": 0.4444444444444444,
+        "n_consistent_takeover": 18,
+        "per_type": {
+          "consistent_takeover": 0.4444444444444444,
+          "dynamic_takeover": 0.8333333333333334,
+          "ramp": 1.0,
+          "ramp_then_step": 1.0,
+          "static": 1.0,
+          "step": 1.0,
+          "step_then_ramp": 1.0
+        },
+        "detection_matched": 0.8805970149253731,
+        "detection_ordinary": 0.9152542372881356
+      },
+      "weak": {
+        "fa_per_platform": {
+          "multirotor_hover": {
+            "events": 0,
+            "hours": 0.347222222222227,
+            "rate": 0.0,
+            "upper95": 10.623972827847988
+          },
+          "multirotor_maneuver": {
+            "events": 0,
+            "hours": 0.347222222222227,
+            "rate": 0.0,
+            "upper95": 10.623972827847988
+          },
+          "fixed_wing": {
+            "events": 0,
+            "hours": 0.347222222222227,
+            "rate": 0.0,
+            "upper95": 10.623972827847988
+          },
+          "large_slow": {
+            "events": 0,
+            "hours": 0.347222222222227,
+            "rate": 0.0,
+            "upper95": 10.623972827847988
+          }
+        },
+        "fa_events": 0,
+        "clean_hours": 1.3888888888889117,
+        "fa_per_hour": 0.0,
+        "fa_upper95": 2.65599320696199,
+        "detection": 0.8761904761904762,
+        "detection_ci95": [
+          0.8412392195831071,
+          0.9043223298259173
+        ],
+        "delay_median_s": 0.8979194100000001,
+        "delay_p90_s": 16.015676740000007,
+        "consistent_takeover": 0.48333333333333334,
+        "n_consistent_takeover": 60,
+        "per_type": {
+          "consistent_takeover": 0.48333333333333334,
+          "dynamic_takeover": 0.7333333333333333,
+          "ramp": 0.9666666666666667,
+          "ramp_then_step": 1.0,
+          "static": 1.0,
+          "step": 1.0,
+          "step_then_ramp": 0.95
+        },
+        "detection_matched": NaN,
+        "detection_ordinary": 0.8761904761904762
+      },
+      "fahold": {
+        "fa_per_platform": {
+          "multirotor_hover": {
+            "events": 3,
+            "hours": 10.41666666666693,
+            "rate": 0.2879999999999927,
+            "upper95": 0.8416582146952417
+          },
+          "multirotor_maneuver": {
+            "events": 5,
+            "hours": 10.41666666666693,
+            "rate": 0.4799999999999878,
+            "upper95": 1.120159879614948
+          },
+          "fixed_wing": {
+            "events": 4,
+            "hours": 10.41666666666693,
+            "rate": 0.38399999999999024,
+            "upper95": 0.9831925128387297
+          },
+          "large_slow": {
+            "events": 5,
+            "hours": 10.41666666666693,
+            "rate": 0.4799999999999878,
+            "upper95": 1.120159879614948
+          }
+        },
+        "fa_events": 17,
+        "clean_hours": 41.66666666666671,
+        "fa_per_hour": 0.4079999999999996,
+        "fa_upper95": 0.6532475235817581
+      },
+      "extra": {
+        "ms_per_row_scoring": 0.03762649762240996,
+        "threshold": 0.9964256249999999
+      }
+    },
+    "G1": {
+      "val": {
+        "fa_per_platform": {
+          "multirotor_hover": {
+            "events": 0,
+            "hours": 4.402777777777871,
+            "rate": 0.0,
+            "upper95": 0.8378527466757026
+          },
+          "multirotor_maneuver": {
+            "events": 0,
+            "hours": 4.083333333333417,
+            "rate": 0.0,
+            "upper95": 0.9033990499870677
+          },
+          "fixed_wing": {
+            "events": 0,
+            "hours": 3.9722222222223036,
+            "rate": 0.0,
+            "upper95": 0.9286689534832094
+          },
+          "large_slow": {
+            "events": 0,
+            "hours": 4.208333333333421,
+            "rate": 0.0,
+            "upper95": 0.8765654148389367
+          }
+        },
+        "fa_events": 0,
+        "clean_hours": 16.666666666666707,
+        "fa_per_hour": 0.0,
+        "fa_upper95": 0.2213327672468356,
+        "detection": 0.873015873015873,
+        "detection_ci95": [
+          0.8036548163021325,
+          0.9203042230196258
+        ],
+        "delay_median_s": 5.343051150000001,
+        "delay_p90_s": 17.892554941000004,
+        "consistent_takeover": 0.3888888888888889,
+        "n_consistent_takeover": 18,
+        "per_type": {
+          "consistent_takeover": 0.3888888888888889,
+          "dynamic_takeover": 0.7222222222222222,
+          "ramp": 1.0,
+          "ramp_then_step": 1.0,
+          "static": 1.0,
+          "step": 1.0,
+          "step_then_ramp": 1.0
+        },
+        "detection_matched": 0.8208955223880597,
+        "detection_ordinary": 0.9322033898305084
+      },
+      "weak": {
+        "fa_per_platform": {
+          "multirotor_hover": {
+            "events": 0,
+            "hours": 0.347222222222227,
+            "rate": 0.0,
+            "upper95": 10.623972827847988
+          },
+          "multirotor_maneuver": {
+            "events": 0,
+            "hours": 0.347222222222227,
+            "rate": 0.0,
+            "upper95": 10.623972827847988
+          },
+          "fixed_wing": {
+            "events": 0,
+            "hours": 0.347222222222227,
+            "rate": 0.0,
+            "upper95": 10.623972827847988
+          },
+          "large_slow": {
+            "events": 0,
+            "hours": 0.347222222222227,
+            "rate": 0.0,
+            "upper95": 10.623972827847988
+          }
+        },
+        "fa_events": 0,
+        "clean_hours": 1.3888888888889117,
+        "fa_per_hour": 0.0,
+        "fa_upper95": 2.65599320696199,
+        "detection": 0.7880952380952381,
+        "detection_ci95": [
+          0.7464907131430518,
+          0.82447730887272
+        ],
+        "delay_median_s": 5.372411739999997,
+        "delay_p90_s": 18.338476820000004,
+        "consistent_takeover": 0.18333333333333332,
+        "n_consistent_takeover": 60,
+        "per_type": {
+          "consistent_takeover": 0.18333333333333332,
+          "dynamic_takeover": 0.4166666666666667,
+          "ramp": 0.9666666666666667,
+          "ramp_then_step": 1.0,
+          "static": 1.0,
+          "step": 0.9833333333333333,
+          "step_then_ramp": 0.9666666666666667
+        },
+        "detection_matched": NaN,
+        "detection_ordinary": 0.7880952380952381
+      },
+      "fahold": {
+        "fa_per_platform": {
+          "multirotor_hover": {
+            "events": 0,
+            "hours": 10.41666666666693,
+            "rate": 0.0,
+            "upper95": 0.3541324275949288
+          },
+          "multirotor_maneuver": {
+            "events": 5,
+            "hours": 10.41666666666693,
+            "rate": 0.4799999999999878,
+            "upper95": 1.120159879614948
+          },
+          "fixed_wing": {
+            "events": 3,
+            "hours": 10.41666666666693,
+            "rate": 0.2879999999999927,
+            "upper95": 0.8416582146952417
+          },
+          "large_slow": {
+            "events": 0,
+            "hours": 10.41666666666693,
+            "rate": 0.0,
+            "upper95": 0.3541324275949288
+          }
+        },
+        "fa_events": 8,
+        "clean_hours": 41.66666666666671,
+        "fa_per_hour": 0.1919999999999998,
+        "fa_upper95": 0.37831654128463915
+      },
+      "extra": {
+        "ms_per_row_scoring": 0.0009870278312117942,
+        "threshold": 0.9758663773536682
+      }
+    },
+    "N1": {
+      "val": {
+        "fa_per_platform": {
+          "multirotor_hover": {
+            "events": 0,
+            "hours": 4.402777777777871,
+            "rate": 0.0,
+            "upper95": 0.8378527466757026
+          },
+          "multirotor_maneuver": {
+            "events": 0,
+            "hours": 4.083333333333417,
+            "rate": 0.0,
+            "upper95": 0.9033990499870677
+          },
+          "fixed_wing": {
+            "events": 0,
+            "hours": 3.9722222222223036,
+            "rate": 0.0,
+            "upper95": 0.9286689534832094
+          },
+          "large_slow": {
+            "events": 0,
+            "hours": 4.208333333333421,
+            "rate": 0.0,
+            "upper95": 0.8765654148389367
+          }
+        },
+        "fa_events": 0,
+        "clean_hours": 16.666666666666707,
+        "fa_per_hour": 0.0,
+        "fa_upper95": 0.2213327672468356,
+        "detection": 0.7936507936507936,
+        "detection_ci95": [
+          0.7148135106579152,
+          0.8551116905102774
+        ],
+        "delay_median_s": 5.343051150000001,
+        "delay_p90_s": 17.451252970999995,
+        "consistent_takeover": 0.2222222222222222,
+        "n_consistent_takeover": 18,
+        "per_type": {
+          "consistent_takeover": 0.2222222222222222,
+          "dynamic_takeover": 0.3333333333333333,
+          "ramp": 1.0,
+          "ramp_then_step": 1.0,
+          "static": 1.0,
+          "step": 1.0,
+          "step_then_ramp": 1.0
+        },
+        "detection_matched": 0.7164179104477612,
+        "detection_ordinary": 0.8813559322033898
+      },
+      "weak": {
+        "fa_per_platform": {
+          "multirotor_hover": {
+            "events": 0,
+            "hours": 0.347222222222227,
+            "rate": 0.0,
+            "upper95": 10.623972827847988
+          },
+          "multirotor_maneuver": {
+            "events": 0,
+            "hours": 0.347222222222227,
+            "rate": 0.0,
+            "upper95": 10.623972827847988
+          },
+          "fixed_wing": {
+            "events": 0,
+            "hours": 0.347222222222227,
+            "rate": 0.0,
+            "upper95": 10.623972827847988
+          },
+          "large_slow": {
+            "events": 3,
+            "hours": 0.347222222222227,
+            "rate": 8.639999999999882,
+            "upper95": 25.249746440857546
+          }
+        },
+        "fa_events": 3,
+        "clean_hours": 1.3888888888889117,
+        "fa_per_hour": 2.1599999999999646,
+        "fa_upper95": 6.312436610214369,
+        "detection": 0.7714285714285715,
+        "detection_ci95": [
+          0.7289155124006953,
+          0.8090213017298667
+        ],
+        "delay_median_s": 5.336655690000002,
+        "delay_p90_s": 16.745895767,
+        "consistent_takeover": 0.26666666666666666,
+        "n_consistent_takeover": 60,
+        "per_type": {
+          "consistent_takeover": 0.26666666666666666,
+          "dynamic_takeover": 0.23333333333333334,
+          "ramp": 0.9333333333333333,
+          "ramp_then_step": 1.0,
+          "static": 1.0,
+          "step": 1.0,
+          "step_then_ramp": 0.9666666666666667
+        },
+        "detection_matched": NaN,
+        "detection_ordinary": 0.7714285714285715
+      },
+      "fahold": {
+        "fa_per_platform": {
+          "multirotor_hover": {
+            "events": 2,
+            "hours": 10.41666666666693,
+            "rate": 0.19199999999999512,
+            "upper95": 0.6935700161014826
+          },
+          "multirotor_maneuver": {
+            "events": 16,
+            "hours": 10.41666666666693,
+            "rate": 1.535999999999961,
+            "upper95": 2.494367769365787
+          },
+          "fixed_wing": {
+            "events": 2,
+            "hours": 10.41666666666693,
+            "rate": 0.19199999999999512,
+            "upper95": 0.6935700161014826
+          },
+          "large_slow": {
+            "events": 1,
+            "hours": 10.41666666666693,
+            "rate": 0.09599999999999756,
+            "upper95": 0.5348777655301207
+          }
+        },
+        "fa_events": 21,
+        "clean_hours": 41.66666666666671,
+        "fa_per_hour": 0.5039999999999996,
+        "fa_upper95": 0.770417537638641
+      },
+      "extra": {
+        "ms_per_row_scoring": 0.006434886104016709,
+        "threshold": 4.370240481760547
+      }
+    },
+    "X1": {
+      "val": {
+        "fa_per_platform": {
+          "multirotor_hover": {
+            "events": 4,
+            "hours": 4.402777777777871,
+            "rate": 0.9085173501577095,
+            "upper95": 2.3261652511957425
+          },
+          "multirotor_maneuver": {
+            "events": 3,
+            "hours": 4.083333333333417,
+            "rate": 0.7346938775510052,
+            "upper95": 2.1470872823858307
+          },
+          "fixed_wing": {
+            "events": 1,
+            "hours": 3.9722222222223036,
+            "rate": 0.2517482517482466,
+            "upper95": 1.40265148303354
+          },
+          "large_slow": {
+            "events": 3,
+            "hours": 4.208333333333421,
+            "rate": 0.7128712871286981,
+            "upper95": 2.0833124126119937
+          }
+        },
+        "fa_events": 11,
+        "clean_hours": 16.666666666666707,
+        "fa_per_hour": 0.6599999999999984,
+        "fa_upper95": 1.1809223107981144,
+        "detection": 0.42857142857142855,
+        "detection_ci95": [
+          0.34553656104284475,
+          0.5158329846189462
+        ],
+        "delay_median_s": 0.7704947750000013,
+        "delay_p90_s": 12.948491546,
+        "consistent_takeover": 0.0,
+        "n_consistent_takeover": 18,
+        "per_type": {
+          "consistent_takeover": 0.0,
+          "dynamic_takeover": 0.8888888888888888,
+          "ramp": 0.0,
+          "ramp_then_step": 0.2777777777777778,
+          "static": 1.0,
+          "step": 0.7777777777777778,
+          "step_then_ramp": 0.05555555555555555
+        },
+        "detection_matched": 0.44776119402985076,
+        "detection_ordinary": 0.4067796610169492
+      },
+      "weak": {
+        "fa_per_platform": {
+          "multirotor_hover": {
+            "events": 0,
+            "hours": 0.347222222222227,
+            "rate": 0.0,
+            "upper95": 10.623972827847988
+          },
+          "multirotor_maneuver": {
+            "events": 0,
+            "hours": 0.347222222222227,
+            "rate": 0.0,
+            "upper95": 10.623972827847988
+          },
+          "fixed_wing": {
+            "events": 0,
+            "hours": 0.347222222222227,
+            "rate": 0.0,
+            "upper95": 10.623972827847988
+          },
+          "large_slow": {
+            "events": 0,
+            "hours": 0.347222222222227,
+            "rate": 0.0,
+            "upper95": 10.623972827847988
+          }
+        },
+        "fa_events": 0,
+        "clean_hours": 1.3888888888889117,
+        "fa_per_hour": 0.0,
+        "fa_upper95": 2.65599320696199,
+        "detection": 0.4380952380952381,
+        "detection_ci95": [
+          0.39141734502252157,
+          0.48589531140384146
+        ],
+        "delay_median_s": 0.955593855,
+        "delay_p90_s": 15.858564521,
+        "consistent_takeover": 0.0,
+        "n_consistent_takeover": 60,
+        "per_type": {
+          "consistent_takeover": 0.0,
+          "dynamic_takeover": 0.95,
+          "ramp": 0.0,
+          "ramp_then_step": 0.35,
+          "static": 1.0,
+          "step": 0.6833333333333333,
+          "step_then_ramp": 0.08333333333333333
+        },
+        "detection_matched": NaN,
+        "detection_ordinary": 0.4380952380952381
+      },
+      "fahold": {
+        "fa_per_platform": {
+          "multirotor_hover": {
+            "events": 2,
+            "hours": 10.41666666666693,
+            "rate": 0.19199999999999512,
+            "upper95": 0.6935700161014826
+          },
+          "multirotor_maneuver": {
+            "events": 13,
+            "hours": 10.41666666666693,
+            "rate": 1.2479999999999685,
+            "upper95": 2.1341180081431976
+          },
+          "fixed_wing": {
+            "events": 9,
+            "hours": 10.41666666666693,
+            "rate": 0.8639999999999781,
+            "upper95": 1.6401411313361984
+          },
+          "large_slow": {
+            "events": 1,
+            "hours": 10.41666666666693,
+            "rate": 0.09599999999999756,
+            "upper95": 0.5348777655301207
+          }
+        },
+        "fa_events": 25,
+        "clean_hours": 41.66666666666671,
+        "fa_per_hour": 0.5999999999999994,
+        "fa_upper95": 0.885718360740728
+      },
+      "extra": {
+        "threshold": 46.66808337476603
+      }
+    },
+    "X2": {
+      "val": {
+        "fa_per_platform": {
+          "multirotor_hover": {
+            "events": 3,
+            "hours": 4.402777777777871,
+            "rate": 0.6813880126182821,
+            "upper95": 1.9913049243578358
+          },
+          "multirotor_maneuver": {
+            "events": 1,
+            "hours": 4.083333333333417,
+            "rate": 0.24489795918366844,
+            "upper95": 1.36448409574011
+          },
+          "fixed_wing": {
+            "events": 2,
+            "hours": 3.9722222222223036,
+            "rate": 0.5034965034964932,
+            "upper95": 1.818802489776624
+          },
+          "large_slow": {
+            "events": 1,
+            "hours": 4.208333333333421,
+            "rate": 0.23762376237623267,
+            "upper95": 1.323954865173572
+          }
+        },
+        "fa_events": 7,
+        "clean_hours": 16.666666666666707,
+        "fa_per_hour": 0.419999999999999,
+        "fa_upper95": 0.8653605217021405,
+        "detection": 0.8492063492063492,
+        "detection_ci95": [
+          0.7764606132955009,
+          0.9012882745801877
+        ],
+        "delay_median_s": 1.6034808799999993,
+        "delay_p90_s": 12.838913913999997,
+        "consistent_takeover": 0.0,
+        "n_consistent_takeover": 18,
+        "per_type": {
+          "consistent_takeover": 0.0,
+          "dynamic_takeover": 1.0,
+          "ramp": 0.9444444444444444,
+          "ramp_then_step": 1.0,
+          "static": 1.0,
+          "step": 1.0,
+          "step_then_ramp": 1.0
+        },
+        "detection_matched": 0.8805970149253731,
+        "detection_ordinary": 0.8135593220338984
+      },
+      "weak": {
+        "fa_per_platform": {
+          "multirotor_hover": {
+            "events": 0,
+            "hours": 0.347222222222227,
+            "rate": 0.0,
+            "upper95": 10.623972827847988
+          },
+          "multirotor_maneuver": {
+            "events": 0,
+            "hours": 0.347222222222227,
+            "rate": 0.0,
+            "upper95": 10.623972827847988
+          },
+          "fixed_wing": {
+            "events": 0,
+            "hours": 0.347222222222227,
+            "rate": 0.0,
+            "upper95": 10.623972827847988
+          },
+          "large_slow": {
+            "events": 0,
+            "hours": 0.347222222222227,
+            "rate": 0.0,
+            "upper95": 10.623972827847988
+          }
+        },
+        "fa_events": 0,
+        "clean_hours": 1.3888888888889117,
+        "fa_per_hour": 0.0,
+        "fa_upper95": 2.65599320696199,
+        "detection": 0.8452380952380952,
+        "detection_ci95": [
+          0.8075339698839564,
+          0.8766839077382497
+        ],
+        "delay_median_s": 1.8951017899999982,
+        "delay_p90_s": 12.845973414000003,
+        "consistent_takeover": 0.0,
+        "n_consistent_takeover": 60,
+        "per_type": {
+          "consistent_takeover": 0.0,
+          "dynamic_takeover": 1.0,
+          "ramp": 0.95,
+          "ramp_then_step": 1.0,
+          "static": 1.0,
+          "step": 1.0,
+          "step_then_ramp": 0.9666666666666667
+        },
+        "detection_matched": NaN,
+        "detection_ordinary": 0.8452380952380952
+      },
+      "fahold": {
+        "fa_per_platform": {
+          "multirotor_hover": {
+            "events": 4,
+            "hours": 10.41666666666693,
+            "rate": 0.38399999999999024,
+            "upper95": 0.9831925128387297
+          },
+          "multirotor_maneuver": {
+            "events": 4,
+            "hours": 10.41666666666693,
+            "rate": 0.38399999999999024,
+            "upper95": 0.9831925128387297
+          },
+          "fixed_wing": {
+            "events": 5,
+            "hours": 10.41666666666693,
+            "rate": 0.4799999999999878,
+            "upper95": 1.120159879614948
+          },
+          "large_slow": {
+            "events": 4,
+            "hours": 10.41666666666693,
+            "rate": 0.38399999999999024,
+            "upper95": 0.9831925128387297
+          }
+        },
+        "fa_events": 17,
+        "clean_hours": 41.66666666666671,
+        "fa_per_hour": 0.4079999999999996,
+        "fa_upper95": 0.6532475235817581
+      },
+      "extra": {
+        "threshold": 2.539558041096841
+      }
+    },
+    "X3a": {
+      "val": {
+        "fa_per_platform": {
+          "multirotor_hover": {
+            "events": 571,
+            "hours": 4.402777777777871,
+            "rate": 129.69085173501304,
+            "upper95": 140.77825370163282
+          },
+          "multirotor_maneuver": {
+            "events": 611,
+            "hours": 4.083333333333417,
+            "rate": 149.63265306122142,
+            "upper95": 161.98210381606654
+          },
+          "fixed_wing": {
+            "events": 542,
+            "hours": 3.9722222222223036,
+            "rate": 136.44755244754964,
+            "upper95": 148.43364865382284
+          },
+          "large_slow": {
+            "events": 565,
+            "hours": 4.208333333333421,
+            "rate": 134.25742574257146,
+            "upper95": 145.79853362583444
+          }
+        },
+        "fa_events": 2289,
+        "clean_hours": 16.666666666666707,
+        "fa_per_hour": 137.33999999999966,
+        "fa_upper95": 143.08413226146376,
+        "detection": 0.8333333333333334,
+        "detection_ci95": [
+          0.7586131775066918,
+          0.8883289427382839
+        ],
+        "delay_median_s": 1.1835000200000003,
+        "delay_p90_s": 14.643532290000008,
+        "consistent_takeover": 0.2777777777777778,
+        "n_consistent_takeover": 18,
+        "per_type": {
+          "consistent_takeover": 0.2777777777777778,
+          "dynamic_takeover": 1.0,
+          "ramp": 0.7777777777777778,
+          "ramp_then_step": 1.0,
+          "static": 1.0,
+          "step": 1.0,
+          "step_then_ramp": 0.7777777777777778
+        },
+        "detection_matched": 0.835820895522388,
+        "detection_ordinary": 0.8305084745762712
+      },
+      "weak": {
+        "fa_per_platform": {
+          "multirotor_hover": {
+            "events": 52,
+            "hours": 0.347222222222227,
+            "rate": 149.75999999999794,
+            "upper95": 196.39031541371122
+          },
+          "multirotor_maneuver": {
+            "events": 39,
+            "hours": 0.347222222222227,
+            "rate": 112.31999999999846,
+            "upper95": 153.5451375335965
+          },
+          "fixed_wing": {
+            "events": 62,
+            "hours": 0.347222222222227,
+            "rate": 178.55999999999756,
+            "upper95": 228.90586140214606
+          },
+          "large_slow": {
+            "events": 54,
+            "hours": 0.347222222222227,
+            "rate": 155.51999999999788,
+            "upper95": 202.91986481388406
+          }
+        },
+        "fa_events": 207,
+        "clean_hours": 1.3888888888889117,
+        "fa_per_hour": 149.03999999999755,
+        "fa_upper95": 170.7853792660514,
+        "detection": 0.8261904761904761,
+        "detection_ci95": [
+          0.787035960912294,
+          0.8594319648411005
+        ],
+        "delay_median_s": 0.9866240499999996,
+        "delay_p90_s": 13.621405716,
+        "consistent_takeover": 0.4166666666666667,
+        "n_consistent_takeover": 60,
+        "per_type": {
+          "consistent_takeover": 0.4166666666666667,
+          "dynamic_takeover": 1.0,
+          "ramp": 0.65,
+          "ramp_then_step": 1.0,
+          "static": 1.0,
+          "step": 0.95,
+          "step_then_ramp": 0.7666666666666667
+        },
+        "detection_matched": NaN,
+        "detection_ordinary": 0.8261904761904761
+      },
+      "fahold": {
+        "fa_per_platform": {
+          "multirotor_hover": {
+            "events": 1447,
+            "hours": 10.41666666666693,
+            "rate": 138.91199999999648,
+            "upper95": 146.25833313976426
+          },
+          "multirotor_maneuver": {
+            "events": 1377,
+            "hours": 10.41666666666693,
+            "rate": 132.19199999999665,
+            "upper95": 139.36311577906247
+          },
+          "fixed_wing": {
+            "events": 1518,
+            "hours": 10.41666666666693,
+            "rate": 145.7279999999963,
+            "upper95": 153.24777790832056
+          },
+          "large_slow": {
+            "events": 1445,
+            "hours": 10.41666666666693,
+            "rate": 138.71999999999647,
+            "upper95": 146.06138648097993
+          }
+        },
+        "fa_events": 5787,
+        "clean_hours": 41.66666666666671,
+        "fa_per_hour": 138.88799999999986,
+        "fa_upper95": 142.5133631395822
+      },
+      "extra": {
+        "thresholds": [
+          50.48463243809968,
+          469.9268918860415,
+          17.65005318799068
+        ],
+        "p_fa_window": 0.10212642286267862,
+        "p_md_window": 0.5819931271477663,
+        "cal_events_per_hour": 158.4,
+        "seconds_per_decision_wall_20_procs": 0.00169686746653302
+      }
+    },
+    "X3b": {
+      "val": {
+        "fa_per_platform": {
+          "multirotor_hover": {
+            "events": 4,
+            "hours": 4.402777777777871,
+            "rate": 0.9085173501577095,
+            "upper95": 2.3261652511957425
+          },
+          "multirotor_maneuver": {
+            "events": 99,
+            "hours": 4.083333333333417,
+            "rate": 24.244897959183174,
+            "upper95": 29.51729332730277
+          },
+          "fixed_wing": {
+            "events": 444,
+            "hours": 3.9722222222223036,
+            "rate": 111.77622377622149,
+            "upper95": 122.67298000222148
+          },
+          "large_slow": {
+            "events": 10,
+            "hours": 4.208333333333421,
+            "rate": 2.376237623762327,
+            "upper95": 4.369985594142747
+          }
+        },
+        "fa_events": 557,
+        "clean_hours": 16.666666666666707,
+        "fa_per_hour": 33.419999999999916,
+        "fa_upper95": 36.31428415498868,
+        "detection": 0.6746031746031746,
+        "detection_ci95": [
+          0.588682034860208,
+          0.7501924090776364
+        ],
+        "delay_median_s": 0.5137398399999995,
+        "delay_p90_s": 13.406055348000002,
+        "consistent_takeover": 0.3333333333333333,
+        "n_consistent_takeover": 18,
+        "per_type": {
+          "consistent_takeover": 0.3333333333333333,
+          "dynamic_takeover": 1.0,
+          "ramp": 0.2777777777777778,
+          "ramp_then_step": 0.7777777777777778,
+          "static": 1.0,
+          "step": 0.8333333333333334,
+          "step_then_ramp": 0.5
+        },
+        "detection_matched": 0.6865671641791045,
+        "detection_ordinary": 0.6610169491525424
+      },
+      "weak": {
+        "fa_per_platform": {
+          "multirotor_hover": {
+            "events": 1,
+            "hours": 0.347222222222227,
+            "rate": 2.8799999999999604,
+            "upper95": 16.046332965903808
+          },
+          "multirotor_maneuver": {
+            "events": 4,
+            "hours": 0.347222222222227,
+            "rate": 11.519999999999841,
+            "upper95": 29.495775385162233
+          },
+          "fixed_wing": {
+            "events": 39,
+            "hours": 0.347222222222227,
+            "rate": 112.31999999999846,
+            "upper95": 153.5451375335965
+          },
+          "large_slow": {
+            "events": 0,
+            "hours": 0.347222222222227,
+            "rate": 0.0,
+            "upper95": 10.623972827847988
+          }
+        },
+        "fa_events": 44,
+        "clean_hours": 1.3888888888889117,
+        "fa_per_hour": 31.67999999999948,
+        "fa_upper95": 42.52892132182087,
+        "detection": 0.6547619047619048,
+        "detection_ci95": [
+          0.6080731986265231,
+          0.6986451603075692
+        ],
+        "delay_median_s": 0.6738195900000008,
+        "delay_p90_s": 14.447129681999998,
+        "consistent_takeover": 0.3,
+        "n_consistent_takeover": 60,
+        "per_type": {
+          "consistent_takeover": 0.3,
+          "dynamic_takeover": 0.9666666666666667,
+          "ramp": 0.31666666666666665,
+          "ramp_then_step": 0.7,
+          "static": 1.0,
+          "step": 0.85,
+          "step_then_ramp": 0.45
+        },
+        "detection_matched": NaN,
+        "detection_ordinary": 0.6547619047619048
+      },
+      "fahold": {
+        "fa_per_platform": {
+          "multirotor_hover": {
+            "events": 23,
+            "hours": 10.41666666666693,
+            "rate": 2.2079999999999442,
+            "upper95": 3.313084117903887
+          },
+          "multirotor_maneuver": {
+            "events": 267,
+            "hours": 10.41666666666693,
+            "rate": 25.63199999999935,
+            "upper95": 28.89814995700389
+          },
+          "fixed_wing": {
+            "events": 1210,
+            "hours": 10.41666666666693,
+            "rate": 116.15999999999705,
+            "upper95": 122.89418651800713
+          },
+          "large_slow": {
+            "events": 33,
+            "hours": 10.41666666666693,
+            "rate": 3.1679999999999198,
+            "upper95": 4.449049849840139
+          }
+        },
+        "fa_events": 1533,
+        "clean_hours": 41.66666666666671,
+        "fa_per_hour": 36.791999999999966,
+        "fa_upper95": 38.68097471015591
+      },
+      "extra": {
+        "thresholds": [
+          32.71456923412418,
+          62.27859654674436,
+          32.48789393697374
+        ],
+        "p_fa_window": 0.13490917897796076,
+        "p_md_window": 0.6894845360824742,
+        "cal_events_per_hour": 39.96,
+        "seconds_per_decision_wall_20_procs": 0.0016974601022035477
+      }
+    }
+  },
+  "notes": {
+    "N1_columns": [
+      "posvel_mps",
+      "implied_accel_mps2",
+      "cn0_shift_db",
+      "cn0_std_drop_db",
+      "hdop_change",
+      "sv_change",
+      "clk_innov_ns",
+      "clk_drift_step_nsps",
+      "allan_dev_nsps",
+      "lock_reset",
+      "code_carrier_m",
+      "cn0_rise_db",
+      "cn0_fall_db",
+      "sv_drop",
+      "hdop_rise",
+      "dead_reckoning_m"
+    ],
+    "X3_grid": {
+      "X3a": {
+        "thr": [
+          50.48463243809968,
+          469.9268918860415,
+          17.65005318799068
+        ],
+        "p_fa": 0.10212642286267862,
+        "p_md": 0.5819931271477663,
+        "cal_events_per_hour": 158.4
+      },
+      "X3b": {
+        "thr": [
+          32.71456923412418,
+          62.27859654674436,
+          32.48789393697374
+        ],
+        "p_fa": 0.13490917897796076,
+        "p_md": 0.6894845360824742,
+        "cal_events_per_hour": 39.96
+      },
+      "budget_reachable": false,
+      "n_grid": 216,
+      "stats_seconds": 268.2675501789199
+    }
+  },
+  "rule": {
+    "B1": {
+      "ct_gain_ge_0.05": false,
+      "detection_not_down_0.02": true,
+      "every_type_upper95_le_1": false,
+      "p90_not_up_1s": true,
+      "passes": false
+    },
+    "B2": {
+      "ct_gain_ge_0.05": false,
+      "detection_not_down_0.02": true,
+      "every_type_upper95_le_1": false,
+      "p90_not_up_1s": true,
+      "passes": false
+    },
+    "B3": {
+      "ct_gain_ge_0.05": false,
+      "detection_not_down_0.02": true,
+      "every_type_upper95_le_1": false,
+      "p90_not_up_1s": true,
+      "passes": false
+    }
+  }
+}
