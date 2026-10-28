@@ -1,0 +1,340 @@
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{graphicx}
+\usepackage{textcomp}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{url}
+\def\BibTeX{{\rm B\kern-.05em{\sc i\kern-.025em b}\kern-.08em
+    T\kern-.1667em\lower.7ex\hbox{E}\kern-.125em X}}
+
+\begin{document}
+
+\title{A Ten-Layer Causal Detector for GNSS Spoofing on UAVs:\\
+Reproducible Evaluation and Calibration to Real Clean Flights}
+
+\author{\IEEEauthorblockN{First Author}
+\IEEEauthorblockA{\textit{Department, Institution}\\
+City, Country\\
+email@institution.edu}
+\and
+\IEEEauthorblockN{Second Author}
+\IEEEauthorblockA{\textit{Department, Institution}\\
+City, Country\\
+email@institution.edu}
+}
+
+\maketitle
+
+\begin{abstract}
+Unmanned aerial vehicles rely on satellite navigation, and civilian GNSS signals can be forged without the receiver noticing. Existing defences combine signal checks, inertial cross-checks and learned classifiers, and are usually tested on one attack style under controlled conditions. What remains open is a detector that fuses complementary evidence and is judged by false alarms per hour of flight, against stronger attackers, with parameters grounded in real receiver behaviour. This paper presents a ten-layer spoofing detector for UAVs. It turns time, signal-quality, geometry, multi-constellation, inertial, barometric, clock and carrier-phase evidence into one causal score, raises an alarm after a short persistence, and sets its threshold on clean flights. We evaluate it in a reproducible simulation framework with seven attack types, matched-power and adaptive attackers, realistic inertial sensors and four airframe classes, using pre-registered rules and fresh test sets. On the original simulator the detector reaches 0.99 detection with 0.72 false alarms per hour and a median delay of 0.94 s. Calibrating the simulator's clean-flight behaviour to twelve real flights then lowers false alarms to 0.07 per hour, with a 95\% upper bound of 0.16. The framework, datasets and decision rules are documented to support independent replication.
+\end{abstract}
+
+\begin{IEEEkeywords}
+GNSS spoofing, UAV security, anomaly detection, sensor fusion, false-alarm rate, reproducible evaluation
+\end{IEEEkeywords}
+
+%% ------------------------------------------------------------------
+\section{Introduction}
+\label{sec:intro}
+
+\subsection{Background: how a UAV finds its position}
+A small UAV needs to know where it is, how fast it moves and what time it is. It gets most of this from a Global Navigation Satellite System (GNSS) receiver. The receiver measures the travel time of signals from at least four satellites (the \emph{pseudoranges}) and solves for its three-dimensional position and its own clock error~\cite{misra2006gps,kaplan2017understanding}. The flight controller then combines this fix with an inertial measurement unit (IMU) and a barometer to steer the aircraft.
+
+\subsection{The core protocol and why it is exposed}
+The civil GPS L1 C/A signal is openly specified~\cite{isgps200}. Anyone can read the specification, and the signal carries no cryptographic authentication. A receiver therefore cannot tell from the message alone whether a signal came from a satellite or from a transmitter that imitates one. On the aircraft, the receiver passes its position, velocity and quality indicators to the flight controller over a serial link, and the flight controller reports to the ground station through the MAVLink protocol~\cite{mavlink,dixit2026drone}. A forged GNSS signal therefore enters at the very first step of the navigation chain, and every later stage trusts it.
+
+\subsection{Why a new detector is needed}
+Portable spoofers were demonstrated more than a decade ago~\cite{humphreys2008assessing}, and a spoofer has been used to capture and steer an unmanned aircraft~\cite{kerns2014unmanned}. Later work analysed what a spoofer must do to be accepted by a victim receiver~\cite{tippenhauer2011requirements} and showed that careful attackers can steer a UAV while staying inside the margins of common countermeasures~\cite{shang2026covert}. Recent surveys list a wide range of countermeasures and point out how fast the threat is growing~\cite{zeng2026gnss}. Defences are mature in several directions: signal and receiver checks~\cite{psiaki2016gnss}, time cross-checks~\cite{spanghero2024time}, learned classifiers on receiver features~\cite{nayfeh2023machine,gormus2026realtime} and inertial consistency checks~\cite{xie2026robust}. They are, however, mostly evaluated on a single attack style, and the measure of success is often accuracy rather than the number of false alarms per hour that an operator would actually experience.
+
+\subsection{Our solution}
+We combine evidence from ten complementary \emph{layers} (time, signal quality, geometry, multi-constellation consistency, cross-sensor consistency, physical plausibility, carrier phase, temporal behaviour, clock stability and a learned fusion). Each layer contributes causal features that use only past samples. A learned model turns them into a single score, and an alarm is raised after a short run of high scores. The threshold is chosen on clean flights so that the false-alarm rate stays within a stated budget.
+
+\subsection{Contributions}
+\begin{enumerate}
+\item A ten-layer causal detector for UAV GNSS spoofing with 20 per-sample features, a learned fusion model and a persistence alarm rule (Section~\ref{sec:impl}).
+\item A reproducible simulation framework with seven attack types, matched-power and adaptive attackers, realistic inertial sensors, ionosphere, multipath and four airframe classes. Every dataset is rebuilt from a seed and checked by a content hash.
+\item An evaluation protocol that fixes decision rules before the data are generated, uses fresh test sets, and reports false alarms per hour with confidence bounds.
+\item A calibration of the simulator's clean-flight behaviour to twelve real clean flights, which shows how strongly false-alarm results depend on the environment in which a detector is calibrated.
+\end{enumerate}
+
+\subsection{Main results}
+On the original simulator the detector reaches a detection rate of 0.994 with 0.72 false alarms per hour and a median delay of 0.94 s. In a harder world with realistic sensors and stronger attackers it detects 0.87 of the attacks at 0.66 false alarms per hour. After the simulator is calibrated to real clean flights, retraining holds the false-alarm rate at 0.07 per hour, with every aircraft class below 0.2 per hour.
+
+\subsection{Organisation}
+Section~\ref{sec:related} reviews related work. Section~\ref{sec:model} defines the system model, the threat model and the detection problem. Section~\ref{sec:impl} describes the implementation. Section~\ref{sec:eval} reports the performance evaluation, and Section~\ref{sec:conclusion} concludes.
+
+%% ------------------------------------------------------------------
+\section{Related Work}
+\label{sec:related}
+
+We group prior work by the evidence it uses, and state for each group what we take from it and what we add.
+
+\textbf{Signal-level and time-based detection.} Psiaki and Humphreys give an overview of spoofing and the signal-processing defences against it~\cite{psiaki2016gnss}. Spanghero and Papadimitratos cross-check the GNSS time against several trusted time sources, using external network time providers and on-board clock references, and detect time attacks even when they are fine-grained~\cite{spanghero2024time}. We use the receiver clock as well (layers~1 and~9), but only from on-board data, because a UAV cannot always reach a trusted external time source.
+
+\textbf{Learning on receiver features.} Nayfeh \emph{et al.} collect GPS features from a UAV under static and dynamic attacks launched with a software-defined radio, and train multiclass classifiers that reach detection above 92\% and false-alarm rates below 4\% with sub-millisecond detection time~\cite{nayfeh2023machine}. Gormus \emph{et al.} use a u-blox receiver and a Pixhawk flight controller, compare seven learning algorithms and report 96.4\% accuracy for XGBoost, validated in real flights~\cite{gormus2026realtime}. Both works show that learned models are effective on real attacks. We add three things: causal features that never use latitude, longitude or time as inputs, splits made by whole flights instead of rows, and results expressed in false alarms per hour of clean flight.
+
+\textbf{Inertial and multi-source consistency.} Xie \emph{et al.} propose a two-layer detector. The first layer applies window statistics (mean absolute deviation of the displacement residual, a variance ratio, and mean slopes); the second layer checks the consistency of GNSS position and heading against an IMU dead-reckoning solution, and the GNSS is used to correct IMU drift when no spoofing is found. In their Monte Carlo study, detection exceeds 95\% for a maximum spoofing offset of 9~m, with false alarms below 3\% and a 57\% shorter average detection time than direct-comparison and Kalman-innovation baselines~\cite{xie2026robust}. We include inertial evidence as well (layers~5 and~6) and compare our detector with this method on the same sessions at the same false-alarm level (Section~\ref{sec:eval}).
+
+\textbf{The attacker's side.} Kerns \emph{et al.} show that a UAV can be captured and controlled with a spoofer~\cite{kerns2014unmanned}. Shang \emph{et al.} design a covert directional spoofing algorithm with a closed-loop strategy that avoids several anti-spoofing techniques at once~\cite{shang2026covert}. Strong attackers like these are rarely part of detector evaluations. We therefore include matched-power attackers, which copy the authentic signal strength and geometry, and adaptive attackers that tune their drift to stay below the detector's visible cues.
+
+\textbf{Summary of the gap.} Table~\ref{tab:related} puts the works side by side. No single study combines (i) several evidence families, (ii) strong attackers, (iii) a false-alarm rate per hour with confidence bounds and (iv) simulator parameters tied to real clean-flight measurements. This is the gap addressed here.
+
+\begin{table}[t]
+\caption{Comparison with related detection work}
+\label{tab:related}
+\centering
+\footnotesize
+\begin{tabular}{@{}p{1.55cm}p{1.65cm}p{1.75cm}p{2.5cm}@{}}
+\toprule
+Work & Evidence used & Attacks tested & Main reported metric \\
+\midrule
+Spanghero~\cite{spanghero2024time} & Time sources, on-board clock & Time attacks, smooth take-over & Detection in all tested cases \\
+Nayfeh~\cite{nayfeh2023machine} & Receiver features & Static, dynamic & DR $>$92\%, FAR $<$4\% \\
+Gormus~\cite{gormus2026realtime} & Receiver features & Jamming, spoofing & Accuracy 96.4\% \\
+Xie~\cite{xie2026robust} & GNSS + IMU & Step, ramp, hybrid & Detection $>$95\%, FAR $<$3\% \\
+\textbf{This work} & Ten layers (GNSS, IMU, baro, clock, carrier) & Seven types, matched-power, adaptive & Detection, delay and false alarms per hour with bounds \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+%% ------------------------------------------------------------------
+\section{System Model and Problem Formulation}
+\label{sec:model}
+
+\subsection{System model}
+The UAV carries a GNSS receiver, an IMU, a barometer and a flight controller. At each sample time $t$ (10~Hz in our data) the detector sees a measurement vector
+\begin{equation}
+\mathbf{z}_t = \big(\mathbf{p}_t,\mathbf{v}_t,\text{DOP}_t,\{C/N_{0,i,t}\}, \delta_t,\dot\delta_t,\phi_t,\mathbf{a}_t,\boldsymbol\omega_t,h_t\big),
+\end{equation}
+with position $\mathbf{p}_t$, velocity $\mathbf{v}_t$, dilution of precision, per-satellite signal strength $C/N_0$, receiver clock bias $\delta_t$ and drift $\dot\delta_t$, carrier phase $\phi_t$, IMU acceleration $\mathbf{a}_t$ and angular rate $\boldsymbol\omega_t$, and barometric height $h_t$. The pseudorange to satellite $i$ is
+\begin{equation}
+\rho_{i,t}=\lVert \mathbf{r}_t-\mathbf{s}_{i,t}\rVert + c\,\delta_t+\varepsilon_{i,t},
+\end{equation}
+where $\mathbf{r}_t$ is the receiver position, $\mathbf{s}_{i,t}$ the satellite position, $c$ the speed of light and $\varepsilon_{i,t}$ the measurement error.
+
+A flight is a \emph{session} of 60~s. The first 10~s are a warm-up in which the detector learns a per-session baseline; alarms are only counted afterwards.
+
+\subsection{Threat model}
+The attacker transmits a GNSS signal that the receiver accepts and then moves the reported position away from the true one. We assume that the attacker cannot change the IMU or the barometer, and that it knows the satellite positions and the approximate position of the victim. Table~\ref{tab:attacks} lists the attack types.
+
+\begin{table}[t]
+\caption{Attack types in the evaluation}
+\label{tab:attacks}
+\centering
+\footnotesize
+\begin{tabular}{@{}p{2.3cm}p{5.2cm}@{}}
+\toprule
+Type & Description \\
+\midrule
+Static offset & Constant position offset from onset \\
+Step & Sudden jump of the reported position \\
+Ramp & Slow drift at a constant rate \\
+Step then ramp & A small jump, then a drift \\
+Ramp then step & A drift that ends in a jump \\
+Consistent takeover & Position and velocity forged so that they agree \\
+Dynamic takeover & Spoofer follows the victim's own trajectory \\
+\midrule
+Matched-power & Copies per-satellite $C/N_0$ (within 1~dB) and geometry \\
+Adaptive & Chooses drift rate or acceleration so that visible cues stay small \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The ordinary attackers draw a power advantage of 0--10~dB; a weak set uses 0--1~dB. They may or may not couple the receiver clock, change the satellite geometry, reset the lock, or spoof the second constellation. Matched-power and adaptive attackers are stronger: the first removes the signal-strength and geometry cues, and the second searches a grid of rates and accelerations for the quietest successful attack.
+
+\subsection{Problem formulation}
+The detector turns the measurement stream into a score $s_t=f(\mathbf{x}_t)$, where $\mathbf{x}_t\in\mathbb{R}^{20}$ holds causal features computed from the samples up to time $t$. An alarm is raised at time $t$ if the score has stayed above a threshold $\theta$ for $k$ consecutive samples:
+\begin{equation}
+A_t=\mathbf{1}\big[s_{\tau}>\theta \ \ \forall\,\tau\in\{t-k+1,\dots,t\}\big].
+\end{equation}
+For a clean calibration set with total duration $H_\text{cal}$ hours, the threshold is the smallest value whose number of alarm events $E_\text{cal}(\theta)$ stays within a budget $\lambda$:
+\begin{equation}
+\theta=\min\{\theta' : E_\text{cal}(\theta')\le \lambda H_\text{cal}\}.
+\end{equation}
+For an attacked session with onset $t_0$ the detection indicator is $D=\mathbf{1}[\exists\, t> t_0: A_t=1]$ and the delay is $d=t_\text{first}-t_0$. Over $N_a$ attacked sessions and $H$ clean hours with $E$ alarm events, we report the detection rate $\text{DR}=\tfrac1{N_a}\sum D$, the false-alarm rate $\text{FAR}=E/H$ per hour, and the median and 90th-percentile delay. The goal is to maximise DR and minimise $d$ subject to $\text{FAR}\le\lambda_{\max}$ for every aircraft class, against every attacker in Table~\ref{tab:attacks}. Because alarms are rare, we give FAR with a 95\% exact Poisson upper bound.
+
+%% ------------------------------------------------------------------
+\section{Implementation}
+\label{sec:impl}
+
+\subsection{Ten evidence layers and features}
+Figure~\ref{fig:arch} shows the pipeline and Table~\ref{tab:layers} lists the features of each layer. All features are \emph{causal}: they use the current and earlier samples only. Each is expressed relative to a baseline frozen at the end of the 10-s warm-up, so the same detector works for different aircraft and receivers. Latitude, longitude, altitude and absolute time are never used as inputs, because they would let a model learn where and when a flight took place.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.78\columnwidth]{figs/architecture.png}
+\caption{Pipeline of the ten-layer detector. Evidence from the receiver, IMU and barometer is turned into 20 causal features; a learned model gives one score; an alarm needs $k$ consecutive high scores; the threshold comes from clean flights.}
+\label{fig:arch}
+\end{figure}
+
+\begin{table}[t]
+\caption{Layers and the features that implement them}
+\label{tab:layers}
+\centering
+\footnotesize
+\begin{tabular}{@{}p{0.6cm}p{2.0cm}p{4.7cm}@{}}
+\toprule
+Layer & Evidence & Features \\
+\midrule
+1 & Time & Clock innovation, clock-drift step \\
+2 & Signal quality & $C/N_0$ shift, spread drop, rise, fall \\
+3 & Geometry & HDOP change and rise, satellite-count change and drop \\
+4 & Multi-constellation & Difference between the GPS and Galileo-only solutions \\
+5 & Cross-sensor & Position vs.\ velocity, IMU residual (short and long window), dead-reckoning residual \\
+6 & Physical & Barometer vs.\ GNSS height, implied acceleration \\
+7 & Carrier phase & Code--carrier divergence, lock reset \\
+8 & Temporal & Persistence rule over $k$ samples \\
+9 & Clock stability & Allan deviation of the clock drift \\
+10 & Learned fusion & Gradient-boosted trees, one-class SVM, ensemble \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Learned fusion and alarm rule}
+Layer~10 compares thirteen model families under a selection rule that was written before the comparison: a model must keep clean false alarms within 1 per hour, detect more than half of the attacks, and still detect without any signal-strength feature; among eligible models the best detection and robustness win, and ties are broken by delay. The main models are LightGBM~\cite{ke2017lightgbm}, XGBoost~\cite{chen2016xgboost} and a one-class SVM~\cite{scholkopf2001estimating} trained on clean data only. In the harder world we also use a rank-averaged ensemble of LightGBM and the one-class SVM. The persistence is $k=5$ samples (0.5~s), and the calibration budget is $\lambda=0.5$ false alarms per hour.
+
+\subsection{Simulation framework}
+Sessions are generated at 10~Hz from a seed. The simulator contains a smooth three-dimensional trajectory, ten satellites with geometry-based DOP, a two-state receiver clock, Gauss--Markov position errors, an IMU and a barometer, and nuisances that occur in clean flights as well (satellite occlusions, multipath jumps, a per-session gain on $C/N_0$). Optional realism adds: an entry-level IMU with bias, random walk and thrust-aligned attitude; an ionospheric delay of 3--12~m (code delayed, carrier advanced); correlated multipath; and four airframe classes (hovering multirotor, manoeuvring multirotor, fixed wing, large slow aircraft). Options are switched on from separate random streams, so older results remain bit-identical.
+
+\subsection{Evaluation protocol and reproducibility}
+Plans, selection rules and targets are committed to version control before the data are generated. Each claim is tested on a fresh set generated from a new seed and opened once. Splits are by session, never by row. Every dataset is rebuilt from its seed and verified by a content hash. The code also includes decoders for u-blox UBX messages (position, DOP, raw measurements) and for ArduPilot DataFlash logs, which are tested on synthetic frames and prepared for bench recordings.
+
+\subsection{Calibrating clean-flight behaviour to real data}
+To tie the simulator to reality we measured benign receiver behaviour in twelve real clean flights of the public Nayfeh data set~\cite{nayfeh2023machine} (about 64 minutes, a quadrotor with a PX4 flight stack). For each flight we counted episodes per minute of satellite-count drops and rises (at least one in 1~s), HDOP changes of at least 0.2 in 1~s, and position jumps of at least 3~m beyond the velocity integral. The simulator's nuisance parameters (satellite-use smoothing, occlusion and multipath-jump probabilities, position noise) were then chosen by a pre-registered grid search to match those rates.
+
+%% ------------------------------------------------------------------
+\section{Performance Evaluation}
+\label{sec:eval}
+
+\subsection{Setup and metrics}
+Unless stated otherwise, a test set holds 6000 clean sessions (83.3 clean hours) and 1050--1120 attacked sessions, with seven attack types and a weak-power companion set. We report detection with 95\% Wilson intervals, false alarms per hour with exact Poisson ranges, the median and 90th-percentile delay, and results for consistent takeover and for weak (0--1~dB) spoofers. All numbers are simulated unless marked as real.
+
+\subsection{Results on the original simulator}
+With the final settings (persistence 5, budget 0.5 per hour) the LightGBM detector reaches a detection rate of 0.994 (0.988--0.997) with 0.72 false alarms per hour (range 0.55--0.93) and a median delay of 0.94~s (90th percentile 3.2~s). Consistent takeover is detected in 0.96 of the sessions. For weak spoofers the overall detection is 0.950.
+
+Table~\ref{tab:models} compares the three leading models on a separate fresh test set. The boosted trees detect more attacks and raise fewer false alarms than the one-class SVM, which was the model chosen by the pre-registered rule through a small advantage in delay.
+
+\begin{table}[t]
+\caption{Model comparison on a fresh test set (original simulator; earlier settings: persistence 10 samples, budget 0.25 per hour)}
+\label{tab:models}
+\centering
+\footnotesize
+\begin{tabular}{@{}lccc@{}}
+\toprule
+ & One-class SVM & XGBoost & LightGBM \\
+\midrule
+Detection & 0.969 & 0.984 & 0.983 \\
+False alarms / h & 0.48 & 0.12 & 0.17 \\
+Median / p90 delay (s) & 0.99 / 6.3 & 1.46 / 5.8 & 1.42 / 4.3 \\
+Consistent takeover & 0.79 & 0.89 & 0.89 \\
+Weak detection & 0.938 & 0.945 & 0.957 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Stronger attackers and a harder world}
+Matched-power attackers remove the signal-strength cue. Against them the full detector's detection moves from 0.989 to 0.898, and for consistent takeover from 0.93 to 0.35, while a detector trained without signal-strength features keeps detection at 0.969. For the adaptive attacker, a careful consistent takeover that keeps its visible cues small goes undetected beyond 50~m in 64\% of the simulated worlds, and beyond 100~m in 25\%. These results show which cue each attack removes and where additional evidence is most useful.
+
+In a harder world (realistic IMU, ionosphere, multipath, four airframe classes, half of the attackers matched-power) the rule-selected ensemble reaches a detection of 0.871 (0.851--0.890): 0.952 against ordinary and 0.791 against matched-power attackers, with 0.66 false alarms per hour (95\% upper bound 0.86) and a median delay of 1.0~s. Figure~\ref{fig:types} shows detection by attack type.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.9\columnwidth]{figs/detection_by_type.png}
+\caption{Detection rate by attack type in the harder simulated world (fresh test set).}
+\label{fig:types}
+\end{figure}
+
+\subsection{Calibration to real clean flights}
+Table~\ref{tab:nuis} and Fig.~\ref{fig:nuis} compare benign receiver behaviour in the real flights with the simulators. The original and the harder simulator were both noticeably more active than the real receiver, for example 14 satellite-count drops per minute in the harder world against 2.1 in the real flights. After the calibration, the simulated rates fall inside the real ranges.
+
+\begin{table}[t]
+\caption{Benign receiver events per minute in clean flight}
+\label{tab:nuis}
+\centering
+\footnotesize
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Event & Real (95\% range) & Original & Harder & Calibrated \\
+\midrule
+Satellite drop & 2.07 (1.46--2.70) & 6.2 & 14.0 & 1.8 \\
+Satellite rise & 2.15 (1.51--2.89) & 6.1 & 13.9 & 1.9 \\
+HDOP jump $\ge0.2$ & 1.08 (0.64--1.58) & 4.4 & 10.0 & 1.5 \\
+Position jump $\ge3$~m & 0.00 & 0.54 & 1.66 & 0.07 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.95\columnwidth]{figs/nuisance_rates.png}
+\caption{Benign events per minute: real flights (with 95\% range) and three simulator settings.}
+\label{fig:nuis}
+\end{figure}
+
+Retraining the same detector recipe in the calibrated world lowers the clean false-alarm rate to 0.07 per hour (6 events in 83.3 hours, 95\% upper bound 0.16), with 0.19, 0, 0.10 and 0 per hour for the four airframe classes. The earlier model, scored there without retraining, gives 0.91 per hour. The retrained detector detects 0.719 of the attacks (0.692--0.744) at a 90th-percentile delay of 20~s, against 0.854 for the earlier model. The result shows that the false-alarm behaviour of a detector depends strongly on matching the conditions in which it is calibrated.
+
+An alarm hold of 5~s after each flagged lock reset lowered false alarms only slightly (0.07 to 0.05 per hour) and cost 0.007 in detection against attackers that reset the lock at onset, so the blind window is small in this simulator.
+
+\subsection{Further feature ideas}
+We also tested additional features inspired by the literature on the same sessions: window statistics of the displacement residual, a drift-corrected inertial residual and a full strapdown position--attitude check. At the validation stage none of them raised the detection of consistent takeover (0.44 for all, against 0.44 for the baseline), so they were not carried to the test sets. A feature that stabilises the false-alarm rate across airframe classes is a promising next step.
+
+\subsection{Comparison with reference methods}
+\emph{[To be completed from the matched false-alarm run.]} Table~\ref{tab:cmp} will show, on the same sessions and at the same false-alarm level (95\% Poisson upper bound of at most 1 per hour on a fresh clean set), detection, delay and consistent takeover for the two-layer method of Xie \emph{et al.}~\cite{xie2026robust}, generic direct-comparison and Kalman-innovation baselines, receiver-feature classifiers in the style of~\cite{nayfeh2023machine,gormus2026realtime}, and our detector. Methods using only receiver features are compared on receiver-only inputs and labelled as such.
+
+\begin{table}[t]
+\caption{Comparison at a matched false-alarm level (to be filled)}
+\label{tab:cmp}
+\centering
+\footnotesize
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Method & Inputs & Detection & Median delay (s) & Consistent takeover \\
+\midrule
+Two-layer~\cite{xie2026robust} & GNSS+IMU & TBD & TBD & TBD \\
+Direct comparison (generic) & GNSS+IMU & TBD & TBD & TBD \\
+Kalman innovation (generic) & GNSS+IMU & TBD & TBD & TBD \\
+XGBoost~\cite{gormus2026realtime} & Receiver & TBD & TBD & TBD \\
+LightGBM (receiver only) & Receiver & TBD & TBD & TBD \\
+\textbf{This work} & All & TBD & TBD & TBD \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Scope and limitations}
+All detection and delay results come from simulation. Clock, sensor and spoofer parameters are assumptions, and only three families of clean-flight events (satellite drops and rises, HDOP changes and position jumps) were calibrated, against twelve flights of one drone and receiver at one open-sky site. The clean false-alarm rates of the calibrated world therefore describe sites of that kind. Larger HDOP jumps and the fine position-velocity jitter of real receivers are still above the real values in the simulator, and lock-reset behaviour could not be calibrated because the public data have no lock flag. The hardware decoders have been tested on synthetic frames only. Weak-power consistent takeover (0.69 on the original simulator, 0.49 in the harder world) remains below our 0.85 target, and delays for slow attacks remain long. The next steps are bench recordings with a u-blox receiver and the flight controller, a replay through a conducted setup, and on-board latency measurement.
+
+%% ------------------------------------------------------------------
+\section{Conclusion}
+\label{sec:conclusion}
+
+We presented a ten-layer causal detector for GNSS spoofing on UAVs, together with a reproducible simulation framework, a pre-registered evaluation protocol and a calibration of clean-flight behaviour to real flights. On the original simulator the detector reaches 0.99 detection with 0.72 false alarms per hour and a median delay of 0.94~s. Stronger attackers and a more realistic world show clearly which cues matter. Calibrating the simulator to real clean flights and retraining brings false alarms to 0.07 per hour, with a 95\% upper bound of 0.16. We hope the protocol, with its fixed rules and hashed datasets, helps others compare detectors on equal terms. Our next steps are real bench and flight recordings, on-board latency measurement and a feature that keeps false-alarm rates steady across airframe classes.
+
+\section*{Acknowledgment}
+[To be added.]
+
+%% ------------------------------------------------------------------
+\begin{thebibliography}{00}
+\bibitem{misra2006gps} P. Misra and P. Enge, \emph{Global Positioning System: Signals, Measurements, and Performance}, 2nd ed. Lincoln, MA, USA: Ganga-Jamuna Press, 2006.
+\bibitem{kaplan2017understanding} E. D. Kaplan and C. J. Hegarty, Eds., \emph{Understanding GPS/GNSS: Principles and Applications}, 3rd ed. Norwood, MA, USA: Artech House, 2017.
+\bibitem{isgps200} GPS Directorate, ``Navstar GPS space segment/navigation user segment interfaces,'' Interface Specification IS-GPS-200.
+\bibitem{mavlink} ``MAVLink: Micro air vehicle communication protocol.'' [Online]. Available: https://mavlink.io
+\bibitem{dixit2026drone} B. Dixit, A. Rajgor, S. Kumar, R. Patil, A. Ananthapadmanabhan, G. S. Kasbekar, and A. Maity, ``Design and performance evaluation of secure RF and WiFi-based communication in drone swarms via testbed implementation,'' arXiv:2606.27028 [cs.CR], Jun. 2026.
+\bibitem{humphreys2008assessing} T. E. Humphreys, B. M. Ledvina, M. L. Psiaki, B. W. O'Hanlon, and P. M. Kintner, Jr., ``Assessing the spoofing threat: Development of a portable GPS civilian spoofer,'' in \emph{Proc. ION GNSS}, Savannah, GA, USA, 2008, pp. 2314--2325.
+\bibitem{kerns2014unmanned} A. J. Kerns, D. P. Shepard, J. A. Bhatti, and T. E. Humphreys, ``Unmanned aircraft capture and control via GPS spoofing,'' \emph{J. Field Robotics}, vol. 31, no. 4, pp. 617--636, 2014.
+\bibitem{tippenhauer2011requirements} N. O. Tippenhauer, C. P\"opper, K. B. Rasmussen, and S. Capkun, ``On the requirements for successful GPS spoofing attacks,'' in \emph{Proc. ACM Conf. Computer and Communications Security (CCS)}, 2011, pp. 75--86.
+\bibitem{shang2026covert} X. Shang, L. Cai, X. Wang, G. Xu, and P. Du, ``Covert UAV directional spoofing algorithm evading multiple anti-spoofing techniques,'' \emph{IEEE Trans. Veh. Technol.}, vol. 75, no. 7, p. 13604, Jul. 2026.
+\bibitem{zeng2026gnss} Y. Zeng, Z. Lu, X. Zhao, Z. Xiao, S. Ni, Z. Han, and K. Li, ``GNSS jamming and spoofing threats in UAV navigation: Countermeasure status and challenges,'' \emph{IEEE Commun. Surveys Tuts.}, vol. 28, pp. 5909--5948, 2026.
+\bibitem{psiaki2016gnss} M. L. Psiaki and T. E. Humphreys, ``GNSS spoofing and detection,'' \emph{Proc. IEEE}, vol. 104, no. 6, pp. 1258--1270, Jun. 2016.
+\bibitem{spanghero2024time} M. Spanghero and P. Papadimitratos, ``Time-based GNSS attack detection,'' KTH Royal Institute of Technology, Stockholm, Sweden, author copy. [Venue and year to be confirmed.]
+\bibitem{nayfeh2023machine} M. Nayfeh, Y. Li, K. Al Shamaileh, V. Devabhaktuni, and N. Kaabouch, ``Machine learning modeling of GPS features with applications to UAV location spoofing detection and classification,'' \emph{Comput. Secur.}, vol. 126, Art. no. 103085, 2023.
+\bibitem{gormus2026realtime} A. F. Gormus, M. E. Hatayoglu, E. Pirverdiyev, G. Karacayilmaz, S. Gonen, and D. Dahman, ``Real-time detection of GPS jamming and spoofing attacks on unmanned aerial vehicles using machine learning,'' \emph{Comput. Ind. Eng.}, vol. 219, Art. no. 112207, 2026.
+\bibitem{xie2026robust} L. Xie, T. Xiao, M. Zhou, W. Nie, and X. Yang, ``Robust two-layer UAV spoofing detection based on multi-source/multi-dimensional data analysis for low-altitude networks,'' \emph{IEEE Trans. Netw. Sci. Eng.}, vol. 13, pp. 6737--6753, 2026.
+\bibitem{ke2017lightgbm} G. Ke \emph{et al.}, ``LightGBM: A highly efficient gradient boosting decision tree,'' in \emph{Adv. Neural Inf. Process. Syst.}, 2017, pp. 3146--3154.
+\bibitem{chen2016xgboost} T. Chen and C. Guestrin, ``XGBoost: A scalable tree boosting system,'' in \emph{Proc. ACM SIGKDD}, 2016, pp. 785--794.
+\bibitem{scholkopf2001estimating} B. Sch\"olkopf, J. C. Platt, J. Shawe-Taylor, A. J. Smola, and R. C. Williamson, ``Estimating the support of a high-dimensional distribution,'' \emph{Neural Comput.}, vol. 13, no. 7, pp. 1443--1471, 2001.
+\end{thebibliography}
+
+\end{document}
