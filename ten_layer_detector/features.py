@@ -324,7 +324,7 @@ FEATURES: Dict[str, Tuple[Tuple[str, ...], FeatureFn]] = {
 
 # Opt-in features: registered below by ekf.py, left out of available_features() so that existing
 # configs and results are unchanged; request them by name in compute_features.
-OPT_IN = ("ekf_innov_m", "ekf_innov_vel_mps", "since_reset_s", "reset_recent_5s")
+OPT_IN = ("ekf_innov_m", "ekf_innov_vel_mps", "since_reset_s", "reset_recent_5s", "mad_dd", "rho_va", "slope_p", "drift_corr_resid", "dr_pos_m", "dr_head_rad", "x2_nis_window")
 
 CN0_FEATURES = ("cn0_shift_db", "cn0_std_drop_db", "cn0_rise_db", "cn0_fall_db")
 
@@ -394,6 +394,19 @@ def f_reset_recent(frame, cfg):
 def _register_opt_in() -> None:
     from .ekf import f_ekf_innov, f_ekf_innov_vel
 
+    from .baselines.drift_corrected import f_drift_corr_resid
+    from .baselines.kf_innovation import f_x2_nis_window
+    from .baselines.xie_layer1 import f_mad_dd, f_rho_va, f_slope_p
+    from .baselines.xie_layer2 import f_dr_head, f_dr_pos
+
+    nav = ("t_gnss_s", "lat_deg", "lon_deg", "vel_n_mps", "vel_e_mps", "roll_rad", "pitch_rad", "yaw_rad", "acc_bx_mps2", "acc_by_mps2", "acc_bz_mps2")
+    FEATURES["mad_dd"] = (nav, f_mad_dd)
+    FEATURES["rho_va"] = (nav, f_rho_va)
+    FEATURES["slope_p"] = (nav, f_slope_p)
+    FEATURES["drift_corr_resid"] = (nav, f_drift_corr_resid)
+    FEATURES["dr_pos_m"] = (nav + ("vel_d_mps", "gyr_bx_rps", "gyr_by_rps", "gyr_bz_rps"), f_dr_pos)
+    FEATURES["dr_head_rad"] = (nav + ("vel_d_mps", "gyr_bx_rps", "gyr_by_rps", "gyr_bz_rps"), f_dr_head)
+    FEATURES["x2_nis_window"] = (nav, f_x2_nis_window)
     FEATURES["since_reset_s"] = (("t_gnss_s", "lock_ms"), f_since_reset)
     FEATURES["reset_recent_5s"] = (("t_gnss_s", "lock_ms"), f_reset_recent)
 
