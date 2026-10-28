@@ -1,0 +1,44 @@
+{
+  "phase": "Borrowed methods (BORROWED_METHODS_PLAN.md). Written 2026-10-28 before any of its code or data exists.",
+  "source_reading": {
+    "paper": "Xie et al., Robust Two-Layer UAV Spoofing Detection ..., IEEE TNSE vol 13, 2026 (the PDF in the user's '2 layer robust' folder); equations used: (13) decision, (15)-(17) joint statistics, (22)-(25) window statistics, (26)-(28) strapdown, (29) GNSS heading, Algorithm 1 cascade, (14) Kalman correction, (20) threshold objective.",
+    "table_II": "Table II lists only sensor noise levels, the flight and window durations and the GNSS and IMU periods. It gives NO detection thresholds and no speed threshold: the paper finds the thresholds by grid search on its objective (20), which this plan reproduces. v_thre is not given; this plan fixes 1.0 m/s.",
+    "baselines_not_defined": "The paper cites a 'direct comparison method [89]' and 'Kalman filter innovation-based methods [21],[22],[65]' without defining them; only qualitative descriptions exist (innovation methods accumulate position deviation over time). X1 and X2 below are therefore standard generic versions of those families, not the paper's exact baselines, and the paper's 57% speed claim cannot be tested exactly; this is stated wherever they are reported.",
+    "earth_rotation": "Eq. (27) includes Earth-rotation and transport-rate terms. The simulator has none of these in its IMU, so including them would make the strapdown inconsistent with the data; they are omitted."
+  },
+  "P1_attitude": "Already satisfied: the v4 and v5 worlds use the realistic IMU (sim/realism.py realistic_imu): thrust-aligned roll and pitch, body gyro rates consistent with the attitude, noisy attitude estimates (roll_rad, pitch_rad). The plan's premise that attitude is level apart from yaw holds only for the original IMU option. No sim_v6 is created. yaw_rad is the true yaw in the data and is used as the initial heading of each strapdown window.",
+  "common_settings": {
+    "T_W_s": 10.0,
+    "decision_stride_s": 1.0,
+    "v_thre_mps": 1.0,
+    "world": "configs/sim_v5.json (calibrated world), secondary world configs/sim_v4.json at test only",
+    "alarm_budget": "every standalone method (X1, X2, X3b) has its threshold set on clean calibration sessions so that clean events are at most fa_per_hour_target (0.5) per hour, using that method's own native decision (no persistence for X methods); our feature variants use the usual persistence 5 and the usual calibration"
+  },
+  "variants": {
+    "B0": "R1 recipe (0.25 LightGBM + 0.75 one-class SVM ensemble, the 20 v3 features, persistence 5) fitted on the new validation train split; and R0 (locked v4 primary) scored unchanged.",
+    "B1": "B0 plus mad_dd (mean absolute deviation of the displacement residual, Eq 22, magnitude of the 2-D vector, window T_W), rho_va (Eq 23: summed N,E velocity variance over summed N,E variance of the attitude-rotated IMU acceleration, window T_W), slope_p (Eq 24: norm of the least-squares slope of N,E position over window T_W).",
+    "B2": "B0 plus drift-corrected residual: the horizontal residual (GNSS acceleration minus attitude-rotated IMU acceleration, 1 s mean) is averaged over 5 s and compared with an adaptive bias estimate = exponential moving average (tau 60 s) of the same residual evaluated 10 s late (only data at least 10 s old enter), initialised with the warm-up median; feature = norm of the difference.",
+    "B3": "B0 plus dr_pos_m and dr_head_rad: strapdown window (Eq 26 quaternion from gyro, Eq 27 without Earth terms, Eq 28) started every 1 s from GNSS position and velocity and the reported attitude at the window start, run T_W s; residual of IMU position against GNSS position (metres, N and E combined) and of IMU heading against the GNSS heading of Eq 29 (only when speed >= v_thre, else 0), values held between decisions; causal.",
+    "B1+B2, B1+B3": "only if the single variant meets the improvement rule on validation",
+    "X1": "generic direct comparison: strapdown as in B3 over T_W; statistic = position residual (metres); one threshold.",
+    "X2": "generic Kalman-innovation detector: the per-axis Kalman filter of ten_layer_detector/ekf.py (state position, velocity, accelerometer bias; GNSS position and velocity measurements); statistic = mean normalised innovation squared over T_W; one threshold.",
+    "X3a": "Xie's cascade as in Algorithm 1: layer 1 joint statistics (MAD + slope_p) > gamma_pos or (rho_va + slope_v) > gamma_vel; else layer 2: residual max(rLat, rLon, rpsi(if v>=v_thre)) > gamma_res, with Kalman closed-loop bias correction updated only when the decision is H0 (Eq 14, measurement updates at the decision stride); thresholds from the paper's procedure: grid search minimising window-level P_FA + P_MD (Eq 20) on the training split over the quantiles 90, 95, 98, 99, 99.5, 99.9 of each statistic on clean training windows.",
+    "X3b": "the same cascade with the thresholds from the same grid, choosing the combination with the lowest window-level P_MD subject to clean calibration events <= 0.5 per hour (the common alarm budget).",
+    "G1": "LightGBM-family substitute is not used: XGBoost (Gormus's family) with the existing M1_xgboost settings on the 20 v3 features, persistence 5, same split and calibration.",
+    "N1": "Nayfeh-style receiver-only features: the 20 v3 features minus every IMU feature, the barometer feature, the dead-reckoning-from-IMU features and the Galileo difference; LightGBM, persistence 5, same split and calibration."
+  },
+  "datasets": {
+    "sim_b6_val": "python -m ten_layer_detector.world_v4 --quiet-json configs/sim_v5.json --seed 81000 --n-clean 1000 --n-per-attack 15",
+    "sim_b6_weakval": "--seed 82000 --n-clean 25 --n-per-attack 15 --weak",
+    "sim_b6_fahold": "--seed 85000 --n-clean 750 --n-per-attack 0",
+    "test_sets": "generated only for variants that meet the rule, after their configs are locked: sim_b6_test (seed 83000), sim_b6_weaktest (84000), sim_b6_resettest (86000, --force-reset), and the v4-world sim_b6v4_test (seed 87000, no --quiet-json)"
+  },
+  "decision_rule": {
+    "improvement_over_B0 (validation, main world)": "consistent-takeover detection rises by >= 0.05; overall detection does not fall by more than 0.02; for EVERY aircraft type the false-alarm upper 95% bound on sim_b6_fahold (10.4 clean hours per type) is <= 1.0 per hour (at most 4 events per type); p90 delay does not rise by more than 1 s.",
+    "caveat": "validation holds 54 consistent-takeover sessions at best; 0.05 is inside sampling noise, as in earlier rounds, and is applied as written.",
+    "comparison_with_paper_methods": "X1, X2, X3a, X3b are reported beside our variants on the same sessions with the same metric definitions; they are implemented from the equations above and given one review pass before any run; both directions are reported. No claim that our model is better than a paper's method unless these hold and the numbers show it.",
+    "test": "only variants meeting the improvement rule are scored on the fresh test sets, once, with locked configs; all other variants are reported with their validation numbers."
+  },
+  "metrics": "detection (bootstrap 95% interval over sessions), by attack type, matched-power separately, FA events and rate with upper 95% bound per aircraft type, median and p90 delay, weak detection and weak consistent takeover, decision time per window on this machine.",
+  "labels": "all results simulated"
+}
