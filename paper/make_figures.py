@@ -66,7 +66,8 @@ def nuisance():
     ax.set_xticks(list(xs))
     ax.set_xticklabels([n for _, n in fams])
     ax.set_ylabel("Events per minute")
-    ax.legend(fontsize=6.5, frameon=False)
+    ax.set_ylim(0, 17)
+    ax.legend(fontsize=6.5, frameon=False, loc="upper right")
     ax.spines[["top", "right"]].set_visible(False)
     fig.savefig(OUT / "nuisance_rates.png", dpi=300, bbox_inches="tight")
     plt.close(fig)
@@ -74,12 +75,12 @@ def nuisance():
 
 def by_attack_type():
     t = json.loads((ROOT / "results/v4_test.json").read_text())["primary_M2_ensemble_0.25"]["main"]["per_type"]
-    names = {"static": "Static", "step": "Step", "step_then_ramp": "Step-ramp", "ramp_then_step": "Ramp-step", "ramp": "Ramp", "dynamic_takeover": "Dynamic\ntakeover", "consistent_takeover": "Consistent\ntakeover"}
+    names = {"static": "Static", "step": "Step", "step_then_ramp": "Step-\nramp", "ramp_then_step": "Ramp-\nstep", "ramp": "Ramp", "dynamic_takeover": "Dynamic\ntakeover", "consistent_takeover": "Consistent\ntakeover"}
     order = ["static", "step", "step_then_ramp", "ramp_then_step", "ramp", "dynamic_takeover", "consistent_takeover"]
     fig, ax = plt.subplots(figsize=(3.5, 2.2))
     ax.bar(range(len(order)), [t[k] for k in order], color="#33506f")
     ax.set_xticks(range(len(order)))
-    ax.set_xticklabels([names[k] for k in order], fontsize=6.5)
+    ax.set_xticklabels([names[k] for k in order], fontsize=5.6)
     ax.set_ylim(0, 1.05)
     ax.set_ylabel("Detection rate")
     for i, k in enumerate(order):
