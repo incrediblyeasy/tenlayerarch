@@ -60,6 +60,8 @@ def evaluate_alarms(alarms, split, reset_ids):
         out.update(detection=m["all_attacks"]["rate"], detection_ci95=m["all_attacks"]["ci95"], delay_median_s=m["delay_median_s"], delay_p90_s=m["delay_p90_s"],
                    consistent_takeover=float(np.mean(ct)) if ct else float("nan"), n_consistent_takeover=len(ct),
                    per_type={a: r["rate"] for a, r in m["per_type"].items()},
+                   delay_median_by_type={a: (float(np.median([o["delay_s"] for o in outs if o["detected"]])) if any(o["detected"] for o in outs) else float("nan")) for a, outs in attacked.items()},
+                   delay_p90_by_type={a: (float(np.percentile([o["delay_s"] for o in outs if o["detected"]], 90)) if any(o["detected"] for o in outs) else float("nan")) for a, outs in attacked.items()},
                    detection_matched=float(np.mean(matched)) if matched else float("nan"), detection_ordinary=float(np.mean(ordinary)) if ordinary else float("nan"))
     return out
 
