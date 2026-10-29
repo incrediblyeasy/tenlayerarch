@@ -1,0 +1,658 @@
+{
+  "consumer": {
+    "params": {
+      "L_m": 5,
+      "T_s": 5,
+      "R_s": 10
+    },
+    "calibration_table": [
+      {
+        "L": 5,
+        "T": 1,
+        "R": 5,
+        "events": 25,
+        "per_hour": 2.249999999999962
+      },
+      {
+        "L": 5,
+        "T": 1,
+        "R": 10,
+        "events": 25,
+        "per_hour": 2.249999999999962
+      },
+      {
+        "L": 5,
+        "T": 2,
+        "R": 5,
+        "events": 18,
+        "per_hour": 1.6199999999999724
+      },
+      {
+        "L": 5,
+        "T": 2,
+        "R": 10,
+        "events": 18,
+        "per_hour": 1.6199999999999724
+      },
+      {
+        "L": 5,
+        "T": 5,
+        "R": 5,
+        "events": 3,
+        "per_hour": 0.2699999999999954
+      },
+      {
+        "L": 5,
+        "T": 5,
+        "R": 10,
+        "events": 3,
+        "per_hour": 0.2699999999999954
+      },
+      {
+        "L": 10,
+        "T": 1,
+        "R": 5,
+        "events": 3,
+        "per_hour": 0.2699999999999954
+      },
+      {
+        "L": 10,
+        "T": 1,
+        "R": 10,
+        "events": 2,
+        "per_hour": 0.17999999999999694
+      },
+      {
+        "L": 10,
+        "T": 2,
+        "R": 5,
+        "events": 1,
+        "per_hour": 0.08999999999999847
+      },
+      {
+        "L": 10,
+        "T": 2,
+        "R": 10,
+        "events": 1,
+        "per_hour": 0.08999999999999847
+      },
+      {
+        "L": 10,
+        "T": 5,
+        "R": 5,
+        "events": 0,
+        "per_hour": 0.0
+      },
+      {
+        "L": 10,
+        "T": 5,
+        "R": 10,
+        "events": 0,
+        "per_hour": 0.0
+      },
+      {
+        "L": 20,
+        "T": 1,
+        "R": 5,
+        "events": 2,
+        "per_hour": 0.17999999999999694
+      },
+      {
+        "L": 20,
+        "T": 1,
+        "R": 10,
+        "events": 1,
+        "per_hour": 0.08999999999999847
+      },
+      {
+        "L": 20,
+        "T": 2,
+        "R": 5,
+        "events": 0,
+        "per_hour": 0.0
+      },
+      {
+        "L": 20,
+        "T": 2,
+        "R": 10,
+        "events": 0,
+        "per_hour": 0.0
+      },
+      {
+        "L": 20,
+        "T": 5,
+        "R": 5,
+        "events": 0,
+        "per_hour": 0.0
+      },
+      {
+        "L": 20,
+        "T": 5,
+        "R": 10,
+        "events": 0,
+        "per_hour": 0.0
+      },
+      {
+        "L": 40,
+        "T": 1,
+        "R": 5,
+        "events": 1,
+        "per_hour": 0.08999999999999847
+      },
+      {
+        "L": 40,
+        "T": 1,
+        "R": 10,
+        "events": 1,
+        "per_hour": 0.08999999999999847
+      },
+      {
+        "L": 40,
+        "T": 2,
+        "R": 5,
+        "events": 0,
+        "per_hour": 0.0
+      },
+      {
+        "L": 40,
+        "T": 2,
+        "R": 10,
+        "events": 0,
+        "per_hour": 0.0
+      },
+      {
+        "L": 40,
+        "T": 5,
+        "R": 5,
+        "events": 0,
+        "per_hour": 0.0
+      },
+      {
+        "L": 40,
+        "T": 5,
+        "R": 10,
+        "events": 0,
+        "per_hour": 0.0
+      },
+      {
+        "L": 80,
+        "T": 1,
+        "R": 5,
+        "events": 0,
+        "per_hour": 0.0
+      },
+      {
+        "L": 80,
+        "T": 1,
+        "R": 10,
+        "events": 0,
+        "per_hour": 0.0
+      },
+      {
+        "L": 80,
+        "T": 2,
+        "R": 5,
+        "events": 0,
+        "per_hour": 0.0
+      },
+      {
+        "L": 80,
+        "T": 2,
+        "R": 10,
+        "events": 0,
+        "per_hour": 0.0
+      },
+      {
+        "L": 80,
+        "T": 5,
+        "R": 5,
+        "events": 0,
+        "per_hour": 0.0
+      },
+      {
+        "L": 80,
+        "T": 5,
+        "R": 10,
+        "events": 0,
+        "per_hour": 0.0
+      }
+    ],
+    "calibration_hours": 11.1111111111113,
+    "per_attack_type": {
+      "static": {
+        "n": 240,
+        "uncapped_median": 228.7695133408148,
+        "uncapped_p95": 1000.9369200995212,
+        "capped_median": 168.05675368411957,
+        "capped_p95": 301.32702998538304,
+        "hold_frac_mean": 0.87082693752526,
+        "hold_frac_median": 0.8733667062616663,
+        "never_held": 0
+      },
+      "step": {
+        "n": 240,
+        "uncapped_median": 52.95050726989916,
+        "uncapped_p95": 96.06059206612368,
+        "capped_median": 65.80557471286565,
+        "capped_p95": 125.78748901206434,
+        "hold_frac_mean": 0.867746189891876,
+        "hold_frac_median": 0.8732394366197183,
+        "never_held": 0
+      },
+      "ramp": {
+        "n": 240,
+        "uncapped_median": 37.48952415923857,
+        "uncapped_p95": 70.56949001996706,
+        "capped_median": 19.72424386891636,
+        "capped_p95": 123.6961129528052,
+        "hold_frac_mean": 0.5961551764916867,
+        "hold_frac_median": 0.6970509383378016,
+        "never_held": 22
+      },
+      "step_then_ramp": {
+        "n": 240,
+        "uncapped_median": 34.89034183415649,
+        "uncapped_p95": 54.20539280597756,
+        "capped_median": 33.793548454096296,
+        "capped_p95": 145.2229326373254,
+        "hold_frac_mean": 0.8578596849257867,
+        "hold_frac_median": 0.8695652173913043,
+        "never_held": 1
+      },
+      "ramp_then_step": {
+        "n": 240,
+        "uncapped_median": 34.30638937084106,
+        "uncapped_p95": 54.44834456693413,
+        "capped_median": 37.777836101437764,
+        "capped_p95": 73.9732020728372,
+        "hold_frac_mean": 0.5800738685896031,
+        "hold_frac_median": 0.584876769453811,
+        "never_held": 0
+      },
+      "consistent_takeover": {
+        "n": 240,
+        "uncapped_median": 46.94793212388973,
+        "uncapped_p95": 107.53697253330544,
+        "capped_median": 46.994209202009586,
+        "capped_p95": 108.85668105253743,
+        "hold_frac_mean": 0.005157661124794746,
+        "hold_frac_median": 0.0,
+        "never_held": 237
+      },
+      "dynamic_takeover": {
+        "n": 240,
+        "uncapped_median": 79.10061214557658,
+        "uncapped_p95": 259.804331578759,
+        "capped_median": 90.65373407381716,
+        "capped_p95": 384.95492601597215,
+        "hold_frac_mean": 0.1281805767627239,
+        "hold_frac_median": 0.0,
+        "never_held": 148
+      }
+    },
+    "clean_holds": {
+      "fahold_per_airframe": {
+        "multirotor_hover": {
+          "events": 5,
+          "hours": 10.416666666666837,
+          "per_hour": 0.47999999999999216,
+          "upper95": 1.120159879614958
+        },
+        "multirotor_maneuver": {
+          "events": 6,
+          "hours": 10.416666666666837,
+          "per_hour": 0.5759999999999906,
+          "upper95": 1.2537095061617733
+        },
+        "fixed_wing": {
+          "events": 3,
+          "hours": 10.416666666666837,
+          "per_hour": 0.2879999999999953,
+          "upper95": 0.8416582146952493
+        },
+        "large_slow": {
+          "events": 2,
+          "hours": 10.416666666666837,
+          "per_hour": 0.19199999999999687,
+          "upper95": 0.6935700161014888
+        }
+      },
+      "fahold_total_per_hour": 0.38399999999999374,
+      "fahold_total_upper95": 0.6235919423414523,
+      "eval_clean_events": 0
+    },
+    "acceptance": {
+      "p95_error_reduction": -0.012272137555511486,
+      "max_hold_per_hour_by_airframe": 0.5759999999999906,
+      "accepted": false
+    }
+  },
+  "tactical": {
+    "params": {
+      "L_m": 5,
+      "T_s": 5,
+      "R_s": 10
+    },
+    "calibration_table": [
+      {
+        "L": 5,
+        "T": 1,
+        "R": 5,
+        "events": 24,
+        "per_hour": 2.1599999999999633
+      },
+      {
+        "L": 5,
+        "T": 1,
+        "R": 10,
+        "events": 24,
+        "per_hour": 2.1599999999999633
+      },
+      {
+        "L": 5,
+        "T": 2,
+        "R": 5,
+        "events": 17,
+        "per_hour": 1.5299999999999738
+      },
+      {
+        "L": 5,
+        "T": 2,
+        "R": 10,
+        "events": 17,
+        "per_hour": 1.5299999999999738
+      },
+      {
+        "L": 5,
+        "T": 5,
+        "R": 5,
+        "events": 1,
+        "per_hour": 0.08999999999999847
+      },
+      {
+        "L": 5,
+        "T": 5,
+        "R": 10,
+        "events": 1,
+        "per_hour": 0.08999999999999847
+      },
+      {
+        "L": 10,
+        "T": 1,
+        "R": 5,
+        "events": 3,
+        "per_hour": 0.2699999999999954
+      },
+      {
+        "L": 10,
+        "T": 1,
+        "R": 10,
+        "events": 2,
+        "per_hour": 0.17999999999999694
+      },
+      {
+        "L": 10,
+        "T": 2,
+        "R": 5,
+        "events": 1,
+        "per_hour": 0.08999999999999847
+      },
+      {
+        "L": 10,
+        "T": 2,
+        "R": 10,
+        "events": 1,
+        "per_hour": 0.08999999999999847
+      },
+      {
+        "L": 10,
+        "T": 5,
+        "R": 5,
+        "events": 0,
+        "per_hour": 0.0
+      },
+      {
+        "L": 10,
+        "T": 5,
+        "R": 10,
+        "events": 0,
+        "per_hour": 0.0
+      },
+      {
+        "L": 20,
+        "T": 1,
+        "R": 5,
+        "events": 2,
+        "per_hour": 0.17999999999999694
+      },
+      {
+        "L": 20,
+        "T": 1,
+        "R": 10,
+        "events": 1,
+        "per_hour": 0.08999999999999847
+      },
+      {
+        "L": 20,
+        "T": 2,
+        "R": 5,
+        "events": 0,
+        "per_hour": 0.0
+      },
+      {
+        "L": 20,
+        "T": 2,
+        "R": 10,
+        "events": 0,
+        "per_hour": 0.0
+      },
+      {
+        "L": 20,
+        "T": 5,
+        "R": 5,
+        "events": 0,
+        "per_hour": 0.0
+      },
+      {
+        "L": 20,
+        "T": 5,
+        "R": 10,
+        "events": 0,
+        "per_hour": 0.0
+      },
+      {
+        "L": 40,
+        "T": 1,
+        "R": 5,
+        "events": 1,
+        "per_hour": 0.08999999999999847
+      },
+      {
+        "L": 40,
+        "T": 1,
+        "R": 10,
+        "events": 1,
+        "per_hour": 0.08999999999999847
+      },
+      {
+        "L": 40,
+        "T": 2,
+        "R": 5,
+        "events": 0,
+        "per_hour": 0.0
+      },
+      {
+        "L": 40,
+        "T": 2,
+        "R": 10,
+        "events": 0,
+        "per_hour": 0.0
+      },
+      {
+        "L": 40,
+        "T": 5,
+        "R": 5,
+        "events": 0,
+        "per_hour": 0.0
+      },
+      {
+        "L": 40,
+        "T": 5,
+        "R": 10,
+        "events": 0,
+        "per_hour": 0.0
+      },
+      {
+        "L": 80,
+        "T": 1,
+        "R": 5,
+        "events": 0,
+        "per_hour": 0.0
+      },
+      {
+        "L": 80,
+        "T": 1,
+        "R": 10,
+        "events": 0,
+        "per_hour": 0.0
+      },
+      {
+        "L": 80,
+        "T": 2,
+        "R": 5,
+        "events": 0,
+        "per_hour": 0.0
+      },
+      {
+        "L": 80,
+        "T": 2,
+        "R": 10,
+        "events": 0,
+        "per_hour": 0.0
+      },
+      {
+        "L": 80,
+        "T": 5,
+        "R": 5,
+        "events": 0,
+        "per_hour": 0.0
+      },
+      {
+        "L": 80,
+        "T": 5,
+        "R": 10,
+        "events": 0,
+        "per_hour": 0.0
+      }
+    ],
+    "calibration_hours": 11.1111111111113,
+    "per_attack_type": {
+      "static": {
+        "n": 240,
+        "uncapped_median": 228.7695133408148,
+        "uncapped_p95": 1000.9369200995212,
+        "capped_median": 164.3989597149721,
+        "capped_p95": 293.4693201800237,
+        "hold_frac_mean": 0.87082693752526,
+        "hold_frac_median": 0.8733667062616663,
+        "never_held": 0
+      },
+      "step": {
+        "n": 240,
+        "uncapped_median": 52.95050726989916,
+        "uncapped_p95": 96.06059206612368,
+        "capped_median": 52.76173000897363,
+        "capped_p95": 96.06023294158375,
+        "hold_frac_mean": 0.8688750897276724,
+        "hold_frac_median": 0.8732394366197183,
+        "never_held": 0
+      },
+      "ramp": {
+        "n": 240,
+        "uncapped_median": 37.48952415923857,
+        "uncapped_p95": 70.56949001996706,
+        "capped_median": 11.833690292296534,
+        "capped_p95": 16.32379992018895,
+        "hold_frac_mean": 0.5966240947277441,
+        "hold_frac_median": 0.6963599722904465,
+        "never_held": 21
+      },
+      "step_then_ramp": {
+        "n": 240,
+        "uncapped_median": 34.89034183415649,
+        "uncapped_p95": 54.20539280597756,
+        "capped_median": 18.45100914112261,
+        "capped_p95": 28.933159561330346,
+        "hold_frac_mean": 0.8552998476822936,
+        "hold_frac_median": 0.8695652173913043,
+        "never_held": 2
+      },
+      "ramp_then_step": {
+        "n": 240,
+        "uncapped_median": 34.30638937084106,
+        "uncapped_p95": 54.44834456693413,
+        "capped_median": 30.95855559465609,
+        "capped_p95": 53.07728603287439,
+        "hold_frac_mean": 0.578683156426385,
+        "hold_frac_median": 0.584876769453811,
+        "never_held": 0
+      },
+      "consistent_takeover": {
+        "n": 240,
+        "uncapped_median": 46.94793212388973,
+        "uncapped_p95": 107.53697253330544,
+        "capped_median": 46.994209202009586,
+        "capped_p95": 108.85668105253743,
+        "hold_frac_mean": 0.007240994458128079,
+        "hold_frac_median": 0.0,
+        "never_held": 237
+      },
+      "dynamic_takeover": {
+        "n": 240,
+        "uncapped_median": 79.10061214557658,
+        "uncapped_p95": 259.804331578759,
+        "capped_median": 87.25455014597077,
+        "capped_p95": 329.78533583575427,
+        "hold_frac_mean": 0.11853748185883758,
+        "hold_frac_median": 0.0,
+        "never_held": 154
+      }
+    },
+    "clean_holds": {
+      "fahold_per_airframe": {
+        "multirotor_hover": {
+          "events": 3,
+          "hours": 10.416666666666837,
+          "per_hour": 0.2879999999999953,
+          "upper95": 0.8416582146952493
+        },
+        "multirotor_maneuver": {
+          "events": 3,
+          "hours": 10.416666666666837,
+          "per_hour": 0.2879999999999953,
+          "upper95": 0.8416582146952493
+        },
+        "fixed_wing": {
+          "events": 3,
+          "hours": 10.416666666666837,
+          "per_hour": 0.2879999999999953,
+          "upper95": 0.8416582146952493
+        },
+        "large_slow": {
+          "events": 1,
+          "hours": 10.416666666666837,
+          "per_hour": 0.09599999999999843,
+          "upper95": 0.5348777655301254
+        }
+      },
+      "fahold_total_per_hour": 0.23999999999999608,
+      "fahold_total_upper95": 0.4413685450084195,
+      "eval_clean_events": 1
+    },
+    "acceptance": {
+      "p95_error_reduction": -0.012272137555511486,
+      "max_hold_per_hour_by_airframe": 0.2879999999999953,
+      "accepted": false
+    }
+  }
+}
