@@ -34,6 +34,7 @@ def evaluate_alarms(alarms, split, reset_ids):
     """Metrics from one boolean alarm array per session (same fields as r2_run.evaluate)."""
     clean, attacked, per_plat = [], {}, {p: {"events": 0, "hours": 0.0, "det": []} for p in PLATFORMS}
     ct, matched, ordinary = [], [], []
+    detected = {}
     for alarm, (s, _), act in zip(alarms, split.items, split.active):
         sid = str(s["session_id"].iloc[0])
         p = platform(sid)
@@ -47,6 +48,7 @@ def evaluate_alarms(alarms, split, reset_ids):
             o = session_outcome(alarm, t, float(s["attack_onset_s"].iloc[0]), act)
             attacked.setdefault(session_type(s), []).append(o)
             per_plat[p]["det"].append(o["detected"])
+            detected[sid] = bool(o["detected"])
             (matched if "_m_" in sid else ordinary).append(o["detected"])
             if session_type(s) == "consistent_takeover":
                 ct.append(o["detected"])
@@ -62,6 +64,7 @@ def evaluate_alarms(alarms, split, reset_ids):
                    per_type={a: r["rate"] for a, r in m["per_type"].items()},
                    delay_median_by_type={a: (float(np.median([o["delay_s"] for o in outs if o["detected"]])) if any(o["detected"] for o in outs) else float("nan")) for a, outs in attacked.items()},
                    delay_p90_by_type={a: (float(np.percentile([o["delay_s"] for o in outs if o["detected"]], 90)) if any(o["detected"] for o in outs) else float("nan")) for a, outs in attacked.items()},
+                   detected=detected,
                    detection_matched=float(np.mean(matched)) if matched else float("nan"), detection_ordinary=float(np.mean(ordinary)) if ordinary else float("nan"))
     return out
 
