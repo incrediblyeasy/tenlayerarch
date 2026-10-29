@@ -1,0 +1,24 @@
+{
+  "phase": "CODE_FIX_PLAN step 3 (B2): independent checks. Written 2026-10-29 before any v8-world data exists.",
+  "world": "configs/sim_v8_iono.json",
+  "features": {
+    "cmc_shift_m": "code-carrier level shift (ten_layer_detector/features.py f_cmc_shift; unit tests in tests/test_new_features.py): the 1 s mean of code minus carrier against the median of the reference window 3 to 13 s earlier; 0 for 13 s after a flagged lock reset. It needs no ionosphere model because it looks at the change, not the absolute level (the plan's wording 'after removing the ionosphere model used by the receiver' would add only a smooth known curve to a level that is compared with its own past).",
+    "ephemeris_residual": "NOT IMPLEMENTED, with the reason. A pseudorange check against the broadcast orbit works only if the residual is smaller than the effect looked for. From the simulator's own ionosphere parameters (400 draws, 30 degrees elevation, vertical delay 3-12 m with obliquity): the slant delay has median 14.3 m (5th-95th percentile 6.3-21.9 m); a receiver model that removes half leaves 7.2 m (3.2-11.0 m). The broadcast orbit error to be checked is about 1 m along the line of sight (nominal broadcast signal-in-space error, 0.5-1 m) and the pseudorange noise is 0.5 m. A single-frequency ephemeris residual is therefore dominated by the ionosphere residual by a factor of three to eleven, so the check cannot be informative here, and a simulated version would only restate the assumed sizes and the assumption that spoofers use the broadcast ephemeris. This is a deviation from the plan, recorded here before any run. Dual-frequency data would change the picture; the bench receiver's capability is in PHASE0_HARDWARE_INVENTORY.md."
+  },
+  "datasets": {
+    "sim_v8_val": "python -m ten_layer_detector.world_v4 --quiet-json configs/sim_v5.json --iono-unmatched-ordinary --seed 101000 --n-clean 1000 --n-per-attack 15 (train and calibration split)",
+    "sim_v8_eval": "--seed 102000 --n-clean 100 --n-per-attack 60 (240 consistent-takeover sessions, half ordinary and half matched-power)",
+    "sim_v8_match": "--seed 108000 --n-clean 1500 --n-per-attack 0 (clean, 83.3 h, matching set)",
+    "sim_v8_verify": "--seed 109000 --n-clean 750 --n-per-attack 0 (clean, 41.7 h, verification set)",
+    "sim_v8_test": "--seed 103000 --n-clean 1500 --n-per-attack 40; generated only if the rule is met, opened once"
+  },
+  "methods": "B0 (the ten-layer recipe: 0.25 LightGBM + 0.75 one-class SVM ensemble, 20 v3 features, persistence 5) and B0 + cmc_shift_m, each fitted on sim_v8_val train and calibrated on its calibration split.",
+  "matched_false_alarm_procedure": "As in configs/borrowed_v6_amend1.json: each method's threshold is the lowest whose clean event count on sim_v8_match is at most 65 (95% Poisson upper bound of at most 1 per hour over 83.3 h); false alarms are re-measured on sim_v8_verify; detection and delay on sim_v8_eval.",
+  "rule": {
+    "enter_the_model": "cmc_shift_m enters only if, at the matched false-alarm level on sim_v8_eval, consistent-takeover detection rises by at least 0.05 over B0, AND the false-alarm rate on sim_v8_verify for every airframe is not above 1.0 per hour (upper 95% bound) or, where B0 itself is above 1.0 for an airframe, not above B0's own bound for that airframe (clarification written here: the borrowed-methods study showed that no method meets 1.0 for every airframe at this matched level, so the literal wording would make the rule unmeetable).",
+    "reporting_that_prevents_over_claiming": "Detection is reported separately for ordinary attackers (which do not reproduce the divergence) and for matched-power attackers (which do), per attack type, and with the 95% interval; the gain on matched-power attackers is the one that bears on a careful adversary."
+  },
+  "if_rule_met": "lock this config and score sim_v8_test once",
+  "targets_unchanged": "configs/gate_targets_v4.json",
+  "labels": "all results simulated; the world's assumption about spoofer behaviour decides the size of the effect"
+}

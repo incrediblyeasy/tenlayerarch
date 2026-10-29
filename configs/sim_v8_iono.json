@@ -1,0 +1,8 @@
+{
+  "version": "sim-8.0 (CODE_FIX_PLAN step 3)",
+  "note": "The v8 world is the calibrated v5 world (configs/sim_v5.json: realistic IMU, ionosphere, multipath, four airframes, quiet clean-flight nuisances) with one stated change to the attackers: ordinary attackers do NOT reproduce the ionospheric code-carrier divergence (iono_matched false), while matched-power (careful) attackers do (iono_matched true).",
+  "ionosphere_term": "Already in the simulator since round 1 (sim/realism.py iono_delay, applied in generate.py): vertical delay 3-12 m with a 10% slow variation, thin-shell obliquity factor; code delayed and carrier advanced by the same slant amount, so code minus carrier carries twice the delay. A unit test (tests/test_new_features.py) checks the opposite signs, the equal size and the obliquity ratio.",
+  "assumption_that_decides_the_result": "Whether a spoofer reproduces the divergence is an assumption of the world, not a measurement. The motivation is that simple software spoofers commonly synthesise code and carrier from one modelled range, so the carrier does not advance by the ionospheric amount; this should be verified against the spoofer used in the bench work. Careful attackers are assumed to reproduce it. Any gain on ordinary attackers therefore follows from this assumption and says how much a divergence check could give if it holds; it says nothing about attackers that reproduce the divergence, which are reported separately.",
+  "ephemeris_error": "Not added. See configs/b2_checks.json (budget).",
+  "world_v4_flags": "python -m ten_layer_detector.world_v4 --quiet-json configs/sim_v5.json --iono-unmatched-ordinary"
+}
