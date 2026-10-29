@@ -324,7 +324,7 @@ FEATURES: Dict[str, Tuple[Tuple[str, ...], FeatureFn]] = {
 
 # Opt-in features: registered below by ekf.py, left out of available_features() so that existing
 # configs and results are unchanged; request them by name in compute_features.
-OPT_IN = ("ekf_innov_m", "ekf_innov_vel_mps", "since_reset_s", "reset_recent_5s", "mad_dd", "rho_va", "slope_p", "drift_corr_resid", "dr_pos_m", "dr_head_rad", "x2_nis_window")
+OPT_IN = ("ekf_innov_m", "ekf_innov_vel_mps", "since_reset_s", "reset_recent_5s", "mad_dd", "rho_va", "slope_p", "drift_corr_resid", "dr_pos_m", "dr_head_rad", "x2_nis_window", "cmc_shift_m")
 
 CN0_FEATURES = ("cn0_shift_db", "cn0_std_drop_db", "cn0_rise_db", "cn0_fall_db")
 
@@ -363,6 +363,29 @@ def acceleration_residual(frame: pd.DataFrame, cfg: DetectorConfig = DEFAULT_DET
 
 def position_velocity_residual(frame: pd.DataFrame, cfg: DetectorConfig = DEFAULT_DETECTOR_CONFIG) -> np.ndarray:
     return f_posvel(frame, cfg)
+
+
+def f_cmc_shift(frame, cfg):
+    """Level shift of code minus carrier (m): the 1 s mean against the median of the reference window 3 to 13 s earlier.
+
+    Code minus carrier carries twice the ionospheric delay (code delayed, carrier advanced by the same amount) and
+    the integer ambiguity; the clock and geometry cancel. A spoofer that does not reproduce the divergence moves the
+    level by several metres at onset. After a flagged lock reset (a new ambiguity) the feature is 0 for 13 s, because
+    the reference window then mixes two ambiguities. Causal."""
+    dt = _dt(frame)
+    n1 = max(1, int(round(1.0 / dt)))
+    lag, win = int(round(3.0 / dt)), int(round(10.0 / dt))
+    cmc = frame["pr_m"].to_numpy(dtype=float) - frame["cp_cycles"].to_numpy(dtype=float) * L1_LAMBDA
+    recent = trailing_mean(cmc, n1)
+    base = pd.Series(cmc).rolling(win, min_periods=win).median().shift(lag).to_numpy()
+    out = np.nan_to_num(np.abs(recent - base))
+    last = -10**9
+    for k, f in enumerate(reset_flags(frame)):
+        if f:
+            last = k
+        if k - last < lag + win:
+            out[k] = 0.0
+    return out
 
 
 def reset_flags(frame) -> np.ndarray:
@@ -407,6 +430,7 @@ def _register_opt_in() -> None:
     FEATURES["dr_pos_m"] = (nav + ("vel_d_mps", "gyr_bx_rps", "gyr_by_rps", "gyr_bz_rps"), f_dr_pos)
     FEATURES["dr_head_rad"] = (nav + ("vel_d_mps", "gyr_bx_rps", "gyr_by_rps", "gyr_bz_rps"), f_dr_head)
     FEATURES["x2_nis_window"] = (nav, f_x2_nis_window)
+    FEATURES["cmc_shift_m"] = (("t_gnss_s", "pr_m", "cp_cycles", "lock_ms"), f_cmc_shift)
     FEATURES["since_reset_s"] = (("t_gnss_s", "lock_ms"), f_since_reset)
     FEATURES["reset_recent_5s"] = (("t_gnss_s", "lock_ms"), f_reset_recent)
 
