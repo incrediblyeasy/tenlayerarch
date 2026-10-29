@@ -59,3 +59,17 @@ Earlier rounds: `sim_v1`, `sim_dev` (first comparison), `sim_fa` (small, 1620 se
 | `sim_b6_verify` | clean-only verification set (seed 89000, 750 per airframe) | 3000 | `1f23b7462b35b696` |
 
 `sim_b6_test` and companions were not generated: no variant passed the pre-registered rule.
+
+## CODE_FIX_PLAN datasets (simulated)
+
+| Dataset | Content | Sessions | Hash |
+|---|---|---|---|
+| `b1_consumer_val` / `b1_tactical_val` | seed 91000, consumer / tactical IMU | 4420 each | `c74f8e05e946dcd6` / `6d3f1e82ebeafafa` |
+| `b1_consumer_eval` / `b1_tactical_eval` | seed 92000, attacked evaluation | 2080 each | `dab16904aee5b47d` / `525d8c1f14b6656e` |
+| `b1_consumer_fahold` / `b1_tactical_fahold` | seed 95000, clean only | 3000 each | `40a0113a868bce23` / `b8b1b98d8c0d849c` |
+| `sim_v8_val` | seed 101000 | 4420 | `b96896d9567aa6b2` |
+| `sim_v8_eval` | seed 102000 | 2080 | `fc1ad24a5eef1999` |
+| `sim_v8_match` | seed 108000 | 6000 | `8200d26456b9548d` |
+| `sim_v8_verify` | seed 109000, clean only | 3000 | `067fbd4f7ac6f905` |
+
+`sim_v8_test` was not generated (step 3 rule not met). `b1_*_test` (seed 93000) was generated because the step 1 rule was met; its hashes are `b1_consumer_test` `c49dc2547142ad4e` and `b1_tactical_test` `6ab31ca19bf505ae` (7120 sessions each).

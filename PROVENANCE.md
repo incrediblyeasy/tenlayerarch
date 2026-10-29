@@ -71,3 +71,5 @@ They are large (233 MB for `sim_fa2` alone) and are rebuilt deterministically fr
 ## 7. Hardware code
 
 The RXM-RAWX decoder, `UBXStream`, `read_serial` and the DataFlash `.bin` reader have been tested on synthetic bytes only. `io/assemble.py` turns decoded messages into detector rows (round-trip tested on synthetic frames only). A real recording will lack some simulator columns, so the model must be retrained on the available columns before real data can be scored.
+
+CODE_FIX_PLAN (2026-10-29): numbers in reports_v7/step1_imu_grade.md come from results/b1_imu_grade.json and results/b1_imu_grade_test.json (configs/b1_imu_grade.json, 1b5816f); step 3 from results/b2_checks.json (configs/b2_checks.json, 71df9a8). Simulated only.

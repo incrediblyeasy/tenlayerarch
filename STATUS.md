@@ -45,3 +45,5 @@ Adopted model: LightGBM (configs/adopted_model.json), chosen after pre-registere
 - Layers 3 and 7, attack naming (0.79), vote vs layer 10: see earlier notes.
 
 - Hardware readers (RXM-RAWX, NAV-DOP, UBXStream/read_serial, DataFlash .bin) and the row assembler (io/assemble.py: UBX epochs -> detector rows; DataFlash IMU/ATT/BARO merge by clock offset) exist; round-trip tested on synthetic frames only. A real recording will have fewer columns than the simulator (no Galileo-only solution, maybe no IMU), so the model must be retrained on the simulated data restricted to those columns before it can score real data.
+
+CODE_FIX_PLAN (2026-10-29, simulated): Step 1 tactical IMU: rule met by B2 only; locked test (seed 93000) consistent takeover 0.831 (0.766-0.881) tactical vs 0.481 consumer (reports_v7/step1_imu_grade.md). Step 2 bounded error cap: not accepted (reports_v7/step2_mitigation.md). Step 3 code-carrier level shift: +0.075 consistent takeover at matched FA but hover FA rule failed, not accepted; ephemeris check not built (reports_v7/step3_checks.md). Step 4: delay measured by type (reports_v7/step4_delay_by_type.md); faster alarm path not tested.

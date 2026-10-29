@@ -50,3 +50,8 @@ Real clean Nayfeh recordings (12 flights, 63.9 min): satellite-count drops 2.07/
 
 ## Borrowed methods and matched false-alarm comparison (simulated, calibrated world; reports_v6/final.md)
 Matched level: threshold with a 95% Poisson upper bound of at most 1 FA/h on an 83.3 h clean set (<= 65 events); re-measured on 41.7 h: 0.34-1.42/h. Detection (validation attacked sessions): ten-layer recipe 0.865 (0.795-0.914), + drift-corrected residual 0.913, + strapdown 0.905, + Xie layer-1 0.889, XGBoost on our features 0.897, receiver-only XGBoost 0.825 and LightGBM 0.833, generic Kalman innovation 0.849 (consistent takeover 0.00), generic direct comparison 0.429, Xie two-layer cascade 0.087 (0.206 at 5 FA/h). Consistent takeover 0.44 for all full-input learned variants, 0.33 receiver-only. State: no ranking among the full-input learned methods (intervals overlap); the Xie result is under a consumer-grade simulated IMU and an un-normalised airframe mix; X1 and X2 are generic.
+
+## CODE_FIX_PLAN (simulated)
+- Tactical IMU, B2, consistent takeover on locked test: 0.831 (0.766-0.881) vs consumer 0.481 (0.405-0.558): results/b1_imu_grade_test.json.
+- Same, B0: 0.487 vs 0.481 (no change).
+- Code-carrier level shift: consistent takeover 0.512 to 0.588 at matched FA, not accepted (hover FA): results/b2_checks.json.
