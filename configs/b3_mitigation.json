@@ -1,0 +1,34 @@
+{
+  "phase": "CODE_FIX_PLAN step 2 (B3): bounded position error. Written 2026-10-29 before any mitigation result exists.",
+  "code": "ten_layer_detector/mitigation.py (run_cap), tested in tests/test_mitigation.py. The 'inertial estimate' of the plan is a per-axis Kalman filter [position, velocity, accelerometer bias] driven by the attitude-rotated IMU and corrected by GNSS once per second except while the GNSS is rejected or held (the plan says 'the existing dead-reckoning code': the existing dead_reckoning_m feature integrates GNSS velocity, which a consistent takeover also forges, so it cannot serve as an independent inertial estimate; the filter in baselines/xie_layer2.py is used instead).",
+  "data": "Reuses the paired worlds of step 1 (configs/b1_imu_grade.json): calibration on the clean sessions of the calibration split of b1_<grade>_val; evaluation on b1_<grade>_eval (1680 attacked sessions, 240 per attack type, and 400 clean) and b1_<grade>_fahold (3000 clean sessions, 750 per airframe, 41.7 h). A fresh test set (seed 94000, 1500 clean + 40 per attack type per airframe, generated only after the acceptance rule is met on validation) is opened once.",
+  "grids": {
+    "L_m": [
+      5,
+      10,
+      20,
+      40,
+      80
+    ],
+    "T_s": [
+      1,
+      2,
+      5
+    ],
+    "R_s": [
+      5,
+      10
+    ]
+  },
+  "fixed": {
+    "warmup_s": 10,
+    "update_s": 1.0
+  },
+  "calibration_rule": "From clean calibration sessions only, per IMU grade: for each (T, R) take the smallest L in the grid whose hold-event rate on the clean calibration sessions is at most 0.5 per hour; then take the (T, R) pair with the smallest such L; ties go to the smaller T, then the larger R. The result is the cap parameters of that grade; no attacked session is used to choose them. If no L in the grid meets 0.5 per hour for a pair, that pair is dropped.",
+  "position_error": "For each attacked session the unspoofed twin (the same session seed generated as clean, which is identical before onset and stays on the true track after it) gives the reference track; error(t) = horizontal distance between the output and the twin's GNSS track (which contains about 1 m of ordinary receiver noise). Measure per session: maximum error from onset to the end, with and without the cap.",
+  "measures": "per attack type and grade: median and 95th percentile of the maximum position error, uncapped and capped (m); the share of post-onset time on the inertial estimate (median and mean); hold events on clean sessions, per hour, overall and per airframe with the Poisson upper 95% bound; the number of attacked sessions never held.",
+  "acceptance": "Per grade: the cap is accepted if (a) the 95th percentile of the maximum position error for consistent takeover falls by at least 50% against no cap on the evaluation set, and (b) hold events on clean sessions are at most 1 per hour for every airframe (point estimate on b1_<grade>_fahold). The result is reported with its grade and its calibrated L, T, R, not as a single number.",
+  "if_accepted": "generate the fresh test set (seed 94000) for that grade, score once with the locked parameters, report.",
+  "targets_unchanged": "configs/gate_targets_v4.json",
+  "labels": "all results simulated"
+}
