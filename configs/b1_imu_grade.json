@@ -1,0 +1,39 @@
+{
+  "phase": "CODE_FIX_PLAN.md step 1 (B1): is IMU grade the limit on consistent-takeover detection? Written 2026-10-29 before any B1 data exists.",
+  "plan_deviation": "The plan names ten_layer_detector/sim/sensors.py imu_signal. The v4/v5 worlds, where the consumer-grade assumptions live, use realistic_imu in sim/realism.py (imu_signal is the original level-body IMU with different, smaller noise). The grade is implemented in realistic_imu; imu_signal is untouched.",
+  "table_II_source": "Xie et al., IEEE TNSE vol. 13, 2026, Table II (rendered from the PDF): accelerometer noise 1.04e-5 g/sqrt(Hz); gyroscope noise 3.43e-2 deg/sqrt(s); accelerometer initial bias 3.21e-4 g; gyroscope initial bias 1.81e-2 deg/s. Their symbols are written as variances but the units are those of the quantity, so the values are read as standard deviations or densities in the stated units. The paper's IMU period is 0.01 s; ours is the 0.1 s sample interval.",
+  "conversion_arithmetic": {
+    "sample_interval_s": 0.1,
+    "accel_white_per_sample": "1.04e-5 g/sqrt(Hz) x 9.80665 m/s^2/g = 1.0199e-04 m/s^2/sqrt(Hz); one-sided density, so sd = density x sqrt(1/(2 dt)) = 1.0199e-04 x 2.2361 = 2.2805e-04 m/s^2",
+    "gyro_white_per_sample": "3.43e-2 deg/sqrt(s) = 5.9865e-04 rad/sqrt(s); angle random walk, so sd = ARW / sqrt(dt) = 1.8931e-03 rad/s",
+    "accel_bias_sd": "3.21e-4 g x 9.80665 = 3.1479e-03 m/s^2",
+    "gyro_bias_sd": "1.81e-2 deg/s = 3.1590e-04 rad/s",
+    "ratios_to_consumer": {
+      "accel_white": "0.2 / 2.281e-04 = 877x",
+      "accel_bias": "0.1 / 3.148e-03 = 32x",
+      "gyro_white": "0.01 / 1.893e-03 = 5.3x",
+      "gyro_bias": "0.005 / 3.159e-04 = 16x"
+    }
+  },
+  "assumptions_not_in_table_II": {
+    "scale_factor_sd": "0.0005 (consumer 0.005)",
+    "accel_bias_random_walk": "consumer 0.003 m/s^2/sqrt(s) scaled by the accelerometer-bias ratio: 0.003 x 3.148e-03/0.1 = 9.444e-05",
+    "attitude_estimate_error": "bias sd 0.001 rad and white sd 0.0005 rad (consumer 0.01 and 0.005); about 0.06 degrees, a tactical-grade attitude solution. This term dominates the horizontal acceleration error (0.01 rad is 0.1 m/s^2), so it is stated here in plain view"
+  },
+  "worlds": "Two worlds, identical except imu_grade: the calibrated v5 world (configs/sim_v5.json quiet nuisances, realistic IMU, four airframes, half matched-power attackers) with consumer and with tactical grade. The same seeds are used in both, so trajectories, satellites, clock, GNSS errors and attacks are identical; only the IMU differs (checked by a unit test).",
+  "datasets (per grade g in {consumer, tactical}; world_v4.py --quiet-json configs/sim_v5.json --imu-grade g)": {
+    "b1_g_val": "seed 91000, 1000 clean + 15 per attack type per airframe; train and calibration split by session (this grade's own model)",
+    "b1_g_eval": "seed 92000, 100 clean + 60 per attack type per airframe (240 consistent-takeover sessions); attacked evaluation set, not used for fitting or calibration",
+    "b1_g_fahold": "seed 95000, clean only, 750 per airframe (41.7 h); per-airframe false-alarm check",
+    "b1_g_test": "seed 93000, 1500 clean + 40 per attack type per airframe; generated only if the finding rule is met, and then opened once"
+  },
+  "methods": "B0 (the ten-layer recipe: 0.25 LightGBM + 0.75 one-class SVM ensemble, 20 v3 features, persistence 5, margin 0.5/h) and B1, B2, B3 (B0 plus the Xie layer-1 statistics, the drift-corrected residual, the strapdown check; definitions in configs/borrowed_v6_plan.json). Each is fitted and calibrated inside its own grade's world.",
+  "measures": "per grade and method on b1_g_eval and b1_g_fahold: consistent-takeover detection with 95% Wilson interval, overall detection, false-alarm events and rate per airframe with Poisson upper 95% bound, median and p90 delay; also the paired difference (tactical minus consumer) and the number of sessions detected in only one world.",
+  "rule": {
+    "finding": "The tactical world counts as a finding only if, for at least one method, consistent-takeover detection on b1_g_eval rises by at least 0.10 from consumer to tactical AND the rise exceeds the full width (upper minus lower) of the 95% Wilson interval of that method's consumer-world consistent-takeover detection.",
+    "if_finding": "lock this config and run b1_g_test for both grades once",
+    "if_not": "record that the IMU is not the main limit and move to step 2"
+  },
+  "targets_unchanged": "configs/gate_targets_v4.json",
+  "labels": "all results simulated"
+}

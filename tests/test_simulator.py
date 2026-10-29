@@ -68,3 +68,58 @@ def test_every_attack_moves_position_beyond_clean_noise(attack):
     post = att["label"].to_numpy() == 1
     d = np.hypot(att["lat_deg"] - clean["lat_deg"], att["lon_deg"] - clean["lon_deg"]).to_numpy()[post] * 111_000
     assert d.max() > 3.0
+
+
+# ---- IMU grade (CODE_FIX_PLAN.md step 1) ----
+def _h(a):
+    import hashlib
+
+    import numpy as np
+
+    return hashlib.sha256(np.ascontiguousarray(a).tobytes()).hexdigest()[:16]
+
+
+def test_consumer_imu_grade_is_bit_identical_to_the_previous_output():
+    import numpy as np
+
+    from ten_layer_detector.sim import generate_session
+    from ten_layer_detector.sim.realism import realistic_imu
+
+    rng = np.random.default_rng(5)
+    acc = np.cumsum(rng.normal(0, 0.3, (600, 3)), axis=0) * 0.05
+    yaw = np.cumsum(rng.normal(0, 0.01, 600))
+    out = realistic_imu(np.random.default_rng([123, 11]), acc, yaw, 0.1)
+    assert [_h(x) for x in out] == ["1b0850a7bb3db870", "ef3b9720303861ee", "06129db1cb7533bd", "0c364db9938f2850"]
+    s = generate_session(attack_type="clean", seed=77, session_id="x", realism={"imu": "realistic", "platform": "fixed_wing"})
+    cols = ["acc_bx_mps2", "acc_by_mps2", "acc_bz_mps2", "gyr_bx_rps", "gyr_by_rps", "gyr_bz_rps", "roll_rad", "pitch_rad"]
+    assert _h(s[cols].to_numpy()) == "85e2815e40a35d16"
+
+
+def test_tactical_imu_noise_matches_the_configured_density():
+    import numpy as np
+
+    from ten_layer_detector.sim.realism import imu_grade_params, realistic_imu
+
+    dt, n = 0.1, 40000
+    g = imu_grade_params("tactical", dt)
+    acc, gyr, roll, pitch = realistic_imu(np.random.default_rng([1, 11]), np.zeros((n, 3)), np.zeros(n), dt, "tactical")
+    white_acc = np.diff(acc[:, 0]).std() / np.sqrt(2.0)  # first difference removes the bias, leaves white noise
+    white_gyr = np.diff(gyr[:, 2]).std() / np.sqrt(2.0)
+    assert abs(white_acc / g["acc_white"] - 1.0) < 0.10
+    assert abs(white_gyr / g["gyr_white"] - 1.0) < 0.10
+    # the paper's Table II values after conversion
+    assert abs(g["acc_bias_sd"] - 3.21e-4 * 9.80665) < 1e-12
+    assert abs(g["gyr_bias_sd"] - np.deg2rad(1.81e-2)) < 1e-12
+
+
+def test_imu_grade_is_recorded_and_changes_only_the_imu():
+    from ten_layer_detector.sim import generate_session
+
+    base = {"imu": "realistic", "platform": "multirotor_maneuver"}
+    a, ma = generate_session(attack_type="ramp", seed=9, session_id="a", realism=base, return_metadata=True)
+    b, mb = generate_session(attack_type="ramp", seed=9, session_id="a", realism={**base, "imu_grade": "tactical"}, return_metadata=True)
+    assert ma["imu_grade"] == "consumer" and mb["imu_grade"] == "tactical"
+    imu = ["acc_bx_mps2", "acc_by_mps2", "acc_bz_mps2", "gyr_bx_rps", "gyr_by_rps", "gyr_bz_rps", "roll_rad", "pitch_rad"]
+    other = [c for c in a.columns if c not in imu]
+    assert a[other].equals(b[other])  # same trajectory, satellites, clock, GNSS errors and attack
+    assert not a[imu].equals(b[imu])

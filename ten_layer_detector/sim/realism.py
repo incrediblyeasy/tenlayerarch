@@ -32,7 +32,36 @@ def _rot(roll, pitch, yaw):
     return R
 
 
-def realistic_imu(orng: np.random.Generator, true_acc: np.ndarray, yaw: np.ndarray, dt: float):
+GRAVITY_G = GRAVITY
+
+
+def imu_grade_params(grade: str, dt: float) -> dict:
+    """Noise parameters of an IMU grade.
+
+    consumer: the values used in every result so far (assumptions, see realistic_imu).
+    tactical: accelerometer and gyro noise and initial biases from Table II of Xie et al. (IEEE TNSE 2026),
+    converted to per-sample values at sample interval dt (arithmetic in configs/b1_imu_grade.json).
+    Terms Table II does not give (scale factor, bias random walk, attitude-estimate error) are scaled by
+    stated assumptions, also written in that config.
+    """
+    if grade == "consumer":
+        return dict(acc_white=0.2, acc_bias_sd=0.1, acc_rw=0.003, scale_sd=0.005, gyr_white=0.01, gyr_bias_sd=0.005, att_bias=0.01, att_white=0.005)
+    if grade == "tactical":
+        acc_bias = 3.21e-4 * GRAVITY_G  # m/s^2
+        return dict(
+            acc_white=1.04e-5 * GRAVITY_G * np.sqrt(1.0 / (2.0 * dt)),  # one-sided density g/sqrt(Hz) -> per-sample sd
+            acc_bias_sd=acc_bias,
+            acc_rw=0.003 * acc_bias / 0.1,  # assumption: scaled with the bias ratio
+            scale_sd=0.0005,  # assumption: ten times better than consumer
+            gyr_white=np.deg2rad(3.43e-2) / np.sqrt(dt),  # angle random walk deg/sqrt(s) -> per-sample sd
+            gyr_bias_sd=np.deg2rad(1.81e-2),
+            att_bias=0.001,  # assumption: 0.06 degrees (tactical-grade attitude solution)
+            att_white=0.0005,
+        )
+    raise ValueError(f"unknown imu grade {grade!r}")
+
+
+def realistic_imu(orng: np.random.Generator, true_acc: np.ndarray, yaw: np.ndarray, dt: float, grade: str = "consumer"):
     """Thrust-aligned attitude and the measurements of an entry-level IMU.
 
     The body z axis follows the specific force (thrust or lift), so horizontal acceleration is
@@ -43,6 +72,7 @@ def realistic_imu(orng: np.random.Generator, true_acc: np.ndarray, yaw: np.ndarr
     white plus 0.01 rad bias.
     """
     n = true_acc.shape[0]
+    g = imu_grade_params(grade, dt)
     f = true_acc - np.array([0.0, 0.0, GRAVITY])  # specific force, NED
     zb = -f / np.linalg.norm(f, axis=1, keepdims=True)  # body z (down) axis in NED
     zy = np.stack((np.cos(-yaw) * zb[:, 0] - np.sin(-yaw) * zb[:, 1], np.sin(-yaw) * zb[:, 0] + np.cos(-yaw) * zb[:, 1], zb[:, 2]), axis=1)
@@ -50,9 +80,9 @@ def realistic_imu(orng: np.random.Generator, true_acc: np.ndarray, yaw: np.ndarr
     roll = np.arctan2(-zy[:, 1], np.hypot(zy[:, 0], zy[:, 2]))
     R = _rot(roll, pitch, yaw)
     f_body = np.einsum("nji,nj->ni", R, f)
-    sf = 1.0 + orng.normal(0.0, 0.005, 3)
-    bias = orng.normal(0.0, 0.1, 3) + np.cumsum(orng.normal(0.0, 0.003 * np.sqrt(dt), (n, 3)), axis=0)
-    acc = f_body * sf + bias + orng.normal(0.0, 0.2, (n, 3))
+    sf = 1.0 + orng.normal(0.0, g["scale_sd"], 3)
+    bias = orng.normal(0.0, g["acc_bias_sd"], 3) + np.cumsum(orng.normal(0.0, g["acc_rw"] * np.sqrt(dt), (n, 3)), axis=0)
+    acc = f_body * sf + bias + orng.normal(0.0, g["acc_white"], (n, 3))
     phi_d, th_d, psi_d = np.gradient(roll, dt), np.gradient(pitch, dt), np.gradient(np.unwrap(yaw), dt)
     gyr = np.stack(
         (
@@ -62,9 +92,9 @@ def realistic_imu(orng: np.random.Generator, true_acc: np.ndarray, yaw: np.ndarr
         ),
         axis=1,
     )
-    gyr = gyr + orng.normal(0.0, 0.005, 3) + orng.normal(0.0, 0.01, (n, 3))
-    roll_est = roll + orng.normal(0.0, 0.01) + orng.normal(0.0, 0.005, n)
-    pitch_est = pitch + orng.normal(0.0, 0.01) + orng.normal(0.0, 0.005, n)
+    gyr = gyr + orng.normal(0.0, g["gyr_bias_sd"], 3) + orng.normal(0.0, g["gyr_white"], (n, 3))
+    roll_est = roll + orng.normal(0.0, g["att_bias"]) + orng.normal(0.0, g["att_white"], n)
+    pitch_est = pitch + orng.normal(0.0, g["att_bias"]) + orng.normal(0.0, g["att_white"], n)
     return acc, gyr, roll_est, pitch_est
 
 

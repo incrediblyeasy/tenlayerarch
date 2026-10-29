@@ -143,7 +143,8 @@ def generate_session(
     imu_acc, imu_gyr = imu_signal(rng, traj["acc"], traj["yaw"], traj["yaw_rate"])
     att_est = None
     if R.get("imu") == "realistic":  # C3
-        imu_acc, imu_gyr, roll_est, pitch_est = realistic_imu(orng, traj["acc"], traj["yaw"], dt)
+        imu_acc, imu_gyr, roll_est, pitch_est = realistic_imu(orng, traj["acc"], traj["yaw"], dt, R.get("imu_grade", "consumer"))
+        meta["imu_grade"] = R.get("imu_grade", "consumer")
         att_est = (roll_est, pitch_est)
     baro = baro_signal(rng, alt_msl0 - true_pos[:, 2], dt)
     vel_noise = rng.normal(0.0, 0.08, (n, 3))
