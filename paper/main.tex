@@ -279,32 +279,38 @@ Retraining the same detector recipe in the calibrated world lowers the clean fal
 An alarm hold of 5~s after each flagged lock reset lowered false alarms only slightly (0.07 to 0.05 per hour) and cost 0.007 in detection against attackers that reset the lock at onset, so the blind window is small in this simulator.
 
 \subsection{Further feature ideas}
-We also tested additional features inspired by the literature on the same sessions: window statistics of the displacement residual, a drift-corrected inertial residual and a full strapdown position--attitude check. At the validation stage none of them raised the detection of consistent takeover (0.44 for all, against 0.44 for the baseline), so they were not carried to the test sets. A feature that stabilises the false-alarm rate across airframe classes is a promising next step.
+We also tested additional features inspired by the literature on the same sessions: window statistics of the displacement residual (B1), a drift-corrected inertial residual (B2) and a full strapdown position--attitude check (B3). Under the pre-registered rule none of them qualified, because none raised the detection of consistent takeover (0.44 for all, against 0.44 for the baseline). The drift-corrected residual gave the largest overall gain (Table~\ref{tab:cmp}), but its interval overlaps that of the baseline, so we treat it as a lead for a larger validation set and not as a result.
 
 \subsection{Comparison with reference methods}
-\emph{[To be completed from the matched false-alarm run.]} Table~\ref{tab:cmp} will show, on the same sessions and at the same false-alarm level (95\% Poisson upper bound of at most 1 per hour on a fresh clean set), detection, delay and consistent takeover for the two-layer method of Xie \emph{et al.}~\cite{xie2026robust}, generic direct-comparison and Kalman-innovation baselines, receiver-feature classifiers in the style of~\cite{nayfeh2023machine,gormus2026realtime}, and our detector. Methods using only receiver features are compared on receiver-only inputs and labelled as such.
+Table~\ref{tab:cmp} compares the detectors on the same attacked sessions at the same false-alarm level. For each method the threshold is the lowest one whose clean false-alarm count on a fresh 83-hour set has a 95\% Poisson upper bound of at most 1 per hour (at most 65 events, about 0.78 per hour). The rate is then re-measured on a second fresh clean set of 42 hours. Methods that use only receiver features are shown with receiver-only inputs and labelled as such.
 
 \begin{table}[t]
-\caption{Comparison at a matched false-alarm level (to be filled)}
+\caption{Detection and delay at a matched false-alarm level (validation sessions, calibrated world)}
 \label{tab:cmp}
 \centering
 \footnotesize
-\begin{tabular}{@{}lcccc@{}}
+\begin{tabular}{@{}p{2.3cm}p{1.35cm}cccc@{}}
 \toprule
-Method & Inputs & Detection & Median delay (s) & Consistent takeover \\
+Method & Inputs & Detection & Cons.\ takeover & Median delay (s) & FA/h (check) \\
 \midrule
-Two-layer~\cite{xie2026robust} & GNSS+IMU & TBD & TBD & TBD \\
-Direct comparison (generic) & GNSS+IMU & TBD & TBD & TBD \\
-Kalman innovation (generic) & GNSS+IMU & TBD & TBD & TBD \\
-XGBoost~\cite{gormus2026realtime} & Receiver & TBD & TBD & TBD \\
-LightGBM (receiver only) & Receiver & TBD & TBD & TBD \\
-\textbf{This work} & All & TBD & TBD & TBD \\
+Ten-layer recipe & All & 0.865 & 0.44 & 1.1 & 0.34 \\
++ drift-corrected residual & All & 0.913 & 0.44 & 1.5 & 0.62 \\
++ strapdown check & All & 0.905 & 0.44 & 1.3 & 0.65 \\
++ Xie layer-1 statistics & All & 0.889 & 0.44 & 1.1 & 0.72 \\
+XGBoost~\cite{gormus2026realtime} on our features & All & 0.897 & 0.44 & 2.1 & 0.82 \\
+XGBoost, receiver features & Receiver & 0.825 & 0.33 & 4.4 & 1.06 \\
+LightGBM, receiver features & Receiver & 0.833 & 0.33 & 3.6 & 1.42 \\
+Kalman innovation (generic) & All & 0.849 & 0.00 & 1.3 & 0.79 \\
+Direct comparison (generic) & All & 0.429 & 0.00 & 0.8 & 1.01 \\
+Two-layer~\cite{xie2026robust} & All & 0.087 & 0.00 & 3.1 & 0.86 \\
 \bottomrule
 \end{tabular}
 \end{table}
 
+Four observations follow. First, among the methods that use all inputs and learn from our features, detection lies between 0.87 and 0.91, and the 95\% intervals overlap almost completely (for example 0.795--0.914 for the baseline and 0.850--0.951 for the drift-corrected variant), so we do not rank them. Second, inertial and barometric inputs help: the receiver-only methods detect 0.83, reach only 0.80 against weak spoofers (0.88--0.92 with all inputs), and have a median delay of 3.6--4.4~s against 1.1--2.1~s. Third, the generic Kalman-innovation detector reaches 0.85 but never detects consistent takeover, and the generic direct comparison reaches 0.43; both are generic versions of method families that~\cite{xie2026robust} cites without defining. Fourth, the two-layer method of Xie \emph{et al.} reaches 0.09 on our sessions at this level. Its position-slope statistic equals the vehicle speed and is not normalised across our four airframe classes, and our simulated IMU is a consumer-grade sensor about two orders of magnitude noisier than the one in their Table~II. The comparison therefore shows how the method behaves under our conditions, and it is not a test of that method under its published ones.
+
 \subsection{Scope and limitations}
-All detection and delay results come from simulation. Clock, sensor and spoofer parameters are assumptions, and only three families of clean-flight events (satellite drops and rises, HDOP changes and position jumps) were calibrated, against twelve flights of one drone and receiver at one open-sky site. The clean false-alarm rates of the calibrated world therefore describe sites of that kind. Larger HDOP jumps and the fine position-velocity jitter of real receivers are still above the real values in the simulator, and lock-reset behaviour could not be calibrated because the public data have no lock flag. The hardware decoders have been tested on synthetic frames only. Weak-power consistent takeover (0.69 on the original simulator, 0.49 in the harder world) remains below our 0.85 target, and delays for slow attacks remain long. The next steps are bench recordings with a u-blox receiver and the flight controller, a replay through a conducted setup, and on-board latency measurement.
+All detection and delay results come from simulation. Clock, sensor and spoofer parameters are assumptions, and only three families of clean-flight events (satellite drops and rises, HDOP changes and position jumps) were calibrated, against twelve flights of one drone and receiver at one open-sky site. The clean false-alarm rates of the calibrated world therefore describe sites of that kind. Larger HDOP jumps and the fine position-velocity jitter of real receivers are still above the real values in the simulator, and lock-reset behaviour could not be calibrated because the public data have no lock flag. The hardware decoders have been tested on synthetic frames only. Weak-power consistent takeover (0.69 on the original simulator, 0.49 in the harder world) remains below our 0.85 target, and delays for slow attacks remain long. Matching two methods to the same false-alarm rate on one clean set does not give the same rate on another (0.34 to 1.42 per hour in our check), because alarms cluster in sessions with nuisance events. The next steps are bench recordings with a u-blox receiver and the flight controller, a replay through a conducted setup, and on-board latency measurement.
 
 %% ------------------------------------------------------------------
 \section{Conclusion}

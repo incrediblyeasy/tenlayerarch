@@ -47,3 +47,15 @@ Earlier rounds: `sim_v1`, `sim_dev` (first comparison), `sim_fa` (small, 1620 se
 | `sim_r2_resettest` | attackers reset the lock at onset (`--force-reset`), opened once | 1120 | `b194c99dd5293428` |
 
 `sim_r2_cal` (Step 4) was not generated. Real clean recordings used for calibration: Nayfeh et al. `Clean.xlsx` (12 sheets), not part of this repository.
+
+## Borrowed-methods study (v5 calibrated world, `world_v4.py --quiet-json configs/sim_v5.json`; plans configs/borrowed_v6_plan.json and borrowed_v6_amend1.json)
+
+| Name | Use | Sessions | Hash (sha256, first 16) |
+|---|---|---|---|
+| `sim_b6_val` | train, calibration, validation (seed 81000, 1000 clean + 15 per attack type per airframe) | 4420 | `f307eb5c050ac604` |
+| `sim_b6_weakval` | weak-power validation (seed 82000) | 520 | `f1074853b82cdf14` |
+| `sim_b6_fahold` | clean-only false-alarm hold-out (seed 85000) | 3000 | `ab6278f33b0cdd32` |
+| `sim_b6_match` | clean-only matching set for the matched false-alarm thresholds (seed 88000, 1500 per airframe) | 6000 | `79bcde9c7bc1b05b` |
+| `sim_b6_verify` | clean-only verification set (seed 89000, 750 per airframe) | 3000 | `1f23b7462b35b696` |
+
+`sim_b6_test` and companions were not generated: no variant passed the pre-registered rule.
