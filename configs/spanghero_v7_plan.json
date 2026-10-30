@@ -1,0 +1,40 @@
+{
+  "phase": "Spanghero-method comparison (COMPARISON_GUIDE_PART2.md, section C). Written 2026-10-30 before ten_layer_detector/v7_spanghero_run.py or any run on these arms exists.",
+  "source": "Spanghero and Papadimitratos, Time-based GNSS attack detection, IEEE TAES (author copy). The paper cross-checks GNSS time against authenticated external time sources (NTS/NTP, Roughtime) and against an onboard precision oscillator, using a clock Kalman filter, Allan deviation and per-source hypothesis tests. It targets time manipulation (150 us takeovers; smooth 30 ns/s takeovers with the local oscillator), not position spoofing.",
+  "columns_checked": {
+    "text": "Clock columns of sim_v4_val sessions, listed 2026-10-30: clk_bias_ns, clk_drift_nsps (no column contains 'allan'; the Allan statistic is computed by the project from clk_drift_nsps). No external time-source column exists.",
+    "feature_columns": "Existing project features computed from those columns: clk_innov_ns (|bias change minus drift-predicted change|, trailing mean), clk_drift_step_nsps (drift now vs its median 3-8 s earlier), allan_dev_nsps (overlapping Allan deviation of the drift at the short window)."
+  },
+  "datasets": {
+    "sim_v4_val": "Split three ways by session (configs/sim_v4.json: train 0.5, calibration 0.2, validation 0.3, split_seed 7), same split as R0, Gormus and Xie arms.",
+    "sim_v4_weakval": "Scored only.",
+    "sim_v4_fahold": "Clean sessions, scored only, for false alarms.",
+    "not_used": ["sim_v4_test", "sim_v4_weaktest"]
+  },
+  "applicability": {
+    "external_time_cross_check": "NOT APPLICABLE. Our data has no external networked time source (NTS, NTP, Roughtime). Reported as not applicable, not as zero.",
+    "local_oscillator_check": "APPLICABLE as an approximation. The simulated receiver clock (sim/clock_model.py) is a two-state bias/drift random walk whose noise levels are assumptions (TCXO-like), not calibrated from a precision oscillator. Our simulator injects attacks as changes in the reported clock bias/drift; whether those match the paper's takeovers is not established."
+  },
+  "arms": {
+    "SP_innov": "Alarm on clk_innov_ns (clock Kalman-style innovation: bias change against the drift prediction).",
+    "SP_drift": "Alarm on clk_drift_step_nsps.",
+    "SP_allan": "Alarm on allan_dev_nsps (Allan deviation of the drift).",
+    "SP_local": "Combined local-oscillator check: max over the three statistics, each divided by its 99th percentile on clean TRAIN rows. No model is fitted beyond these three scale constants.",
+    "SP_external": "Not applicable (see above). Listed in the report with no numbers.",
+    "R0": "locked v4 primary M2_ensemble_0.25, taken unchanged from results/v7_gormus_val.json, not recomputed."
+  },
+  "alarm_rule": "Same as every other arm: threshold set on clean calibration sessions for 0.5 false alarms per hour, 5 consecutive samples above it (persistence k=5), first 10 s inactive (v4_study.Rule / calibrate_rule, rule_kw persistence_k5).",
+  "metrics": {
+    "detection": "session detection rate with 95% interval on the validation split of sim_v4_val and on sim_v4_weakval",
+    "false_alarms": "events per clean hour on sim_v4_fahold with chi-square upper 95% bound",
+    "delay": "median and p90 seconds from onset to alarm over detected sessions",
+    "consistent_takeover": "detection rate on consistent_takeover sessions, validation and weak",
+    "extra": "per attack type, ordinary vs matched attacker. Per attack type is the way to see which attacks move the clock; the paper's method is not expected to detect attacks that leave the clock untouched."
+  },
+  "decision_rule": {
+    "text": "A comparison of the Spanghero local check on fresh data is worth running only if SP_local on validation meets BOTH: (1) false-alarm upper 95% bound on sim_v4_fahold <= 1.0 per hour (model_selection.MAX_FA_PER_HOUR); and (2) detection on sim_v4_val >= R0 detection - 0.02, OR consistent-takeover detection on sim_v4_val >= R0 consistent-takeover detection.",
+    "otherwise": "The validation numbers are the result, reported as they are; no fresh test set is generated.",
+    "no_changes": "Settings, arms and rule are not changed after any result is seen. SP_innov, SP_drift and SP_allan do not feed the rule."
+  },
+  "reporting": "Every arm is reported, including the ones that fail. Stated in the report: run on simulated sessions; the external check could not be run; the clock model is assumed, so the local check is an approximation; the paper's field result on real hardware is not compared."
+}
