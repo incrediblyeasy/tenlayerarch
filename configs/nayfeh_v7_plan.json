@@ -1,0 +1,72 @@
+{
+  "phase": "Nayfeh-method comparison (COMPARISON_GUIDE_PART2.md, section A). Written 2026-10-30 before ten_layer_detector/baselines/nayfeh_full.py or any run on these arms exists.",
+  "source": "Nayfeh, Li, Al Shamaileh, Devabhaktuni, Kaabouch, Machine learning-based GPS spoofing detection and classification on UAVs, Computers & Security 126 (2023) 103085. Features and settings read from the paper (Tables 2-5) and from the authors' published code (gps_spoofing_detection/Location dependent|independent/*.py).",
+  "datasets": {
+    "sim_v4_val": "seed 41000, 4420 sessions. Split three ways by SESSION (configs/sim_v4.json: train 0.5, calibration 0.2, validation 0.3, split_seed 7), the same split as R0, the Gormus arms and the Xie arms. The paper shuffles rows and splits 70/30, so the same flight sits on both sides; this plan does not.",
+    "sim_v4_weakval": "seed 42000, 520 sessions. Scored only.",
+    "sim_v4_fahold": "seed 45000, 3000 clean sessions. Scored only, for false alarms.",
+    "not_used": ["sim_v4_test", "sim_v4_weaktest"]
+  },
+  "task": "Two classes (clean / attacked). The paper has three (clean, static attack, dynamic attack). Our data has no separate static and dynamic labels in the paper's sense (the paper's static attack broadcasts a fixed location while the drone flies, the dynamic one a moving trajectory); our attack types are a different list, so a three-class version is not made. Row label = the session's per-row `label` column (0 before onset, 1 after).",
+  "feature_sets": {
+    "paper_features_dataset_1_location_dependent": "17 features of the published code (location_dependent_with_vel.py): time_utc_usec, lat, lon, alt, s_variance_m_s, c_variance_rad, epv, hdop, vdop, noise_per_ms, jamming_indicator, vel_m_s, vel_n_m_s, vel_e_m_s, vel_d_m_s, cog_rad, satellites_used.",
+    "paper_features_dataset_2_location_independent": "14 features: the same list without lat, lon, alt.",
+    "mapping_to_our_columns": {
+      "lat": "lat_deg",
+      "lon": "lon_deg",
+      "alt": "alt_m",
+      "epv": "v_acc_m (vertical accuracy estimate; closest analogue, an approximation)",
+      "hdop": "hdop",
+      "vdop": "vdop",
+      "vel_m_s": "derived: hypot(vel_n_mps, vel_e_mps)",
+      "vel_n_m_s": "vel_n_mps",
+      "vel_e_m_s": "vel_e_mps",
+      "vel_d_m_s": "vel_d_mps",
+      "cog_rad": "derived: atan2(vel_e_mps, vel_n_mps), course over ground",
+      "satellites_used": "num_sv"
+    },
+    "missing_not_reproduced": {
+      "s_variance_m_s": "speed accuracy estimate; no such column",
+      "c_variance_rad": "course accuracy estimate; no such column",
+      "noise_per_ms": "receiver noise per millisecond, a raw receiver reading; our data has no raw I/Q and no such column",
+      "jamming_indicator": "receiver jamming indicator; no such column",
+      "time_utc_usec": "an absolute UTC time stamp; not a signal feature, and session-relative t_gnss_s would only encode time since session start. Left out on purpose, not substituted."
+    },
+    "resulting_sets": {
+      "D1_location_dependent": "lat, lon, alt, v_acc_m, hdop, vdop, ground_speed, vel_n, vel_e, vel_d, cog, num_sv (12 of the paper's 17; 5 missing)",
+      "D2_location_independent": "v_acc_m, hdop, vdop, ground_speed, vel_n, vel_e, vel_d, cog, num_sv (9 of the paper's 14; 5 missing)"
+    },
+    "no_substitution": "Features outside the paper's list (C/N0, rolling statistics, IMU, clock, consistency features) are not added to stand in for the missing ones."
+  },
+  "classifiers": {
+    "common": "StandardScaler fitted on the training rows only. random_state = 0 where the estimator has one. Two classes. Settings are those of Table 4 (the paper) for the matching dataset; deviations are listed below.",
+    "RF": "entropy, n_estimators 757, max_depth 394, min_samples_split 489, min_samples_leaf 39, ccp_alpha 0.00114063 (both datasets)",
+    "KNN": "D1: n_neighbors 538, leaf_size 728, ball_tree; D2: n_neighbors 755, leaf_size 728, kd_tree; both: weights distance, metric manhattan, p 6 (p has no effect with manhattan, kept as in the published code)",
+    "MLP": "lbfgs, logistic activation, early_stopping True; D1: hidden (221, 170), max_iter 954, alpha 0.001761192; D2: hidden (602,), max_iter 596, alpha 0.533722",
+    "LR": "D1: solver sag, L2, C 7.210172, max_iter 459; D2: solver newton-cg, no penalty, max_iter 904 (C 4.4248 has no effect without a penalty)",
+    "DT": "entropy, splitter best, max_depth 394, min_samples_split 489, min_samples_leaf 39; D1 ccp_alpha 0.00140636; D2 ccp_alpha 0.3489472 (Table 4 of the paper)",
+    "DT_code": "Extra arm, D2 only. Table 4 gives ccp_alpha 0.3489472 for D2, but the authors' published code uses 0.00114064. A pruning strength that large can leave a one-node tree, so the table value is run as DT and the code value as DT_code. Both are reported; neither replaces the other.",
+    "SVM": "LinearSVC, squared_hinge, dual False; D1: L1, C 3.50658, max_iter 777; D2: L2, C 6.29736, max_iter 1159",
+    "NB": "GaussianNB; D1 var_smoothing 0.433139; D2 var_smoothing 1.724043e-6"
+  },
+  "training_rows": "The paper trained on about 26,800 rows (70% of 38,506). To keep its hyperparameters (755 neighbours, 489 samples to split) meaningful and the run feasible, each classifier is trained on a random sample of 26,000 active (post warm-up) rows of the train-split sessions, drawn once with seed 0 and shared by all arms. No class weighting, no tuning, no grid search.",
+  "score_and_alarm": {
+    "score": "A monotone attack score per row: log-odds of the attack class from predict_log_proba where available (clipped at +-30), decision_function for LinearSVC. Used only so the shared alarm rule can set a threshold; the classifier's own 0.5 decision is also reported as a row-level confusion table on the validation split.",
+    "alarm_rule": "The rule used for all our methods: threshold = fa_target_threshold on clean calibration sessions of sim_v4_val (threshold_percentile 99.9 as start, fa_per_hour_target 0.5) via v4_study.calibrate_rule, alarm after 5 consecutive samples above it (persistence k=5). Warm-up rows (first baseline_s = 10 s) are inactive for training, calibration and scoring."
+  },
+  "arms": {
+    "N1_RF, N1_KNN, N1_MLP, N1_LR, N1_DT, N1_SVM, N1_NB": "the seven classifiers on D1 (location dependent)",
+    "N2_RF, N2_KNN, N2_MLP, N2_LR, N2_DT, N2_SVM, N2_NB": "the seven classifiers on D2 (location independent)",
+    "N2_DT_code": "D2 decision tree with the published-code pruning value (see classifiers.DT_code)",
+    "R0": "locked v4 primary M2_ensemble_0.25, copied unchanged from results/v7_gormus_val.json (same split and metrics), not recomputed"
+  },
+  "metrics": {
+    "detection": "session detection rate on the validation split of sim_v4_val and on sim_v4_weakval, 95% interval (metrics.rate)",
+    "false_alarms": "events per clean hour on sim_v4_fahold with chi-square upper 95% bound (v4_study.fa_ci), also on the validation split",
+    "delay": "median and p90 seconds from onset to alarm over detected sessions",
+    "consistent_takeover": "detection rate on consistent_takeover sessions, validation and weak",
+    "row_level": "accuracy, detection rate (recall of the attack class), false alarm rate and misdetection rate of the classifier's own 0.5 decision on the active rows of the validation split (the paper's DR, FAR and MDR definitions, Eqs. 1-6), for reference only. These are rows of held-out sessions, not the paper's random row split, and are not comparable to the paper's 96.67%.",
+    "extra": "per attack type detection"
+  },
+  "reporting": "Every arm is reported, including those that fail or do worse than ours. The report states: the classifiers were run on our simulated sessions with a session split and two classes; the paper's 96.67% (logistic regression, location-independent) comes from a different setup (its own flights, a random row split, three classes) and is not compared directly; five of the paper's features could not be reproduced (named above); the paper's data cover one altitude band, which is a limit of the paper. No fresh test set is generated by this run and no decision rule is attached to it: the guide asks for a validation report only."
+}
