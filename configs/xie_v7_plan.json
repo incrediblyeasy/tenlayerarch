@@ -1,0 +1,56 @@
+{
+  "phase": "Xie-method comparison (COMPARISON_GUIDE_PART2.md, section B). Written 2026-10-30 before ten_layer_detector/v7_xie_run.py or any run on these arms exists.",
+  "source": "Xie et al., Robust Two-Layer UAV Spoofing Detection, IEEE TNSE vol 13, 2026. Equations used: (13) decision, (14) Kalman bias correction, (15)-(17) joint statistics, (20) threshold objective, (22)-(25) window statistics, (26)-(29) strapdown and heading, Algorithm 1 cascade. Implementation already in the project: baselines/xie_layer1.py, baselines/xie_layer2.py (checked by tests/test_baselines.py). No new method code is written for this comparison.",
+  "already_run_before": "The cascade (X3a, X3b) was run on sim_b6_val (configs/borrowed_v6_plan.json, reports_v6/final.md). It has NOT been run on sim_v4_val, sim_v4_weakval or sim_v4_fahold. This plan runs it there with the Gormus-comparison datasets and split so the arms are comparable.",
+  "datasets": {
+    "sim_v4_val": "seed 41000, 4420 sessions. Split three ways by session (configs/sim_v4.json: train 0.5, calibration 0.2, validation 0.3, split_seed 7), the same split as R0 and the Gormus arms.",
+    "sim_v4_weakval": "seed 42000, 520 sessions. Scored only.",
+    "sim_v4_fahold": "seed 45000, 3000 clean sessions. Scored only, for false alarms.",
+    "not_used": ["sim_v4_test", "sim_v4_weaktest"]
+  },
+  "columns_checked": {
+    "text": "Columns of sim_v4_val sessions, listed 2026-10-30: lat_deg, lon_deg, vel_n_mps, vel_e_mps, vel_d_mps, acc_bx/by/bz_mps2 (accelerometer), gyr_bx/by/bz_rps (gyroscope), roll_rad, pitch_rad, yaw_rad (attitude), t_gnss_s, label, attack_onset_s.",
+    "consequence": "Every input Layer 1 and Layer 2 need is present, so no arm is marked not applicable for a missing column. If a column turns out to be missing or constant in a run, that arm is reported as not applicable, not as zero."
+  },
+  "departures_from_paper": [
+    "Earth-rotation and transport-rate terms of Eq. (27) are omitted: the simulated IMU has none (stated in baselines/xie_layer2.py).",
+    "v_thre is not given in the paper; fixed at 1.0 m/s (borrowed_v6_plan.json).",
+    "The simulated IMU and attitude noise are those of the project's realistic IMU (sim/realism.py), not Xie's Table II values. Table II lists sensor noise, flight and window durations and update periods only; it does not support a claim that Xie's sensor is more precise than ours.",
+    "The paper's 'direct comparison' and 'Kalman innovation' baselines are not defined in the paper and are not part of this comparison."
+  ],
+  "settings": {
+    "window_s": 10.0,
+    "decision_stride_s": 1.0,
+    "warm_up": "first baseline_s = 10 s of each session inactive, as for every other arm; the first decision is at row T_W/dt (10 s)",
+    "threshold_grid": "gamma_pos, gamma_vel, gamma_res each take the quantiles 90, 95, 98, 99, 99.5, 99.9 of the statistic (s_pos = MAD + slope_p; s_vel = rho_va + slope_v; res = max(r_lat, r_lon, r_psi), Eq. 17) over decision windows of CLEAN CALIBRATION sessions. 216 combinations for the cascade, 36 for Layer 1, 6 for Layer 2.",
+    "statistics_source": "Statistics are computed with the oracle Kalman correction (the truth label decides whether GNSS corrects the IMU), as in v6_run.cascade_stats. The oracle is used only to compute threshold-selection statistics, never to score.",
+    "alarm": "Native Xie decision every 1 s, held between decisions, no persistence (as for X3 in v6). The alarm feeds metrics.session_outcome with the same active mask, onset and delay definitions as every other arm. During scoring the Kalman correction is applied only when the arm's own decision is H0 (Algorithm 1, step 14)."
+  },
+  "arms": {
+    "XL1": "Layer 1 alone: alarm if s_pos > gamma_pos or s_vel > gamma_vel; Layer 2 is off (gamma_res = infinity).",
+    "XL2": "Layer 2 alone: alarm if res > gamma_res; Layer 1 is off. The Kalman bias correction runs on this arm's own H0 decisions.",
+    "XC": "Primary Xie arm. Full cascade of Algorithm 1 with the paper's threshold rule (Eq. 20): the combination on the grid with the smallest P_FA + P_MD. P_FA = fraction of clean calibration decision windows that alarm. P_MD = fraction of post-onset decision windows of attacked TRAIN-split sessions that do not alarm. The train-split attacked windows are needed because P_MD cannot be computed from clean data; only their statistics are used and no model is fitted. This is the one use of attacked sessions in threshold selection, and it is a departure from 'clean calibration only' that follows the paper's rule.",
+    "XC_budget": "The same cascade with the combination of lowest P_MD whose clean calibration event rate is <= fa_per_hour_target (0.5 per hour), i.e. the common alarm budget of our detector. Reported as an arm; it does not feed the decision rule.",
+    "XL1_budget, XL2_budget": "Layer 1 alone and Layer 2 alone with the same budgeted selection, to show each layer under the common budget. Reported as arms; they do not feed the decision rule.",
+    "R0": "locked v4 primary M2_ensemble_0.25, taken unchanged from results/v7_gormus_val.json (same split, same sessions, same metrics), not recomputed."
+  },
+  "metrics": {
+    "detection": "session detection rate on the validation split of sim_v4_val, 95% interval (metrics.rate), and on sim_v4_weakval",
+    "false_alarms": "events per clean hour on sim_v4_fahold with chi-square upper 95% bound (v4_study.fa_ci), also the clean-session rate on the validation split",
+    "delay": "median and p90 seconds from onset to alarm over detected sessions",
+    "consistent_takeover": "detection rate on consistent_takeover sessions, validation and weak",
+    "extra": "per attack type detection, ordinary vs matched attacker detection, chosen thresholds and their P_FA, P_MD, calibration events per hour"
+  },
+  "paper_test": {
+    "text": "Xie's own test on our sessions. The attack of the paper is injected into the clean sessions of the validation split of sim_v4_val (in memory only, no file is written): a hybrid ramp-and-step on the reported GNSS position (lat_deg, lon_deg), velocity left untouched. Offset 9 m total: a ramp of 0.45 m/s for 10 s (4.5 m) followed by a step of 4.5 m. Onset at 30 s, direction drawn per session from numpy default_rng(0). The 27 m case (ramp 1.35 m/s for 10 s, step 13.5 m) is reported as the upper end of the paper's 9-27 m range. The exact ramp/step split is not given in the paper as read for this plan; this is our construction, stated as such.",
+    "scoring": "The thresholds of XC, XL1 and XL2 chosen above are applied unchanged. Detection rate with 95% interval and median/p90 delay are reported next to the detection of the simulator's own attack types, so the difference in attack type is visible. False alarms for this test are those of fahold, not recomputed.",
+    "note": "Our ramp_then_step and step_then_ramp attacks have steps of 5-50 m and rates of 0.2-1.0 m/s, and the consistent takeover moves position and velocity together; the paper's test has neither the velocity-consistent offset nor a dynamic takeover."
+  },
+  "decision_rule": {
+    "text": "A comparison of the Xie method on fresh data is worth running only if XC on validation meets BOTH: (1) the false-alarm upper 95% bound on sim_v4_fahold is <= 1.0 per hour (model_selection.MAX_FA_PER_HOUR); and (2) detection on sim_v4_val is >= R0 detection - 0.02, OR consistent-takeover detection on sim_v4_val is >= R0 consistent-takeover detection.",
+    "otherwise": "The validation numbers are the result. They are reported as they are, no fresh test set is generated, and the report states that the Xie method does not reach ours on these sessions.",
+    "if_met": "Generate a NEW test set with new seeds (not sim_v4_test, not sim_v4_weaktest), lock this config, run once. This is a separate step and is not done in this run.",
+    "no_changes": "Settings, grid, split and rule above are not changed after any result is seen. XC_budget, the layer arms and the paper test do not feed the rule."
+  },
+  "reporting": "Every arm is reported, including those that fail or do worse than ours. The report states: the method was run on simulated sessions, not on the paper's data; the paper's attacks are ramp-and-step offsets of 9-27 m, not consistent takeovers; the fair difference between the papers is the attack type, not the sensor; the Earth-rotation omission; the train-split use in the Eq. 20 selection. The earlier statement that Xie's sensor is 'far more precise' is not made."
+}
