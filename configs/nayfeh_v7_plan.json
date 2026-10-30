@@ -51,7 +51,7 @@
   },
   "training_rows": "The paper trained on about 26,800 rows (70% of 38,506). To keep its hyperparameters (755 neighbours, 489 samples to split) meaningful and the run feasible, each classifier is trained on a random sample of 26,000 active (post warm-up) rows of the train-split sessions, drawn once with seed 0 and shared by all arms. No class weighting, no tuning, no grid search.",
   "score_and_alarm": {
-    "score": "A monotone attack score per row: log-odds of the attack class from predict_log_proba where available (clipped at +-30), decision_function for LinearSVC. Used only so the shared alarm rule can set a threshold; the classifier's own 0.5 decision is also reported as a row-level confusion table on the validation split.",
+    "score": "A monotone attack score per row: log-odds of the attack class from predict_proba where available (clipped at +-30), decision_function for LinearSVC. Used only so the shared alarm rule can set a threshold; the classifier's own 0.5 decision is also reported as a row-level confusion table on the validation split.",
     "alarm_rule": "The rule used for all our methods: threshold = fa_target_threshold on clean calibration sessions of sim_v4_val (threshold_percentile 99.9 as start, fa_per_hour_target 0.5) via v4_study.calibrate_rule, alarm after 5 consecutive samples above it (persistence k=5). Warm-up rows (first baseline_s = 10 s) are inactive for training, calibration and scoring."
   },
   "arms": {
