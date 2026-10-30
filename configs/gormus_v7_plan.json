@@ -1,0 +1,59 @@
+{
+  "phase": "Gormus-method comparison (GORMUS_COMPARISON_GUIDE.md). Written 2026-10-30 before gormus_full.py or any run on these arms exists.",
+  "source": "Gormus et al., Real-time detection of GPS jamming and spoofing attacks on UAVs using machine learning, Computers & Industrial Engineering 219 (2026) 112207. Reconstructed from the paper text (PAPER2_IMPLEMENTATION_SPEC.md); the paper publishes no code or data.",
+  "datasets": {
+    "sim_v4_val": "seed 41000, 4420 sessions, sha256[:16] 0a2d4fc093fbcf33 (checked 2026-10-30). Split three ways by session (configs/sim_v4.json: train 0.5, calibration 0.2, validation 0.3, split_seed 7), the same split as R0 and G1.",
+    "sim_v4_weakval": "seed 42000, 520 sessions, sha256[:16] cc2260c32a5305f3 (checked). Scored only.",
+    "sim_v4_fahold": "seed 45000, 3000 clean sessions, sha256[:16] e3b48d0949ca9fe3 (checked). Scored only, for false alarms.",
+    "not_used": ["sim_v4_test", "sim_v4_weaktest"]
+  },
+  "task": "Two classes (clean / spoofed). The paper has three (benign / jamming / spoofing); this data has no jamming and none is added.",
+  "features_gormus": {
+    "lat": "lat_deg",
+    "lon": "lon_deg",
+    "alt": "alt_m",
+    "satellite_count": "num_sv",
+    "hdop": "hdop",
+    "vdop": "vdop",
+    "ground_speed": "derived: hypot(vel_n_mps, vel_e_mps)",
+    "vertical_speed": "vel_d_mps",
+    "heading": "derived: atan2(vel_e_mps, vel_n_mps), GNSS course over ground. There is no raw heading column; yaw_rad is the IMU attitude, not a GNSS output, and is not used.",
+    "cn0": "cn0_dbhz",
+    "cn0_std": "cn0_std_dbhz (second C/N0 indicator)",
+    "pos_change_rate": "derived: haversine distance between consecutive fixes / dt from t_gnss_s, 0 at the first row of each session",
+    "hdop_rollstd": "derived: trailing 1 s (10 samples, min_periods 1) std, ddof 0, within session",
+    "vdop_rollstd": "derived: same on vdop",
+    "cn0_rollstd": "derived: same on cn0_dbhz",
+    "cn0_delta": "derived: absolute change of cn0_dbhz between consecutive samples, 0 at the first row"
+  },
+  "features_missing": "None of the paper's raw inputs is missing. The paper does not define 'signal-consistency metrics'; the three rolling stds and cn0_delta are a reconstruction (spec section 4) and are reported as such. No IMU, barometer, clock, pseudorange, Galileo or EKF input is used, as in the paper.",
+  "features_not_added": "speed residual |pos_change_rate - ground_speed| and any other consistency feature that is not in the paper's list.",
+  "model": {
+    "name": "XGBoost, StandardScaler fitted on the train split only",
+    "settings": "n_estimators 100, max_depth 6, learning_rate 0.3 (paper); everything else library default except random_state = cfg.model_seed (0), n_jobs -1, tree_method hist. No grid search, no tuning.",
+    "training_rows": "all active (post warm-up) rows of the train-split sessions, no subsampling and no class weighting (the existing G1 subsamples to 20,000 rows and is a different arm)",
+    "score": "raw XGBoost margin (log-odds), a monotone function of the class-1 probability; used instead of the probability only to avoid float saturation ties at the threshold"
+  },
+  "alarm_rule": "Identical to ours: persistence k=5, threshold = fa_target_threshold on clean calibration sessions of sim_v4_val (threshold_percentile 99.9 as start, fa_per_hour_target 0.5), via v4_study.calibrate_rule. Warm-up rows (first baseline_s = 10 s) are inactive for training, calibration and scoring.",
+  "arms": {
+    "R0": "locked v4 primary M2_ensemble_0.25 on the S_v3 features, scored unchanged (configs/locked_model_v4.json)",
+    "G1": "existing baselines/gormus_xgb.py: M1_xgboost on our S_v3 features, 20,000-row subsample (not the Gormus method)",
+    "GF": "Gormus full: the features and model above. Primary Gormus arm, seed 0.",
+    "GF_seed1, GF_seed2": "GF with model_seed 1 and 2, to show seed spread. Not used by the decision rule.",
+    "GF_nopos": "GF without lat, lon, alt. Declared in advance because absolute position is a location cue in a simulator, not a spoofing cue. Reported as an arm, not as a replacement for GF."
+  },
+  "metrics": {
+    "detection": "session detection rate on the validation split of sim_v4_val, 95% interval (as returned by metrics.rate), and on sim_v4_weakval",
+    "false_alarms": "events per clean hour on sim_v4_fahold with chi-square upper 95% bound (v4_study.fa_ci), also the clean-session rate on the validation split",
+    "delay": "median and p90 seconds from onset to alarm over detected sessions",
+    "consistent_takeover": "detection rate on consistent_takeover sessions, validation and weak",
+    "extra": "per attack type detection, ordinary vs matched attacker detection"
+  },
+  "decision_rule": {
+    "text": "A comparison of the Gormus method on fresh data is worth running only if GF on validation (seed 0) meets BOTH: (1) the false-alarm upper 95% bound on sim_v4_fahold is <= 1.0 per hour (the limit used in model_selection.MAX_FA_PER_HOUR); and (2) detection on sim_v4_val is >= R0 detection - 0.02, OR consistent-takeover detection on sim_v4_val is >= R0 consistent-takeover detection.",
+    "otherwise": "The validation numbers are the result. They are reported as they are, no fresh test set is generated, and the report states that the Gormus method does not reach ours on these sessions.",
+    "if_met": "Generate a NEW test set with new seeds (not sim_v4_test, not sim_v4_weaktest), lock this config, run once. This is a separate step and is not done in this run.",
+    "no_changes": "Settings, features, split and rule above are not changed after any result is seen. GF_nopos and the seed arms do not feed the rule."
+  },
+  "reporting": "Every arm is reported, including those that do worse than ours. The report states: the method was run on simulated sessions, not on the paper's data; the two-class change; the session-based split (the paper uses a random row split); the reconstructed consistency features; heading as a derived column. The paper's 96.4% is not placed next to these numbers."
+}
