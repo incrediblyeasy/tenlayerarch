@@ -55,3 +55,7 @@ Matched level: threshold with a 95% Poisson upper bound of at most 1 FA/h on an 
 - Tactical IMU, B2, consistent takeover on locked test: 0.831 (0.766-0.881) vs consumer 0.481 (0.405-0.558): results/b1_imu_grade_test.json.
 - Same, B0: 0.487 vs 0.481 (no change).
 - Code-carrier level shift: consistent takeover 0.512 to 0.588 at matched FA, not accepted (hover FA): results/b2_checks.json.
+
+## CODE_IMPROVEMENT_TODO (simulated, validation)
+- Part A corrections, old and new values: reports_v7/part_a_corrections.md (results/before_part_a, results/v7_*_val.json).
+- B5, without const_diff_m: consistent takeover 0.379 against 0.571, detection 0.832 against 0.877 (results/part_b.json).
