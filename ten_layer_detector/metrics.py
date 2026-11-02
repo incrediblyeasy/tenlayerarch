@@ -20,39 +20,65 @@ def rising_edges(alarm: np.ndarray) -> int:
     return int(np.sum(a[1:] & ~a[:-1]) + (1 if a.size and a[0] else 0))
 
 
+def _events_at(score_sessions: List[np.ndarray], thr: float, k: int) -> int:
+    from .layers.base import persistent_alarm
+
+    return sum(rising_edges(persistent_alarm(v, thr, k)) for v in score_sessions)
+
+
 def fa_target_threshold(score_sessions: List[np.ndarray], clean_hours: float, start: float, target_per_hour: float, k: int) -> float:
     """Lowest threshold, not below `start`, whose persistent-alarm events on the given clean
-    calibration sessions are at most target_per_hour * clean_hours."""
-    from .layers.base import persistent_alarm
+    calibration sessions are at most target_per_hour * clean_hours.
+
+    Persistence can split one alarm run into two, so event counts are not guaranteed to fall as the
+    threshold rises. A binary search gives the first answer; it is then checked against the 25 candidates
+    just below it and 200 evenly spaced candidates below it, and the lowest candidate that meets the
+    budget is returned. A warning is raised if the binary search did not return the lowest."""
+    import warnings
 
     allowed = target_per_hour * clean_hours
     pooled = np.concatenate([v[np.isfinite(v)] for v in score_sessions])
     candidates = np.unique(np.r_[start, pooled[pooled >= start]])
-    # Events fall (almost always monotonically) as the threshold rises, so binary search.
     lo, hi = 0, len(candidates) - 1
     while lo < hi:
         mid = (lo + hi) // 2
-        events = sum(rising_edges(persistent_alarm(v, candidates[mid], k)) for v in score_sessions)
-        if events <= allowed:
+        if _events_at(score_sessions, candidates[mid], k) <= allowed:
             hi = mid
         else:
             lo = mid + 1
-    return float(candidates[lo])
+    found = lo
+    below = np.unique(np.r_[np.arange(max(0, found - 25), found), np.linspace(0, found, 200).astype(int)])
+    below = below[below < found]
+    for i in below:  # ascending: the first one that meets the budget is the lowest
+        if _events_at(score_sessions, candidates[i], k) <= allowed:
+            warnings.warn(f"fa_target_threshold: event counts are not monotone in the threshold; using candidate {i} instead of {found}")
+            found = int(i)
+            break
+    return float(candidates[found])
 
 
 def session_outcome(alarm: np.ndarray, t: np.ndarray, onset_s: float | None, active: np.ndarray) -> dict:
-    """onset_s None means a clean session. Alarms before onset count as false alarms."""
+    """onset_s None means a clean session. Alarms before onset count as false alarms.
+
+    A detection needs an alarm that starts (rising edge) at or after onset: an alarm already on at onset is
+    a false alarm that continues, not a detection. `detected_legacy` / `delay_legacy_s` give the old rule
+    (any alarm sample at or after onset) for side-by-side reporting."""
     alarm = np.asarray(alarm, dtype=bool)
     dt = float(np.median(np.diff(t))) if t.size > 1 else 0.0
     if onset_s is None:
         return {"fa_events": rising_edges(alarm), "clean_s": float(active.sum() * dt), "alarmed": bool(alarm.any())}
     pre = t < onset_s
-    post_alarm = alarm & ~pre
-    first = t[np.argmax(post_alarm)] if post_alarm.any() else None
+    legacy = alarm & ~pre
+    first_legacy = t[np.argmax(legacy)] if legacy.any() else None
+    rise = np.r_[alarm[:1], alarm[1:] & ~alarm[:-1]] if alarm.size else alarm
+    post_rise = rise & ~pre
+    first = t[np.argmax(post_rise)] if post_rise.any() else None
     return {
         "fa_events_pre_onset": rising_edges(alarm & pre),
         "detected": first is not None,
         "delay_s": float(first - onset_s) if first is not None else float("nan"),
+        "detected_legacy": first_legacy is not None,
+        "delay_legacy_s": float(first_legacy - onset_s) if first_legacy is not None else float("nan"),
     }
 
 
@@ -75,6 +101,7 @@ def summarize_outcomes(clean: List[dict], attacked: Dict[str, List[dict]]) -> di
         "false_alarms_per_hour": events / hours if hours else float("nan"),
         "clean_sessions_alarmed": rate(sum(o["alarmed"] for o in clean), len(clean)),
         "pre_onset_fa_events": int(sum(o["fa_events_pre_onset"] for o in all_outs)),
+        "all_attacks_legacy": rate(sum(o["detected_legacy"] for o in all_outs), len(all_outs)),
         "delay_median_s": float(np.median(delays)) if delays.size else float("nan"),
         "delay_p90_s": float(np.percentile(delays, 90)) if delays.size else float("nan"),
     }

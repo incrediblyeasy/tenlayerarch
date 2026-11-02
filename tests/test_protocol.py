@@ -82,3 +82,32 @@ def test_protocol_is_reproducible(small_dataset, protocol_result, cfg):
         assert d["all_attacks"]["k"] == again["detectors"][name]["all_attacks"]["k"], name
         assert d["fa_events"] == again["detectors"][name]["fa_events"], name
         assert np.isclose(d["threshold"], again["detectors"][name]["threshold"]), name
+
+
+def test_alarm_already_on_at_onset_is_not_a_detection():
+    import numpy as np
+    from ten_layer_detector.metrics import session_outcome
+
+    t = np.arange(0, 20, 0.1)
+    act = np.ones_like(t, bool)
+    alarm = (t >= 8) & (t < 14)  # starts before onset (10 s), still on at onset
+    o = session_outcome(alarm, t, 10.0, act)
+    assert not o["detected"] and o["detected_legacy"] and o["fa_events_pre_onset"] == 1
+    o2 = session_outcome(alarm | (t >= 16), t, 10.0, act)  # a fresh alarm after onset is a detection
+    assert o2["detected"] and abs(o2["delay_s"] - 6.0) < 1e-9
+    o3 = session_outcome(t >= 10.5, t, 10.0, act)
+    assert o3["detected"] and abs(o3["delay_s"] - 0.5) < 1e-9
+
+
+def test_fa_target_threshold_equals_linear_scan():
+    import numpy as np
+    from ten_layer_detector.layers.base import persistent_alarm
+    from ten_layer_detector.metrics import fa_target_threshold, rising_edges
+
+    rng = np.random.default_rng(3)
+    sess = [rng.normal(size=600) for _ in range(30)]
+    thr = fa_target_threshold(sess, 1.0, 1.0, 5.0, 3)
+    pooled = np.concatenate(sess)
+    cands = np.unique(np.r_[1.0, pooled[pooled >= 1.0]])
+    ev = lambda c: sum(rising_edges(persistent_alarm(v, c, 3)) for v in sess)
+    assert thr == next(c for c in cands if ev(c) <= 5.0)
