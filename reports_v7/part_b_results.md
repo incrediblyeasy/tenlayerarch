@@ -22,10 +22,10 @@ False alarms on the clean hold-out (events, upper 95% bound per hour):
 
 ## Rule outcomes
 
-- **B3 (per-airframe normalisation): not accepted.** Maneuver (2.01), hover (1.12) and large slow (1.12) exceed the 1.0 per hour bound, and consistent takeover falls by 0.037. Matched-power detection rises by 0.024 and overall detection by 0.012, which does not meet the rule. The hover problem stays.
+- **B3 (per-airframe normalisation): not accepted.** Maneuver (2.01), hover (1.12) and large slow (1.12) exceed the 1.0 per hour bound, and consistent takeover falls by 0.037. Overall detection rises by 0.012 and matched-power detection by 0.024, but the rule is about false alarms first. The hover problem stays.
 - **B4 (no signal-strength features): not preferred.** Matched-power detection does not rise (0.813 against 0.814), ordinary detection falls by 0.060 and consistent takeover by 0.117. The signal-strength features stay in the model. The measured trade-off is that removing them costs detection against ordinary attackers and gains nothing against matched-power ones in this world.
 - **B5 (no second-constellation feature): reported, no pass or fail.** Without `const_diff_m`, consistent takeover falls from 0.571 to 0.379, detection from 0.877 to 0.832 and matched-power detection from 0.814 to 0.738. If a bench receiver does not give the second-constellation solution, the hardware numbers should be expected near these, not near the A0 numbers. B4+B5 together reaches 0.196 consistent takeover.
 
-No arm was accepted, so no fresh test set (seed 96000) was generated. Earlier iteration of the earlier note on B4 (0.898 against 0.969 for matched-power) came from a different world and detector; it is not reproduced here.
+No arm was accepted, so no fresh test set (seed 96000) was generated. The earlier note that detection against matched-power attackers was 0.898 with signal-strength features and 0.969 without them came from a different world and detector; it is not reproduced here.
 
 Label: simulated.
