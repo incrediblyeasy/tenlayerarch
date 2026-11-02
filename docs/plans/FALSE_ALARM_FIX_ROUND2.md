@@ -1,6 +1,6 @@
 # False Alarm Fix, Round 2
 
-Replaces the fix candidates in `FALSE_ALARM_FIX_PLAN.md`. Round 1 is closed; its results are reported as they are.
+Replaces the fix candidates in `docs/plans/FALSE_ALARM_FIX_PLAN.md`. Round 1 is closed; its results are reported as they are.
 
 ## 1. Where things stand
 

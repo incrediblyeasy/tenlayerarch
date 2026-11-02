@@ -32,7 +32,7 @@ Per attack type, R1 (main test): static 1.00, step 0.94, ramp-then-step 0.88, st
 
 ## Against the acceptance criteria
 
-Section 5 of `FALSE_ALARM_FIX_ROUND2.md` has four criteria. The first is met; the second and third are not under the document's own wording.
+Section 5 of `docs/plans/FALSE_ALARM_FIX_ROUND2.md` has four criteria. The first is met; the second and third are not under the document's own wording.
 
 1. Every aircraft type at or below 0.8 false alarms per hour: **met** (R1: 0.19, 0.00, 0.10, 0.00). The old model does not meet it in this world (hover 1.06, fixed wing 1.49).
 2. Detection falls by no more than 0.02: **not met** against the current detector (R0 0.854, R1 0.719; minus 0.135).

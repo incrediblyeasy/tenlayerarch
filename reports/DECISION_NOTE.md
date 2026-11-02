@@ -1,4 +1,4 @@
-# Decision note: model selection (MODEL_SELECTION.md §9, item 3)
+# Decision note: model selection (docs/plans/MODEL_SELECTION.md §9, item 3)
 
 Data: `datasets/sim_dev` (310 train / 124 calibration / 186 validation sessions). All 13 candidates, T1–T8 run. Test set not opened. Simulation only.
 

@@ -36,7 +36,7 @@ Done when: you can say exactly what the package produces today, and `sim_study/`
 
 1.3 Delete the legacy alias columns that `sim/generate.py` writes for the old layers (`gnss_lat`, `gnss_lon`, `gnss_alt`, `imu_ax`, `imu_ay`, `imu_az`, `baro_alt`, `pseudorange_m`, `timestamp`, `dop`, `sat_count`, `gnss_lat_deg`, `gnss_lon_deg`). They hide missing inputs. The layers are rewritten in Step 3 to use canonical names only.
 
-1.4 Move `bench/`, `BENCH_RUNBOOK.md` and the session metadata out of the package into `docs/bench_plan/`, or delete them. Do not keep placeholder session folders in the simulation package.
+1.4 Move `bench/`, `docs/hardware/BENCH_RUNBOOK.md` and the session metadata out of the package into `docs/bench_plan/`, or delete them. Do not keep placeholder session folders in the simulation package.
 
 1.5 Remove the `except KeyError: continue` in `evaluate.py`. Missing inputs must raise.
 
@@ -79,7 +79,7 @@ Replace `ten_layer_detector/sim/` with a port of `/home/claude/sim_study/sim.py`
 
 2.6 `sim/generate.py`: `generate_session(config, seed) -> (DataFrame, metadata)`.
 - `config` contains: duration, sample rate, attack kind (or `clean`), onset (required to be inside the session for attacked sessions), amplitude, spoofer power, sensor and clock parameters.
-- Output columns are exactly the canonical schema in `IMPLEMENTATION_GUIDE.md` Section 2. Units in names. Clean sessions have `label == 0` everywhere.
+- Output columns are exactly the canonical schema in `docs/plans/IMPLEMENTATION_GUIDE.md` Section 2. Units in names. Clean sessions have `label == 0` everywhere.
 - Metadata: session id, kind, source `sim`, attack type, attack start and end, all parameters, the seed, and the note "level IMU, no attitude, no multipath, clock not coupled to attack" (or the coupling, if you add it).
 
 2.7 Acceptance tests (add to `tests/test_sim_physics.py`):

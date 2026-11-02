@@ -2,7 +2,7 @@
 
 Simulation only. Selection data: `datasets/sim_fa2` (2210 train / 884 calibration / 1326 validation sessions, about 17 clean validation hours). Config `configs/sim_v2.json` (persistence 10 rows, calibration margin 0.25 FA/h). Features: 19, including the five added in this round. All 13 candidates, T1–T8 run.
 
-## Result of the rule (MODEL_SELECTION.md §6)
+## Result of the rule (docs/plans/MODEL_SELECTION.md §6)
 
 | Model | DR (T1) | FA/h (T2) | DR no strength (T3) | DR weak (T4) | DR unseen (T5) | Delay s (T6) | T8 DR ± sd | T8 FA/h ± sd | Eligible |
 |---|---|---|---|---|---|---|---|---|---|
@@ -52,7 +52,7 @@ The false-alarm target is met on the point estimate, but the upper end of the ra
 
 - Consistent takeover (velocity kept consistent with the spoofed position): 0.73.
 - 90th-percentile delay of 9 s: some attacks are found late.
-- Everything is simulated. Clock, sensor and spoofer parameters are assumptions; no bench or flight data yet. The next check is the Nayfeh public data and the first bench recording (MODEL_SELECTION.md §10, step 7).
+- Everything is simulated. Clock, sensor and spoofer parameters are assumptions; no bench or flight data yet. The next check is the Nayfeh public data and the first bench recording (docs/plans/MODEL_SELECTION.md §10, step 7).
 - Without signal strength (T3) detection falls to 0.92 at 0.96 FA/h on validation.
 
 ## Changes behind the improvement

@@ -1,6 +1,6 @@
 # Ten-Layer GNSS Spoofing Detector: Implementation Guide
 
-Purpose: a step-by-step guide to build the ten-layer detector described in the proposal, to the specification in `ARCHITECTURE_REVIEW_AND_HARDWARE_SPEC.md`. It is written so that someone other than the author can build and check each part.
+Purpose: a step-by-step guide to build the ten-layer detector described in the proposal, to the specification in `docs/hardware/ARCHITECTURE_REVIEW_AND_HARDWARE_SPEC.md`. It is written so that someone other than the author can build and check each part.
 
 Scope: the detector, its data pipeline, the simulator, evaluation, and the hardware interfaces. It does not cover the paper replications, which are already done in `work/` and are referenced here only as reference code.
 

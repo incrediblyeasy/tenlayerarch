@@ -1,6 +1,6 @@
 # Simulation Phase: Changes Required to Complete
 
-Reviewed: upload `03b93c86-10_Layer_archi.zip`. Its Python code is identical to the previous upload. The only addition is `PHASE0_HARDWARE_INVENTORY.md`. The 11 tests pass, but none of them tests detection.
+Reviewed: upload `03b93c86-10_Layer_archi.zip`. Its Python code is identical to the previous upload. The only addition is `docs/hardware/PHASE0_HARDWARE_INVENTORY.md`. The 11 tests pass, but none of them tests detection.
 
 Separate study: `/home/claude/sim_study/` (generator, features, runner, `RESULTS.md`). It is not in the package and is not connected to the layers.
 
@@ -68,7 +68,7 @@ Separate study: `/home/claude/sim_study/` (generator, features, runner, `RESULTS
 ### 2.5 Reproducibility
 
 20. Put all settings in one versioned config file: simulator parameters, split seeds, window lengths, thresholds, persistence count.
-21. Write `results/summary.csv`, `results/ablation.csv`, `results/shortcut.csv`, `results/negative.md` and `results/config_frozen.json` (see `IMPLEMENTATION_GUIDE.md`, Section 10).
+21. Write `results/summary.csv`, `results/ablation.csv`, `results/shortcut.csv`, `results/negative.md` and `results/config_frozen.json` (see `docs/plans/IMPLEMENTATION_GUIDE.md`, Section 10).
 22. The same seed must give the same session, scores and metrics. Add a test for this.
 
 ### 2.6 Tests

@@ -26,7 +26,7 @@ Goal: make the GNSS spoofing detector as good as we can on simulated data, then 
 
 ### A1. Simulator realism (do first, because it changes the test)
 
-Improvements from `SIMULATOR_IMPROVEMENTS.md` that affect how hard the problem is. Each is a separate config change, committed before generation.
+Improvements from `docs/plans/SIMULATOR_IMPROVEMENTS.md` that affect how hard the problem is. Each is a separate config change, committed before generation.
 
 - **C1 matched power and geometry.** The attacker matches the authentic signal power and satellite geometry. This is the case behind the consistent-takeover weakness.
 - **C2 adaptive attacker.** The attacker tunes its offset to stay under the detector's visible cues, using only information a real attacker could get (satellite positions, approximate receiver position).
@@ -67,12 +67,12 @@ These add evidence the attacker does not control or that the current features mi
 - **M4 autoencoder.** Trained on clean sessions only; reconstruction error as the score. Optional, run only if M1–M3 leave a gap.
 - **M5 hybrid.** EKF innovation (GNSS minus IMU/baro prediction) as an input feature for LightGBM.
 
-Keep the existing grids from `MODEL_SELECTION.md` for M1. For M2–M5, write the grid into `configs/model_grid_v4.json` before running.
+Keep the existing grids from `docs/plans/MODEL_SELECTION.md` for M1. For M2–M5, write the grid into `configs/model_grid_v4.json` before running.
 
 ### A5. Selection and test
 
 1. Run the grid on validation data only. Record every run.
-2. Apply the selection rule from `MODEL_SELECTION.md` section 6, with one addition: weak consistent takeover on validation counts in the robustness score. The rule is written in `configs/selection_rule_v4.json` before the run.
+2. Apply the selection rule from `docs/plans/MODEL_SELECTION.md` section 6, with one addition: weak consistent takeover on validation counts in the robustness score. The rule is written in `configs/selection_rule_v4.json` before the run.
 3. Lock the chosen configuration (`configs/locked_model_v4.json`), with a commit hash.
 4. Generate a fresh test set with a new seed (`sim_test5` or a new name, with its hash in `DATASETS.md`).
 5. Open the test set once. Report detection, false alarms per session and per hour (count and rate), delay median and p90, consistent takeover, weak power, weak consistent takeover, with confidence intervals.

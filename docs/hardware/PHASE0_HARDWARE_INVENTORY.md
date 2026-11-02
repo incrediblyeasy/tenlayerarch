@@ -6,7 +6,7 @@ This document turns the next phase of the project plan into a practical checklis
 
 Confirm the exact hardware capabilities and the exact data available from each device before interpreting any real GNSS records. This is the gate before bench recordings and before sim-to-real validation.
 
-This follows the sequence in [TEN_LAYER_PLAN.md](TEN_LAYER_PLAN.md):
+This follows the sequence in [docs/plans/TEN_LAYER_PLAN.md](docs/plans/TEN_LAYER_PLAN.md):
 
 1. Phase 0: inventory
 2. Phase 1: simulator validation
