@@ -1,0 +1,34 @@
+{
+  "phase": "CODE_IMPROVEMENT_TODO.md part B items B3, B4, B5 (B1 and B2 handled separately below). Written and committed before the run.",
+  "labels": "simulated, consumer IMU",
+  "data": {
+    "world": "calibrated v5 world, consumer IMU (configs/sim_v5.json), the sets already generated for CODE_FIX_PLAN step 1",
+    "fit_and_calibration": "b1_consumer_val (seed 91000, split by session)",
+    "validation_attacked": "b1_consumer_eval (seed 92000, 240 consistent-takeover sessions, half matched-power attackers)",
+    "validation_clean": "b1_consumer_fahold (seed 95000, 41.7 h, 750 sessions per airframe)",
+    "sealed": "b1_consumer_test (seed 93000) was opened once in step 1 and is not used here. If an arm passes, a fresh test set b_part_test with seed 96000 (1500 clean + 40 per attack type per airframe) is generated and scored once."
+  },
+  "arms": {
+    "A0": "current recipe, S_v3 (20 features), persistence 5, calibration margin 0.5/h. Must reproduce step 1 consumer B0 (consistent takeover 0.571, detection 0.877).",
+    "B3_norm": "every feature scaled per airframe: (x - median) / (1.4826 MAD), statistics from the airframe's clean training rows only (fallback: standard deviation, then 1).",
+    "B4_nostrength": "A0 without the four signal-strength features cn0_shift_db, cn0_std_drop_db, cn0_rise_db, cn0_fall_db.",
+    "B5_noconst": "A0 without const_diff_m (the second-constellation feature, which a bench receiver may not provide).",
+    "B4B5": "A0 without the four signal-strength features and without const_diff_m"
+  },
+  "measures": "consistent-takeover detection with Wilson interval, overall detection, detection against matched-power and ordinary attackers separately, per-type detection, false-alarm events and Poisson upper 95% bound per airframe on b1_consumer_fahold, p90 delay.",
+  "rules": {
+    "B3": "accepted only if every airframe has false-alarm upper 95% bound at or below 1.0 per hour, overall detection falls by no more than 0.02, consistent-takeover detection falls by no more than 0.03, and p90 delay rises by no more than 1 s, all relative to A0.",
+    "B4": "the no-strength model is preferred over A0 only if detection against matched-power attackers rises by at least 0.03, ordinary-attacker detection falls by no more than 0.03, and every airframe keeps the B3 false-alarm condition or is no worse than A0. Otherwise A0 is kept and the trade-off is reported as measured.",
+    "B5": "no pass or fail. The difference to A0 is reported as the expected cost of losing const_diff_m on hardware.",
+    "test": "only an accepted B3 or a preferred B4 goes to the fresh test set (seed 96000), once, with this config locked."
+  },
+  "B1_fast_alarm": {
+    "decision": "not run",
+    "reason": "reports_v7/step4_delay_by_type.md (committed before this plan) shows that step-type attacks already alarm in 0.5 s (p90 0.8 s); the p90 delay of 16 s comes from ramp (p90 20.1 s), ramp_then_step (15.5 s), dynamic takeover (18.1 s) and consistent takeover (24.1 s), which are slow by construction. A one-second step-size feature cannot shorten those, and the existing posvel feature already uses the short window. The slope and Xie-statistics variants that target ramps were tested in the borrowed-methods plan without a delay gain."
+  },
+  "B2_weak_consistent_takeover": {
+    "decision": "resolved by existing runs, not re-run",
+    "reason": "The conflict is the IMU grade. On the locked step-1 test (seed 93000) B2 (drift-corrected residual) gives consistent takeover 0.481 with the consumer IMU and 0.831 with the tactical IMU (results/b1_imu_grade_test.json). The 0.49 figure is the consumer-IMU number.",
+    "open": "drift-corrected residual on weak-power validation and the window of imu_resid_long_mps2 are not tested here and need their own plan"
+  }
+}
