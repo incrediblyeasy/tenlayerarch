@@ -1,0 +1,26 @@
+{
+  "phase": "CODE_IMPROVEMENT_TODO.md part A (correctness fixes), written before any change or re-run",
+  "labels": "simulated",
+  "data_rule": "validation sets only (sim_v4_val, sim_v4_weakval, sim_v4_fahold, sim_b6_*, b1_*_val/eval/fahold, sim_v8_*). Never sim_v4_test, sim_v4_weaktest, sim_test4, sim_test5.",
+  "A1_onset_counting": {
+    "change": "metrics.session_outcome counts a detection only from a rising alarm edge at or after onset. An alarm already on at onset is not a detection.",
+    "side_by_side": "each outcome also records detected_legacy / delay_legacy_s (old rule) so that the effect is reported on the same alarms",
+    "reporting": "numbers produced by earlier runs are not edited; re-run results state which rule was used. Sealed test-set numbers in the paper stay as they were, with a note of the correction."
+  },
+  "A2_threshold_search": {
+    "change": "fa_target_threshold keeps the binary search as a fast first pass, then verifies monotonicity: it scans candidate thresholds below the result (the 25 nearest and 200 evenly spaced) and returns the lowest candidate that meets the event budget; a warning and a flag are raised if the binary-search result was not the lowest",
+    "reason": "persistence can split one run into two, so event counts are not guaranteed monotone in the threshold"
+  },
+  "A3_xie_seed": {
+    "change": "zlib.crc32 of the session id replaces hash()",
+    "then": "re-run v7_xie_run and regenerate reports_v7/xie_validation.md; the old numbers are kept in results/ under a _before_a3 suffix"
+  },
+  "A4_gormus_seed_arms": {
+    "change": "remove GF_seed1 and GF_seed2 (the XGBoost settings have no randomness); state that the model is deterministic",
+    "then": "regenerate the Gormus report"
+  },
+  "A5_xie_layer1_9m_27m": {
+    "check": "print alarm times and injected offsets for ten paper-test sessions at each size; find why 9 m and 27 m give the same detection before reporting them"
+  },
+  "decision_rule": "none of these fixes is tuned. Every changed number is reported with old and new values. No threshold or target is changed because of the new counts."
+}
