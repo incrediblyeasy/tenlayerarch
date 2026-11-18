@@ -51,6 +51,12 @@ def _job(args):
             row = {"platform": plat, "type": atype, "sigma": sigma, "grade": grade, "accel": float(meta.get("accel_mps2", np.nan)), "res": {}}
             for tr in TREFS:
                 r = twin_residual(f, DEFAULT_DETECTOR_CONFIG, sigma, tr, PLAN["init_s"], **{k: PLAN["twin"][k] for k in ("sigma_acc", "sigma_bias_walk", "cmd_var_floor", "lag_comp_s") if k in PLAN["twin"]})
+                if "stat" in PLAN:
+                    b0, b1 = PLAN["stat"]["baseline_s"]
+                    dt = t[1] - t[0]
+                    r = r - r[(t >= b0) & (t < b1)].mean()
+                    nsm = max(1, int(round(PLAN["stat"]["smooth_s"] / dt)))
+                    r = np.convolve(np.r_[np.full(nsm - 1, r[0]), r], np.ones(nsm) / nsm, mode="valid")
                 k10, k20 = np.searchsorted(t, onset + 10.0), min(np.searchsorted(t, onset + 20.0), len(t) - 1)
                 row["res"][str(tr)] = {"max": float(r[w].max()), "r10": float(r[k10]), "r20": float(r[k20])}
             rows.append(row)
