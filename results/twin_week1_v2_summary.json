@@ -1,0 +1,379 @@
+{
+ "by_cell": {
+  "consumer|0.0|30.0|multirotor_hover": {
+   "clean_p95": 9.679225973658214,
+   "ct_auc": 0.93125,
+   "ramp_auc": 0.9425
+  },
+  "consumer|0.0|30.0|multirotor_maneuver": {
+   "clean_p95": 9.05589520268224,
+   "ct_auc": 0.99625,
+   "ramp_auc": 0.91625
+  },
+  "consumer|0.0|30.0|fixed_wing": {
+   "clean_p95": 10.000216779644893,
+   "ct_auc": 0.89875,
+   "ramp_auc": 0.86875
+  },
+  "consumer|0.0|30.0|large_slow": {
+   "clean_p95": 10.710215031793574,
+   "ct_auc": 0.94375,
+   "ramp_auc": 0.86875
+  },
+  "consumer|0.0|100.0|multirotor_hover": {
+   "clean_p95": 13.90281676678633,
+   "ct_auc": 0.90375,
+   "ramp_auc": 0.92875
+  },
+  "consumer|0.0|100.0|multirotor_maneuver": {
+   "clean_p95": 13.774584472041576,
+   "ct_auc": 0.98375,
+   "ramp_auc": 0.9
+  },
+  "consumer|0.0|100.0|fixed_wing": {
+   "clean_p95": 14.587190849187543,
+   "ct_auc": 0.8925,
+   "ramp_auc": 0.84625
+  },
+  "consumer|0.0|100.0|large_slow": {
+   "clean_p95": 14.781323330482751,
+   "ct_auc": 0.9275,
+   "ramp_auc": 0.86
+  },
+  "consumer|0.0|None|multirotor_hover": {
+   "clean_p95": 17.03175271752101,
+   "ct_auc": 0.88375,
+   "ramp_auc": 0.91375
+  },
+  "consumer|0.0|None|multirotor_maneuver": {
+   "clean_p95": 16.996545319372636,
+   "ct_auc": 0.96875,
+   "ramp_auc": 0.88875
+  },
+  "consumer|0.0|None|fixed_wing": {
+   "clean_p95": 17.50074173701502,
+   "ct_auc": 0.88375,
+   "ramp_auc": 0.83625
+  },
+  "consumer|0.0|None|large_slow": {
+   "clean_p95": 17.515756999054247,
+   "ct_auc": 0.92,
+   "ramp_auc": 0.8525
+  },
+  "consumer|0.3|30.0|multirotor_hover": {
+   "clean_p95": 17.28542511832933,
+   "ct_auc": 0.79375,
+   "ramp_auc": 0.825
+  },
+  "consumer|0.3|30.0|multirotor_maneuver": {
+   "clean_p95": 15.730490305991568,
+   "ct_auc": 0.955,
+   "ramp_auc": 0.79625
+  },
+  "consumer|0.3|30.0|fixed_wing": {
+   "clean_p95": 15.906082889746527,
+   "ct_auc": 0.83625,
+   "ramp_auc": 0.80625
+  },
+  "consumer|0.3|30.0|large_slow": {
+   "clean_p95": 14.282056643011035,
+   "ct_auc": 0.9,
+   "ramp_auc": 0.73
+  },
+  "consumer|0.3|100.0|multirotor_hover": {
+   "clean_p95": 24.685609901708304,
+   "ct_auc": 0.74,
+   "ramp_auc": 0.82125
+  },
+  "consumer|0.3|100.0|multirotor_maneuver": {
+   "clean_p95": 22.84738027679713,
+   "ct_auc": 0.92125,
+   "ramp_auc": 0.7725
+  },
+  "consumer|0.3|100.0|fixed_wing": {
+   "clean_p95": 22.768430649265753,
+   "ct_auc": 0.835,
+   "ramp_auc": 0.7875
+  },
+  "consumer|0.3|100.0|large_slow": {
+   "clean_p95": 20.500716063554975,
+   "ct_auc": 0.89,
+   "ramp_auc": 0.71375
+  },
+  "consumer|0.3|None|multirotor_hover": {
+   "clean_p95": 30.2774793018002,
+   "ct_auc": 0.70375,
+   "ramp_auc": 0.81
+  },
+  "consumer|0.3|None|multirotor_maneuver": {
+   "clean_p95": 27.824927346521406,
+   "ct_auc": 0.895,
+   "ramp_auc": 0.75
+  },
+  "consumer|0.3|None|fixed_wing": {
+   "clean_p95": 28.795785769237817,
+   "ct_auc": 0.815,
+   "ramp_auc": 0.7675
+  },
+  "consumer|0.3|None|large_slow": {
+   "clean_p95": 26.2556265813313,
+   "ct_auc": 0.8725,
+   "ramp_auc": 0.70375
+  },
+  "consumer|1.0|30.0|multirotor_hover": {
+   "clean_p95": 45.65075212043495,
+   "ct_auc": 0.5,
+   "ramp_auc": 0.55125
+  },
+  "consumer|1.0|30.0|multirotor_maneuver": {
+   "clean_p95": 43.785991239047135,
+   "ct_auc": 0.62625,
+   "ramp_auc": 0.64125
+  },
+  "consumer|1.0|30.0|fixed_wing": {
+   "clean_p95": 42.793333453732686,
+   "ct_auc": 0.6725,
+   "ramp_auc": 0.6525
+  },
+  "consumer|1.0|30.0|large_slow": {
+   "clean_p95": 40.8239342928521,
+   "ct_auc": 0.745,
+   "ramp_auc": 0.49125
+  },
+  "consumer|1.0|100.0|multirotor_hover": {
+   "clean_p95": 65.60440621216071,
+   "ct_auc": 0.48625,
+   "ramp_auc": 0.53
+  },
+  "consumer|1.0|100.0|multirotor_maneuver": {
+   "clean_p95": 60.0853271445345,
+   "ct_auc": 0.60375,
+   "ramp_auc": 0.59875
+  },
+  "consumer|1.0|100.0|fixed_wing": {
+   "clean_p95": 58.987889599272016,
+   "ct_auc": 0.65,
+   "ramp_auc": 0.63375
+  },
+  "consumer|1.0|100.0|large_slow": {
+   "clean_p95": 55.86534456903681,
+   "ct_auc": 0.7175,
+   "ramp_auc": 0.4925
+  },
+  "consumer|1.0|None|multirotor_hover": {
+   "clean_p95": 81.40325223417477,
+   "ct_auc": 0.48,
+   "ramp_auc": 0.52625
+  },
+  "consumer|1.0|None|multirotor_maneuver": {
+   "clean_p95": 73.10576279094954,
+   "ct_auc": 0.58375,
+   "ramp_auc": 0.56875
+  },
+  "consumer|1.0|None|fixed_wing": {
+   "clean_p95": 69.2424604987479,
+   "ct_auc": 0.63375,
+   "ramp_auc": 0.63375
+  },
+  "consumer|1.0|None|large_slow": {
+   "clean_p95": 65.47789141338761,
+   "ct_auc": 0.6875,
+   "ramp_auc": 0.48625
+  },
+  "tactical|0.0|30.0|multirotor_hover": {
+   "clean_p95": 4.77023863636863,
+   "ct_auc": 0.9575,
+   "ramp_auc": 0.99375
+  },
+  "tactical|0.0|30.0|multirotor_maneuver": {
+   "clean_p95": 5.206550381245508,
+   "ct_auc": 1.0,
+   "ramp_auc": 0.99375
+  },
+  "tactical|0.0|30.0|fixed_wing": {
+   "clean_p95": 6.1175111116596295,
+   "ct_auc": 0.94125,
+   "ramp_auc": 0.99375
+  },
+  "tactical|0.0|30.0|large_slow": {
+   "clean_p95": 5.835504156092402,
+   "ct_auc": 0.99375,
+   "ramp_auc": 0.94625
+  },
+  "tactical|0.0|100.0|multirotor_hover": {
+   "clean_p95": 5.930978334804379,
+   "ct_auc": 0.96125,
+   "ramp_auc": 0.99875
+  },
+  "tactical|0.0|100.0|multirotor_maneuver": {
+   "clean_p95": 6.560754338164233,
+   "ct_auc": 1.0,
+   "ramp_auc": 0.995
+  },
+  "tactical|0.0|100.0|fixed_wing": {
+   "clean_p95": 7.5430119226509005,
+   "ct_auc": 0.9225,
+   "ramp_auc": 0.9975
+  },
+  "tactical|0.0|100.0|large_slow": {
+   "clean_p95": 6.246400163133434,
+   "ct_auc": 0.985,
+   "ramp_auc": 0.9425
+  },
+  "tactical|0.0|None|multirotor_hover": {
+   "clean_p95": 6.709944758665453,
+   "ct_auc": 0.9575,
+   "ramp_auc": 0.99875
+  },
+  "tactical|0.0|None|multirotor_maneuver": {
+   "clean_p95": 7.3654678028568,
+   "ct_auc": 1.0,
+   "ramp_auc": 0.995
+  },
+  "tactical|0.0|None|fixed_wing": {
+   "clean_p95": 9.087105026869715,
+   "ct_auc": 0.90625,
+   "ramp_auc": 0.9975
+  },
+  "tactical|0.0|None|large_slow": {
+   "clean_p95": 7.227240378218106,
+   "ct_auc": 0.97875,
+   "ramp_auc": 0.94125
+  },
+  "tactical|0.3|30.0|multirotor_hover": {
+   "clean_p95": 14.574110762904036,
+   "ct_auc": 0.8775,
+   "ramp_auc": 0.89
+  },
+  "tactical|0.3|30.0|multirotor_maneuver": {
+   "clean_p95": 14.173215565187482,
+   "ct_auc": 0.965,
+   "ramp_auc": 0.81875
+  },
+  "tactical|0.3|30.0|fixed_wing": {
+   "clean_p95": 13.333571304159795,
+   "ct_auc": 0.87625,
+   "ramp_auc": 0.83375
+  },
+  "tactical|0.3|30.0|large_slow": {
+   "clean_p95": 13.182764066683273,
+   "ct_auc": 0.93125,
+   "ramp_auc": 0.72375
+  },
+  "tactical|0.3|100.0|multirotor_hover": {
+   "clean_p95": 19.962024105423783,
+   "ct_auc": 0.82875,
+   "ramp_auc": 0.86
+  },
+  "tactical|0.3|100.0|multirotor_maneuver": {
+   "clean_p95": 19.272165993522396,
+   "ct_auc": 0.915,
+   "ramp_auc": 0.80625
+  },
+  "tactical|0.3|100.0|fixed_wing": {
+   "clean_p95": 18.656900707239657,
+   "ct_auc": 0.8625,
+   "ramp_auc": 0.805
+  },
+  "tactical|0.3|100.0|large_slow": {
+   "clean_p95": 18.67257628655823,
+   "ct_auc": 0.88625,
+   "ramp_auc": 0.7
+  },
+  "tactical|0.3|None|multirotor_hover": {
+   "clean_p95": 24.014226178703176,
+   "ct_auc": 0.805,
+   "ramp_auc": 0.8475
+  },
+  "tactical|0.3|None|multirotor_maneuver": {
+   "clean_p95": 23.10202892892074,
+   "ct_auc": 0.8825,
+   "ramp_auc": 0.7875
+  },
+  "tactical|0.3|None|fixed_wing": {
+   "clean_p95": 22.143882631918682,
+   "ct_auc": 0.84625,
+   "ramp_auc": 0.7875
+  },
+  "tactical|0.3|None|large_slow": {
+   "clean_p95": 22.087482005064125,
+   "ct_auc": 0.8575,
+   "ramp_auc": 0.67375
+  },
+  "tactical|1.0|30.0|multirotor_hover": {
+   "clean_p95": 44.81674546248629,
+   "ct_auc": 0.5075,
+   "ramp_auc": 0.5475
+  },
+  "tactical|1.0|30.0|multirotor_maneuver": {
+   "clean_p95": 41.38153835370319,
+   "ct_auc": 0.62,
+   "ramp_auc": 0.6475
+  },
+  "tactical|1.0|30.0|fixed_wing": {
+   "clean_p95": 43.336869530766045,
+   "ct_auc": 0.67125,
+   "ramp_auc": 0.65
+  },
+  "tactical|1.0|30.0|large_slow": {
+   "clean_p95": 39.97006958757581,
+   "ct_auc": 0.74125,
+   "ramp_auc": 0.47375
+  },
+  "tactical|1.0|100.0|multirotor_hover": {
+   "clean_p95": 61.096185748548685,
+   "ct_auc": 0.4875,
+   "ramp_auc": 0.5275
+  },
+  "tactical|1.0|100.0|multirotor_maneuver": {
+   "clean_p95": 55.45105285469114,
+   "ct_auc": 0.58,
+   "ramp_auc": 0.59625
+  },
+  "tactical|1.0|100.0|fixed_wing": {
+   "clean_p95": 60.238394396579444,
+   "ct_auc": 0.64125,
+   "ramp_auc": 0.63875
+  },
+  "tactical|1.0|100.0|large_slow": {
+   "clean_p95": 56.040133966437395,
+   "ct_auc": 0.69625,
+   "ramp_auc": 0.4775
+  },
+  "tactical|1.0|None|multirotor_hover": {
+   "clean_p95": 74.32608228415128,
+   "ct_auc": 0.48125,
+   "ramp_auc": 0.5325
+  },
+  "tactical|1.0|None|multirotor_maneuver": {
+   "clean_p95": 69.95687763370557,
+   "ct_auc": 0.56375,
+   "ramp_auc": 0.575
+  },
+  "tactical|1.0|None|fixed_wing": {
+   "clean_p95": 70.64150159257409,
+   "ct_auc": 0.62875,
+   "ramp_auc": 0.63625
+  },
+  "tactical|1.0|None|large_slow": {
+   "clean_p95": 67.88320308909533,
+   "ct_auc": 0.65875,
+   "ramp_auc": 0.4675
+  }
+ },
+ "rule_met": false,
+ "platforms_passing": [
+  [
+   30.0,
+   2
+  ],
+  [
+   100.0,
+   1
+  ],
+  [
+   null,
+   0
+  ]
+ ]
+}
