@@ -44,7 +44,7 @@ Data: calibration 600 clean sessions per platform; evaluation 600 clean and 40 c
 
 Checks (each pass/fail, all reported):
 1. Corridor. A corridor bound is derived, not fitted: a ramp of rate rho m/s that has passed `k + e99` (e99 = 99th percentile of the statistic on calibration clean) accumulates S at a rate that grows linearly, so it is detected before the offset exceeds `B(rho) = k + e99 + sqrt(2 * rho * h)`. The offset is the truth: attacked position minus the position of the same-seed clean session. Undetected offset = offset magnitude at the first gate alarm at or after onset, or at the session end if there is none. Pass: no ramp session exceeds `B(rho)` with its own rate.
-2. Clean false alarms on the evaluation clean set (166.7 h): pass if the point estimate is below 1.0 per hour. Poisson upper 95% bound and per-platform values are reported, not part of the rule.
+2. Clean false alarms on the evaluation clean set (30 h: 600 sessions x 4 platforms x 45 s after the gate starts; the 166.7 h in the first draft of this line was an arithmetic error, corrected after the run, no rule depended on it): pass if the point estimate is below 1.0 per hour. Poisson upper 95% bound and per-platform values are reported, not part of the rule.
 4. Gate load: fraction of clean rows (from 15 s) inside a 10 s hold after a gate alarm. Pass: below 5%. (This follows mostly from check 2; stated so.)
 Not a rule: gate-only detection and delay for consistent takeover and ramp, by acceleration bin. The consistent-takeover claim (check 3) belongs to Week 3, with the classifier.
 

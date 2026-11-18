@@ -1,0 +1,3270 @@
+{
+ "k": 10.287269306182857,
+ "e99": 13.517690773010255,
+ "h": 125.99210498948727,
+ "cal_hours": 30.0,
+ "cal_fa_per_h": 0.4666666666666667,
+ "check2": {
+  "events": 15,
+  "hours": 30.0,
+  "fa_per_h": 0.5,
+  "upper95": 0.8246739623828615,
+  "pass": 1.0,
+  "per_platform": {
+   "multirotor_hover": [
+    5,
+    7.5
+   ],
+   "multirotor_maneuver": [
+    0,
+    7.5
+   ],
+   "fixed_wing": [
+    3,
+    7.5
+   ],
+   "large_slow": [
+    7,
+    7.5
+   ]
+  }
+ },
+ "check4": {
+  "hold_fraction": 0.0007361111111111111,
+  "pass": true
+ },
+ "check1": {
+  "ramp_sessions": 160,
+  "violations": 32,
+  "pass": false,
+  "max_excess_m": 21.078360394864283
+ },
+ "gate_only": {
+  "consistent_takeover": {
+   "detected": 0.5625,
+   "median_delay_s": 25.252066338299954,
+   "by_platform": {
+    "multirotor_hover": 0.525,
+    "multirotor_maneuver": 0.625,
+    "fixed_wing": 0.575,
+    "large_slow": 0.525
+   }
+  },
+  "ramp": {
+   "detected": 0.49375,
+   "median_delay_s": 25.278146508655183,
+   "by_platform": {
+    "multirotor_hover": 0.475,
+    "multirotor_maneuver": 0.45,
+    "fixed_wing": 0.525,
+    "large_slow": 0.525
+   }
+  },
+  "ct_by_accel": {
+   "below_0.15": 0.22807017543859648,
+   "at_least_0.15": 0.7475728155339806
+  }
+ },
+ "sessions": [
+  {
+   "platform": "multirotor_hover",
+   "type": "consistent_takeover",
+   "detected": true,
+   "delay_s": 26.40036623098083,
+   "undetected_offset_m": 21.994124207845445,
+   "accel": 0.12979761732597356,
+   "rate": NaN
+  },
+  {
+   "platform": "multirotor_hover",
+   "type": "consistent_takeover",
+   "detected": false,
+   "delay_s": null,
+   "undetected_offset_m": 23.58918280942938,
+   "accel": 0.16448909123438243,
+   "rate": NaN
+  },
+  {
+   "platform": "multirotor_hover",
+   "type": "consistent_takeover",
+   "detected": false,
+   "delay_s": null,
+   "undetected_offset_m": 37.740460316761705,
+   "accel": 0.1334119079044177,
+   "rate": NaN
+  },
+  {
+   "platform": "multirotor_hover",
+   "type": "consistent_takeover",
+   "detected": true,
+   "delay_s": 33.2754551478134,
+   "undetected_offset_m": 49.007292607787846,
+   "accel": 0.291701706465561,
+   "rate": NaN
+  },
+  {
+   "platform": "multirotor_hover",
+   "type": "consistent_takeover",
+   "detected": true,
+   "delay_s": 22.3220267532623,
+   "undetected_offset_m": 35.51355620606156,
+   "accel": 0.18988318113837738,
+   "rate": NaN
+  },
+  {
+   "platform": "multirotor_hover",
+   "type": "consistent_takeover",
+   "detected": true,
+   "delay_s": 25.67061362837586,
+   "undetected_offset_m": 46.24524920144856,
+   "accel": 0.17563417598569497,
+   "rate": NaN
+  },
+  {
+   "platform": "multirotor_hover",
+   "type": "consistent_takeover",
+   "detected": true,
+   "delay_s": 25.17505339124353,
+   "undetected_offset_m": 41.78079778545114,
+   "accel": 0.16118730951840066,
+   "rate": NaN
+  },
+  {
+   "platform": "multirotor_hover",
+   "type": "consistent_takeover",
+   "detected": true,
+   "delay_s": 25.41931128053021,
+   "undetected_offset_m": 42.817940223250936,
+   "accel": 0.16045607181878335,
+   "rate": NaN
+  },
+  {
+   "platform": "multirotor_hover",
+   "type": "consistent_takeover",
+   "detected": true,
+   "delay_s": 31.62394939579066,
+   "undetected_offset_m": 23.13670959861912,
+   "accel": 0.06579548247839474,
+   "rate": NaN
+  },
+  {
+   "platform": "multirotor_hover",
+   "type": "consistent_takeover",
+   "detected": false,
+   "delay_s": null,
+   "undetected_offset_m": 33.40340392733401,
+   "accel": 0.1498044783639752,
+   "rate": NaN
+  },
+  {
+   "platform": "multirotor_hover",
+   "type": "consistent_takeover",
+   "detected": true,
+   "delay_s": 20.983771479235983,
+   "undetected_offset_m": 25.765961807254737,
+   "accel": 0.25856278028814383,
+   "rate": NaN
+  },
+  {
+   "platform": "multirotor_hover",
+   "type": "consistent_takeover",
+   "detected": false,
+   "delay_s": null,
+   "undetected_offset_m": 18.980624625316782,
+   "accel": 0.06077859836182935,
+   "rate": NaN
+  },
+  {
+   "platform": "multirotor_hover",
+   "type": "consistent_takeover",
+   "detected": false,
+   "delay_s": null,
+   "undetected_offset_m": 33.10138643904127,
+   "accel": 0.16388803458357848,
+   "rate": NaN
+  },
+  {
+   "platform": "multirotor_hover",
+   "type": "consistent_takeover",
+   "detected": true,
+   "delay_s": 22.8902070403835,
+   "undetected_offset_m": 34.59013177956203,
+   "accel": 0.18577223676190774,
+   "rate": NaN
+  },
+  {
+   "platform": "multirotor_hover",
+   "type": "consistent_takeover",
+   "detected": false,
+   "delay_s": null,
+   "undetected_offset_m": 47.80065138960079,
+   "accel": 0.2568479683438703,
+   "rate": NaN
+  },
+  {
+   "platform": "multirotor_hover",
+   "type": "consistent_takeover",
+   "detected": true,
+   "delay_s": 20.949839524826352,
+   "undetected_offset_m": 44.24309799234229,
+   "accel": 0.2764877322021024,
+   "rate": NaN
+  },
+  {
+   "platform": "multirotor_hover",
+   "type": "consistent_takeover",
+   "detected": false,
+   "delay_s": null,
+   "undetected_offset_m": 9.823729047582082,
+   "accel": 0.06265368552157387,
+   "rate": NaN
+  },
+  {
+   "platform": "multirotor_hover",
+   "type": "consistent_takeover",
+   "detected": true,
+   "delay_s": 25.659463291092255,
+   "undetected_offset_m": 43.34128390839445,
+   "accel": 0.18693157746169742,
+   "rate": NaN
+  },
+  {
+   "platform": "multirotor_hover",
+   "type": "consistent_takeover",
+   "detected": false,
+   "delay_s": null,
+   "undetected_offset_m": 18.115897883658405,
+   "accel": 0.051227357368282336,
+   "rate": NaN
+  },
+  {
+   "platform": "multirotor_hover",
+   "type": "consistent_takeover",
+   "detected": true,
+   "delay_s": 24.842923320848666,
+   "undetected_offset_m": 31.587455756325312,
+   "accel": 0.26853299819252185,
+   "rate": NaN
+  },
+  {
+   "platform": "multirotor_hover",
+   "type": "consistent_takeover",
+   "detected": true,
+   "delay_s": 22.827920329041447,
+   "undetected_offset_m": 64.32773100834214,
+   "accel": 0.28933274707146905,
+   "rate": NaN
+  },
+  {
+   "platform": "multirotor_hover",
+   "type": "consistent_takeover",
+   "detected": true,
+   "delay_s": 24.89198218871253,
+   "undetected_offset_m": 50.851739899596275,
+   "accel": 0.20112488553831936,
+   "rate": NaN
+  },
+  {
+   "platform": "multirotor_hover",
+   "type": "consistent_takeover",
+   "detected": false,
+   "delay_s": null,
+   "undetected_offset_m": 45.545147372422946,
+   "accel": 0.2961189120471726,
+   "rate": NaN
+  },
+  {
+   "platform": "multirotor_hover",
+   "type": "consistent_takeover",
+   "detected": false,
+   "delay_s": null,
+   "undetected_offset_m": 20.42199679375438,
+   "accel": 0.08875996681814534,
+   "rate": NaN
+  },
+  {
+   "platform": "multirotor_hover",
+   "type": "consistent_takeover",
+   "detected": false,
+   "delay_s": null,
+   "undetected_offset_m": 12.334815867999042,
+   "accel": 0.051837949744670334,
+   "rate": NaN
+  },
+  {
+   "platform": "multirotor_hover",
+   "type": "consistent_takeover",
+   "detected": false,
+   "delay_s": null,
+   "undetected_offset_m": 16.88464408358885,
+   "accel": 0.0558567927286865,
+   "rate": NaN
+  },
+  {
+   "platform": "multirotor_hover",
+   "type": "consistent_takeover",
+   "detected": true,
+   "delay_s": 25.32907928535638,
+   "undetected_offset_m": 54.35068080943114,
+   "accel": 0.26758267357821347,
+   "rate": NaN
+  },
+  {
+   "platform": "multirotor_hover",
+   "type": "consistent_takeover",
+   "detected": true,
+   "delay_s": 22.812379681974267,
+   "undetected_offset_m": 38.84506980193886,
+   "accel": 0.25563948209923004,
+   "rate": NaN
+  },
+  {
+   "platform": "multirotor_hover",
+   "type": "consistent_takeover",
+   "detected": true,
+   "delay_s": 23.214364011610723,
+   "undetected_offset_m": 59.391218399311654,
+   "accel": 0.26047886034732237,
+   "rate": NaN
+  },
+  {
+   "platform": "multirotor_hover",
+   "type": "consistent_takeover",
+   "detected": false,
+   "delay_s": null,
+   "undetected_offset_m": 56.09580664997888,
+   "accel": 0.2530746623770329,
+   "rate": NaN
+  },
+  {
+   "platform": "multirotor_hover",
+   "type": "consistent_takeover",
+   "detected": true,
+   "delay_s": 25.047847236021145,
+   "undetected_offset_m": 60.716998549540016,
+   "accel": 0.2432431163674072,
+   "rate": NaN
+  },
+  {
+   "platform": "multirotor_hover",
+   "type": "consistent_takeover",
+   "detected": false,
+   "delay_s": null,
+   "undetected_offset_m": 13.834488068688247,
+   "accel": 0.05705372102953375,
+   "rate": NaN
+  },
+  {
+   "platform": "multirotor_hover",
+   "type": "consistent_takeover",
+   "detected": false,
+   "delay_s": null,
+   "undetected_offset_m": 30.77157885189095,
+   "accel": 0.21837803926290578,
+   "rate": NaN
+  },
+  {
+   "platform": "multirotor_hover",
+   "type": "consistent_takeover",
+   "detected": true,
+   "delay_s": 28.642217344340057,
+   "undetected_offset_m": 41.071850323565236,
+   "accel": 0.19373935936998005,
+   "rate": NaN
+  },
+  {
+   "platform": "multirotor_hover",
+   "type": "consistent_takeover",
+   "detected": false,
+   "delay_s": null,
+   "undetected_offset_m": 20.453543852214874,
+   "accel": 0.0862755438551555,
+   "rate": NaN
+  },
+  {
+   "platform": "multirotor_hover",
+   "type": "consistent_takeover",
+   "detected": true,
+   "delay_s": 29.566018111077476,
+   "undetected_offset_m": 39.59836888839222,
+   "accel": 0.21743590759689296,
+   "rate": NaN
+  },
+  {
+   "platform": "multirotor_hover",
+   "type": "consistent_takeover",
+   "detected": false,
+   "delay_s": null,
+   "undetected_offset_m": 27.402885172595575,
+   "accel": 0.2243943755078875,
+   "rate": NaN
+  },
+  {
+   "platform": "multirotor_hover",
+   "type": "consistent_takeover",
+   "detected": true,
+   "delay_s": 34.477713781688216,
+   "undetected_offset_m": 50.28416861901312,
+   "accel": 0.18380974225727736,
+   "rate": NaN
+  },
+  {
+   "platform": "multirotor_hover",
+   "type": "consistent_takeover",
+   "detected": false,
+   "delay_s": null,
+   "undetected_offset_m": 28.106214947868363,
+   "accel": 0.07944105425839228,
+   "rate": NaN
+  },
+  {
+   "platform": "multirotor_hover",
+   "type": "consistent_takeover",
+   "detected": false,
+   "delay_s": null,
+   "undetected_offset_m": 47.57429993839568,
+   "accel": 0.21979236140416109,
+   "rate": NaN
+  },
+  {
+   "platform": "multirotor_hover",
+   "type": "ramp",
+   "detected": false,
+   "delay_s": null,
+   "undetected_offset_m": 6.913800267089887,
+   "accel": NaN,
+   "rate": 0.2480790120163977,
+   "bound_m": 31.711412751239944,
+   "violates": false
+  },
+  {
+   "platform": "multirotor_hover",
+   "type": "ramp",
+   "detected": false,
+   "delay_s": null,
+   "undetected_offset_m": 37.36326874300297,
+   "accel": NaN,
+   "rate": 0.9808580268677676,
+   "bound_m": 39.526306554664295,
+   "violates": false
+  },
+  {
+   "platform": "multirotor_hover",
+   "type": "ramp",
+   "detected": true,
+   "delay_s": 24.20807154607502,
+   "undetected_offset_m": 37.4735422262797,
+   "accel": NaN,
+   "rate": 1.547976882985048,
+   "bound_m": 43.55504189990218,
+   "violates": false
+  },
+  {
+   "platform": "multirotor_hover",
+   "type": "ramp",
+   "detected": false,
+   "delay_s": null,
+   "undetected_offset_m": 29.679188922540416,
+   "accel": NaN,
+   "rate": 0.7131262760921957,
+   "bound_m": 37.210054681482944,
+   "violates": false
+  },
+  {
+   "platform": "multirotor_hover",
+   "type": "ramp",
+   "detected": false,
+   "delay_s": null,
+   "undetected_offset_m": 27.347067434029462,
+   "accel": NaN,
+   "rate": 0.7379130285989461,
+   "bound_m": 37.441031050873256,
+   "violates": false
+  },
+  {
+   "platform": "multirotor_hover",
+   "type": "ramp",
+   "detected": true,
+   "delay_s": 21.74860241293061,
+   "undetected_offset_m": 34.76836250333786,
+   "accel": NaN,
+   "rate": 1.598648200680081,
+   "bound_m": 43.875687616646246,
+   "violates": false
+  },
+  {
+   "platform": "multirotor_hover",
+   "type": "ramp",
+   "detected": false,
+   "delay_s": null,
+   "undetected_offset_m": 30.891054055609807,
+   "accel": NaN,
+   "rate": 0.7304980966548014,
+   "bound_m": 37.37234692326536,
+   "violates": false
+  },
+  {
+   "platform": "multirotor_hover",
+   "type": "ramp",
+   "detected": false,
+   "delay_s": null,
+   "undetected_offset_m": 10.204466174764407,
+   "accel": NaN,
+   "rate": 0.3573991132750995,
+   "bound_m": 33.29489860406312,
+   "violates": false
+  },
+  {
+   "platform": "multirotor_hover",
+   "type": "ramp",
+   "detected": true,
+   "delay_s": 37.55940945757568,
+   "undetected_offset_m": 30.000836137317908,
+   "accel": NaN,
+   "rate": 0.798757041030139,
+   "bound_m": 37.992072609554,
+   "violates": false
+  },
+  {
+   "platform": "multirotor_hover",
+   "type": "ramp",
+   "detected": false,
+   "delay_s": null,
+   "undetected_offset_m": 18.24506665517532,
+   "accel": NaN,
+   "rate": 0.627044587930067,
+   "bound_m": 36.37497738670505,
+   "violates": false
+  },
+  {
+   "platform": "multirotor_hover",
+   "type": "ramp",
+   "detected": true,
+   "delay_s": 21.28994596176205,
+   "undetected_offset_m": 41.40916732000321,
+   "accel": NaN,
+   "rate": 1.9588165359453047,
+   "bound_m": 46.02186439333934,
+   "violates": false
+  },
+  {
+   "platform": "multirotor_hover",
+   "type": "ramp",
+   "detected": false,
+   "delay_s": null,
+   "undetected_offset_m": 19.978292484024983,
+   "accel": NaN,
+   "rate": 0.5217262191594767,
+   "bound_m": 35.270855995353266,
+   "violates": false
+  },
+  {
+   "platform": "multirotor_hover",
+   "type": "ramp",
+   "detected": true,
+   "delay_s": 20.987923162706302,
+   "undetected_offset_m": 35.252071709676564,
+   "accel": NaN,
+   "rate": 1.6356936867320162,
+   "bound_m": 44.10690534113201,
+   "violates": false
+  },
+  {
+   "platform": "multirotor_hover",
+   "type": "ramp",
+   "detected": true,
+   "delay_s": 31.961788292052407,
+   "undetected_offset_m": 37.596182414011366,
+   "accel": NaN,
+   "rate": 1.1761401656796635,
+   "bound_m": 41.02032387068269,
+   "violates": false
+  },
+  {
+   "platform": "multirotor_hover",
+   "type": "ramp",
+   "detected": true,
+   "delay_s": 26.373419738359278,
+   "undetected_offset_m": 34.357436135115,
+   "accel": NaN,
+   "rate": 1.285150013393133,
+   "bound_m": 41.80044592507505,
+   "violates": false
+  },
+  {
+   "platform": "multirotor_hover",
+   "type": "ramp",
+   "detected": true,
+   "delay_s": 25.38033377148605,
+   "undetected_offset_m": 42.76256185177668,
+   "accel": NaN,
+   "rate": 1.6848700097822091,
+   "bound_m": 44.40982936614169,
+   "violates": false
+  },
+  {
+   "platform": "multirotor_hover",
+   "type": "ramp",
+   "detected": false,
+   "delay_s": null,
+   "undetected_offset_m": 16.333359388560496,
+   "accel": NaN,
+   "rate": 0.3871899812467592,
+   "bound_m": 33.68249831178116,
+   "violates": false
+  },
+  {
+   "platform": "multirotor_hover",
+   "type": "ramp",
+   "detected": false,
+   "delay_s": null,
+   "undetected_offset_m": 33.25592634232188,
+   "accel": NaN,
+   "rate": 0.9321542678061667,
+   "bound_m": 39.1310214372742,
+   "violates": false
+  },
+  {
+   "platform": "multirotor_hover",
+   "type": "ramp",
+   "detected": true,
+   "delay_s": 24.989026503368425,
+   "undetected_offset_m": 46.80303748748407,
+   "accel": NaN,
+   "rate": 1.8316870508177598,
+   "bound_m": 45.28881947244532,
+   "violates": true
+  },
+  {
+   "platform": "multirotor_hover",
+   "type": "ramp",
+   "detected": false,
+   "delay_s": null,
+   "undetected_offset_m": 9.862646741467072,
+   "accel": NaN,
+   "rate": 0.38812191659444756,
+   "bound_m": 33.694378390124115,
+   "violates": false
+  },
+  {
+   "platform": "multirotor_hover",
+   "type": "ramp",
+   "detected": false,
+   "delay_s": null,
+   "undetected_offset_m": 6.419023635107486,
+   "accel": NaN,
+   "rate": 0.2478298137271233,
+   "bound_m": 31.707440691081104,
+   "violates": false
+  },
+  {
+   "platform": "multirotor_hover",
+   "type": "ramp",
+   "detected": false,
+   "delay_s": null,
+   "undetected_offset_m": 6.624922831017767,
+   "accel": NaN,
+   "rate": 0.23028473373162842,
+   "bound_m": 31.422578913158414,
+   "violates": false
+  },
+  {
+   "platform": "multirotor_hover",
+   "type": "ramp",
+   "detected": true,
+   "delay_s": 24.755890367703604,
+   "undetected_offset_m": 29.86982925230012,
+   "accel": NaN,
+   "rate": 1.1998963653971046,
+   "bound_m": 41.19331646187726,
+   "violates": false
+  },
+  {
+   "platform": "multirotor_hover",
+   "type": "ramp",
+   "detected": true,
+   "delay_s": 30.248313059139964,
+   "undetected_offset_m": 53.65559259517969,
+   "accel": NaN,
+   "rate": 1.773837519398882,
+   "bound_m": 44.946839039134,
+   "violates": true
+  },
+  {
+   "platform": "multirotor_hover",
+   "type": "ramp",
+   "detected": false,
+   "delay_s": null,
+   "undetected_offset_m": 13.413901036869293,
+   "accel": NaN,
+   "rate": 0.45554066360214607,
+   "bound_m": 34.51892546233135,
+   "violates": false
+  },
+  {
+   "platform": "multirotor_hover",
+   "type": "ramp",
+   "detected": false,
+   "delay_s": null,
+   "undetected_offset_m": 47.51234215143747,
+   "accel": NaN,
+   "rate": 1.259865240238811,
+   "bound_m": 41.62253980376704,
+   "violates": true
+  },
+  {
+   "platform": "multirotor_hover",
+   "type": "ramp",
+   "detected": true,
+   "delay_s": 35.49100442478622,
+   "undetected_offset_m": 48.006592229301184,
+   "accel": NaN,
+   "rate": 1.3526411489063581,
+   "bound_m": 42.266926694161874,
+   "violates": true
+  },
+  {
+   "platform": "multirotor_hover",
+   "type": "ramp",
+   "detected": true,
+   "delay_s": 34.89015293023724,
+   "undetected_offset_m": 27.236090724067438,
+   "accel": NaN,
+   "rate": 0.7697233141038626,
+   "bound_m": 37.73184491417541,
+   "violates": false
+  },
+  {
+   "platform": "multirotor_hover",
+   "type": "ramp",
+   "detected": true,
+   "delay_s": 20.647654682973354,
+   "undetected_offset_m": 37.13793097221807,
+   "accel": NaN,
+   "rate": 1.794903552514665,
+   "bound_m": 45.07200862074826,
+   "violates": false
+  },
+  {
+   "platform": "multirotor_hover",
+   "type": "ramp",
+   "detected": false,
+   "delay_s": null,
+   "undetected_offset_m": 51.45235084796694,
+   "accel": NaN,
+   "rate": 1.956151051374223,
+   "bound_m": 46.00674327964965,
+   "violates": true
+  },
+  {
+   "platform": "multirotor_hover",
+   "type": "ramp",
+   "detected": true,
+   "delay_s": 16.79232924834571,
+   "undetected_offset_m": 31.239875094481135,
+   "accel": NaN,
+   "rate": 1.8603655012059102,
+   "bound_m": 45.4563510528352,
+   "violates": false
+  },
+  {
+   "platform": "multirotor_hover",
+   "type": "ramp",
+   "detected": false,
+   "delay_s": null,
+   "undetected_offset_m": 14.277617220672271,
+   "accel": NaN,
+   "rate": 0.49953302968577534,
+   "bound_m": 35.02433777333345,
+   "violates": false
+  },
+  {
+   "platform": "multirotor_hover",
+   "type": "ramp",
+   "detected": false,
+   "delay_s": null,
+   "undetected_offset_m": 24.82908724300994,
+   "accel": NaN,
+   "rate": 0.8535341972379566,
+   "bound_m": 38.470468607063694,
+   "violates": false
+  },
+  {
+   "platform": "multirotor_hover",
+   "type": "ramp",
+   "detected": false,
+   "delay_s": null,
+   "undetected_offset_m": 34.04899284772212,
+   "accel": NaN,
+   "rate": 1.1935197791745658,
+   "bound_m": 41.14705160961651,
+   "violates": false
+  },
+  {
+   "platform": "multirotor_hover",
+   "type": "ramp",
+   "detected": true,
+   "delay_s": 27.177840022329008,
+   "undetected_offset_m": 31.168306546001173,
+   "accel": NaN,
+   "rate": 1.1468280546336378,
+   "bound_m": 40.80444716935502,
+   "violates": false
+  },
+  {
+   "platform": "multirotor_hover",
+   "type": "ramp",
+   "detected": false,
+   "delay_s": null,
+   "undetected_offset_m": 27.801789247019936,
+   "accel": NaN,
+   "rate": 0.8250468053262929,
+   "bound_m": 38.223655146217126,
+   "violates": false
+  },
+  {
+   "platform": "multirotor_hover",
+   "type": "ramp",
+   "detected": true,
+   "delay_s": 25.278146508655183,
+   "undetected_offset_m": 39.12146008100441,
+   "accel": NaN,
+   "rate": 1.5476395917902814,
+   "bound_m": 43.55289009399357,
+   "violates": false
+  },
+  {
+   "platform": "multirotor_hover",
+   "type": "ramp",
+   "detected": true,
+   "delay_s": 16.664046960959478,
+   "undetected_offset_m": 31.38891048785376,
+   "accel": NaN,
+   "rate": 1.8830492074799985,
+   "bound_m": 45.5879503904057,
+   "violates": false
+  },
+  {
+   "platform": "multirotor_hover",
+   "type": "ramp",
+   "detected": false,
+   "delay_s": null,
+   "undetected_offset_m": 26.827474646299756,
+   "accel": NaN,
+   "rate": 0.6128582226842479,
+   "bound_m": 36.23197078459643,
+   "violates": false
+  },
+  {
+   "platform": "multirotor_hover",
+   "type": "ramp",
+   "detected": true,
+   "delay_s": 36.39205486987592,
+   "undetected_offset_m": 46.82980110746485,
+   "accel": NaN,
+   "rate": 1.2890832492182998,
+   "bound_m": 41.82796271891446,
+   "violates": true
+  },
+  {
+   "platform": "multirotor_maneuver",
+   "type": "consistent_takeover",
+   "detected": true,
+   "delay_s": 24.06335723465745,
+   "undetected_offset_m": 47.45292880290085,
+   "accel": 0.2060716032935745,
+   "rate": NaN
+  },
+  {
+   "platform": "multirotor_maneuver",
+   "type": "consistent_takeover",
+   "detected": false,
+   "delay_s": null,
+   "undetected_offset_m": 29.635136167890806,
+   "accel": 0.1237000030197785,
+   "rate": NaN
+  },
+  {
+   "platform": "multirotor_maneuver",
+   "type": "consistent_takeover",
+   "detected": true,
+   "delay_s": 21.655584541307082,
+   "undetected_offset_m": 35.137149378433676,
+   "accel": 0.19345262100459615,
+   "rate": NaN
+  },
+  {
+   "platform": "multirotor_maneuver",
+   "type": "consistent_takeover",
+   "detected": false,
+   "delay_s": null,
+   "undetected_offset_m": 39.94233215764324,
+   "accel": 0.10458027476931812,
+   "rate": NaN
+  },
+  {
+   "platform": "multirotor_maneuver",
+   "type": "consistent_takeover",
+   "detected": false,
+   "delay_s": null,
+   "undetected_offset_m": 32.694626661067616,
+   "accel": 0.28345164078486895,
+   "rate": NaN
+  },
+  {
+   "platform": "multirotor_maneuver",
+   "type": "consistent_takeover",
+   "detected": true,
+   "delay_s": 19.211269578128157,
+   "undetected_offset_m": 45.92731307434074,
+   "accel": 0.2753942824696851,
+   "rate": NaN
+  },
+  {
+   "platform": "multirotor_maneuver",
+   "type": "consistent_takeover",
+   "detected": true,
+   "delay_s": 23.66703223050854,
+   "undetected_offset_m": 43.72298569959376,
+   "accel": 0.20033290280102822,
+   "rate": NaN
+  },
+  {
+   "platform": "multirotor_maneuver",
+   "type": "consistent_takeover",
+   "detected": true,
+   "delay_s": 21.84074846385428,
+   "undetected_offset_m": 57.3219343996861,
+   "accel": 0.29057514816265095,
+   "rate": NaN
+  },
+  {
+   "platform": "multirotor_maneuver",
+   "type": "consistent_takeover",
+   "detected": true,
+   "delay_s": 28.3392793394517,
+   "undetected_offset_m": 48.58933030148721,
+   "accel": 0.21142306885850587,
+   "rate": NaN
+  },
+  {
+   "platform": "multirotor_maneuver",
+   "type": "consistent_takeover",
+   "detected": false,
+   "delay_s": null,
+   "undetected_offset_m": 13.013055853697322,
+   "accel": 0.06698443462666177,
+   "rate": NaN
+  },
+  {
+   "platform": "multirotor_maneuver",
+   "type": "consistent_takeover",
+   "detected": true,
+   "delay_s": 25.774933747736917,
+   "undetected_offset_m": 49.70744254806506,
+   "accel": 0.2722106995326334,
+   "rate": NaN
+  },
+  {
+   "platform": "multirotor_maneuver",
+   "type": "consistent_takeover",
+   "detected": true,
+   "delay_s": 23.69011756674302,
+   "undetected_offset_m": 23.830725918974863,
+   "accel": 0.1498796123929783,
+   "rate": NaN
+  },
+  {
+   "platform": "multirotor_maneuver",
+   "type": "consistent_takeover",
+   "detected": false,
+   "delay_s": null,
+   "undetected_offset_m": 58.65893196107611,
+   "accel": 0.1616873304963513,
+   "rate": NaN
+  },
+  {
+   "platform": "multirotor_maneuver",
+   "type": "consistent_takeover",
+   "detected": true,
+   "delay_s": 20.830937291777285,
+   "undetected_offset_m": 53.64324700075012,
+   "accel": 0.2728917578496941,
+   "rate": NaN
+  },
+  {
+   "platform": "multirotor_maneuver",
+   "type": "consistent_takeover",
+   "detected": false,
+   "delay_s": null,
+   "undetected_offset_m": 28.21132502287864,
+   "accel": 0.11135838184052609,
+   "rate": NaN
+  },
+  {
+   "platform": "multirotor_maneuver",
+   "type": "consistent_takeover",
+   "detected": true,
+   "delay_s": 28.5666804361975,
+   "undetected_offset_m": 53.10246267609937,
+   "accel": 0.1935974348761616,
+   "rate": NaN
+  },
+  {
+   "platform": "multirotor_maneuver",
+   "type": "consistent_takeover",
+   "detected": true,
+   "delay_s": 28.223663276931664,
+   "undetected_offset_m": 17.681385707903804,
+   "accel": 0.07135567729020002,
+   "rate": NaN
+  },
+  {
+   "platform": "multirotor_maneuver",
+   "type": "consistent_takeover",
+   "detected": true,
+   "delay_s": 24.55904185064239,
+   "undetected_offset_m": 40.435746993356894,
+   "accel": 0.1815337111280546,
+   "rate": NaN
+  },
+  {
+   "platform": "multirotor_maneuver",
+   "type": "consistent_takeover",
+   "detected": true,
+   "delay_s": 19.056636906676474,
+   "undetected_offset_m": 44.0058754976681,
+   "accel": 0.29964360183394223,
+   "rate": NaN
+  },
+  {
+   "platform": "multirotor_maneuver",
+   "type": "consistent_takeover",
+   "detected": true,
+   "delay_s": 23.789963336005236,
+   "undetected_offset_m": 54.83013262507188,
+   "accel": 0.2258005583788822,
+   "rate": NaN
+  },
+  {
+   "platform": "multirotor_maneuver",
+   "type": "consistent_takeover",
+   "detected": true,
+   "delay_s": 27.54122703786519,
+   "undetected_offset_m": 34.75598263093412,
+   "accel": 0.21488538726694334,
+   "rate": NaN
+  },
+  {
+   "platform": "multirotor_maneuver",
+   "type": "consistent_takeover",
+   "detected": false,
+   "delay_s": null,
+   "undetected_offset_m": 41.0678110999551,
+   "accel": 0.14806442236307343,
+   "rate": NaN
+  },
+  {
+   "platform": "multirotor_maneuver",
+   "type": "consistent_takeover",
+   "detected": false,
+   "delay_s": null,
+   "undetected_offset_m": 38.10369400458312,
+   "accel": 0.1250962237860016,
+   "rate": NaN
+  },
+  {
+   "platform": "multirotor_maneuver",
+   "type": "consistent_takeover",
+   "detected": true,
+   "delay_s": 30.260539847805294,
+   "undetected_offset_m": 40.44793372143381,
+   "accel": 0.12412802305265487,
+   "rate": NaN
+  },
+  {
+   "platform": "multirotor_maneuver",
+   "type": "consistent_takeover",
+   "detected": true,
+   "delay_s": 18.37202817539557,
+   "undetected_offset_m": 23.537894294093928,
+   "accel": 0.2296908089062199,
+   "rate": NaN
+  },
+  {
+   "platform": "multirotor_maneuver",
+   "type": "consistent_takeover",
+   "detected": true,
+   "delay_s": 27.596200035661006,
+   "undetected_offset_m": 20.05145522845221,
+   "accel": 0.07296238653180852,
+   "rate": NaN
+  },
+  {
+   "platform": "multirotor_maneuver",
+   "type": "consistent_takeover",
+   "detected": false,
+   "delay_s": null,
+   "undetected_offset_m": 18.613111087992262,
+   "accel": 0.05714736381508197,
+   "rate": NaN
+  },
+  {
+   "platform": "multirotor_maneuver",
+   "type": "consistent_takeover",
+   "detected": true,
+   "delay_s": 38.263074556106595,
+   "undetected_offset_m": 52.6670350277307,
+   "accel": 0.11621126408577094,
+   "rate": NaN
+  },
+  {
+   "platform": "multirotor_maneuver",
+   "type": "consistent_takeover",
+   "detected": false,
+   "delay_s": null,
+   "undetected_offset_m": 54.21094416080778,
+   "accel": 0.14110843458514988,
+   "rate": NaN
+  },
+  {
+   "platform": "multirotor_maneuver",
+   "type": "consistent_takeover",
+   "detected": true,
+   "delay_s": 32.19896011598459,
+   "undetected_offset_m": 31.709897623511612,
+   "accel": 0.17288847098752413,
+   "rate": NaN
+  },
+  {
+   "platform": "multirotor_maneuver",
+   "type": "consistent_takeover",
+   "detected": true,
+   "delay_s": 30.326687379568124,
+   "undetected_offset_m": 42.00396966038254,
+   "accel": 0.17713633841599458,
+   "rate": NaN
+  },
+  {
+   "platform": "multirotor_maneuver",
+   "type": "consistent_takeover",
+   "detected": false,
+   "delay_s": null,
+   "undetected_offset_m": 40.62290282840107,
+   "accel": 0.17848636686250158,
+   "rate": NaN
+  },
+  {
+   "platform": "multirotor_maneuver",
+   "type": "consistent_takeover",
+   "detected": false,
+   "delay_s": null,
+   "undetected_offset_m": 24.150764596792854,
+   "accel": 0.11116139811094046,
+   "rate": NaN
+  },
+  {
+   "platform": "multirotor_maneuver",
+   "type": "consistent_takeover",
+   "detected": true,
+   "delay_s": 24.817397884331008,
+   "undetected_offset_m": 41.37953706497666,
+   "accel": 0.16024449118240552,
+   "rate": NaN
+  },
+  {
+   "platform": "multirotor_maneuver",
+   "type": "consistent_takeover",
+   "detected": false,
+   "delay_s": null,
+   "undetected_offset_m": 53.480435679215624,
+   "accel": 0.2420255682032048,
+   "rate": NaN
+  },
+  {
+   "platform": "multirotor_maneuver",
+   "type": "consistent_takeover",
+   "detected": true,
+   "delay_s": 23.38854705321703,
+   "undetected_offset_m": 57.228271306259444,
+   "accel": 0.2720542510923838,
+   "rate": NaN
+  },
+  {
+   "platform": "multirotor_maneuver",
+   "type": "consistent_takeover",
+   "detected": false,
+   "delay_s": null,
+   "undetected_offset_m": 18.83246459487254,
+   "accel": 0.08808747570285295,
+   "rate": NaN
+  },
+  {
+   "platform": "multirotor_maneuver",
+   "type": "consistent_takeover",
+   "detected": true,
+   "delay_s": 19.606935380502026,
+   "undetected_offset_m": 29.744817822583965,
+   "accel": 0.2401192365936996,
+   "rate": NaN
+  },
+  {
+   "platform": "multirotor_maneuver",
+   "type": "consistent_takeover",
+   "detected": true,
+   "delay_s": 23.851762469117674,
+   "undetected_offset_m": 40.19593521562038,
+   "accel": 0.1735609376134245,
+   "rate": NaN
+  },
+  {
+   "platform": "multirotor_maneuver",
+   "type": "consistent_takeover",
+   "detected": false,
+   "delay_s": null,
+   "undetected_offset_m": 17.10810149511328,
+   "accel": 0.0775770862727463,
+   "rate": NaN
+  },
+  {
+   "platform": "multirotor_maneuver",
+   "type": "ramp",
+   "detected": true,
+   "delay_s": 28.188166854816366,
+   "undetected_offset_m": 20.656082049753294,
+   "accel": NaN,
+   "rate": 0.7327926787484205,
+   "bound_m": 37.39363861070593,
+   "violates": false
+  },
+  {
+   "platform": "multirotor_maneuver",
+   "type": "ramp",
+   "detected": true,
+   "delay_s": 26.927797942132102,
+   "undetected_offset_m": 42.77804566497636,
+   "accel": NaN,
+   "rate": 1.5886204033275122,
+   "bound_m": 43.81264003687344,
+   "violates": false
+  },
+  {
+   "platform": "multirotor_maneuver",
+   "type": "ramp",
+   "detected": true,
+   "delay_s": 33.90468509122252,
+   "undetected_offset_m": 46.176447597118496,
+   "accel": NaN,
+   "rate": 1.3619489675229317,
+   "bound_m": 42.330338202539096,
+   "violates": true
+  },
+  {
+   "platform": "multirotor_maneuver",
+   "type": "ramp",
+   "detected": true,
+   "delay_s": 22.984843997439917,
+   "undetected_offset_m": 30.8841314946996,
+   "accel": NaN,
+   "rate": 1.3479658023454704,
+   "bound_m": 42.23499257462561,
+   "violates": false
+  },
+  {
+   "platform": "multirotor_maneuver",
+   "type": "ramp",
+   "detected": false,
+   "delay_s": null,
+   "undetected_offset_m": 45.4965072124908,
+   "accel": NaN,
+   "rate": 1.2028836468746251,
+   "bound_m": 41.21494817379933,
+   "violates": true
+  },
+  {
+   "platform": "multirotor_maneuver",
+   "type": "ramp",
+   "detected": true,
+   "delay_s": 39.01600709396013,
+   "undetected_offset_m": 45.79403171243796,
+   "accel": NaN,
+   "rate": 1.1737235966113837,
+   "bound_m": 41.00262891033997,
+   "violates": true
+  },
+  {
+   "platform": "multirotor_maneuver",
+   "type": "ramp",
+   "detected": false,
+   "delay_s": null,
+   "undetected_offset_m": 8.256508319714275,
+   "accel": NaN,
+   "rate": 0.21801231359951306,
+   "bound_m": 31.21681953604075,
+   "violates": false
+  },
+  {
+   "platform": "multirotor_maneuver",
+   "type": "ramp",
+   "detected": false,
+   "delay_s": null,
+   "undetected_offset_m": 19.907149260869,
+   "accel": NaN,
+   "rate": 0.4924503980766637,
+   "bound_m": 34.94451682590344,
+   "violates": false
+  },
+  {
+   "platform": "multirotor_maneuver",
+   "type": "ramp",
+   "detected": true,
+   "delay_s": 37.24738163088129,
+   "undetected_offset_m": 47.431459048872696,
+   "accel": NaN,
+   "rate": 1.2720316918074246,
+   "bound_m": 41.70836480925249,
+   "violates": true
+  },
+  {
+   "platform": "multirotor_maneuver",
+   "type": "ramp",
+   "detected": false,
+   "delay_s": null,
+   "undetected_offset_m": 34.318738272802456,
+   "accel": NaN,
+   "rate": 1.0440803902604434,
+   "bound_m": 40.025064033678646,
+   "violates": false
+  },
+  {
+   "platform": "multirotor_maneuver",
+   "type": "ramp",
+   "detected": false,
+   "delay_s": null,
+   "undetected_offset_m": 9.145727227034856,
+   "accel": NaN,
+   "rate": 0.22867656294407937,
+   "bound_m": 31.39593386746106,
+   "violates": false
+  },
+  {
+   "platform": "multirotor_maneuver",
+   "type": "ramp",
+   "detected": true,
+   "delay_s": 21.46826437067146,
+   "undetected_offset_m": 42.317056884617294,
+   "accel": NaN,
+   "rate": 1.9759219856287602,
+   "bound_m": 46.11865857425999,
+   "violates": false
+  },
+  {
+   "platform": "multirotor_maneuver",
+   "type": "ramp",
+   "detected": false,
+   "delay_s": null,
+   "undetected_offset_m": 14.97641309900653,
+   "accel": NaN,
+   "rate": 0.43622754399121666,
+   "bound_m": 34.28935100302341,
+   "violates": false
+  },
+  {
+   "platform": "multirotor_maneuver",
+   "type": "ramp",
+   "detected": false,
+   "delay_s": null,
+   "undetected_offset_m": 10.204554331469659,
+   "accel": NaN,
+   "rate": 0.3413317725611821,
+   "bound_m": 33.079129424722254,
+   "violates": false
+  },
+  {
+   "platform": "multirotor_maneuver",
+   "type": "ramp",
+   "detected": false,
+   "delay_s": null,
+   "undetected_offset_m": 29.875039884401932,
+   "accel": NaN,
+   "rate": 0.7840132876394303,
+   "bound_m": 37.86052726443471,
+   "violates": false
+  },
+  {
+   "platform": "multirotor_maneuver",
+   "type": "ramp",
+   "detected": true,
+   "delay_s": 18.014438803390824,
+   "undetected_offset_m": 29.874930210908676,
+   "accel": NaN,
+   "rate": 1.658387792512048,
+   "bound_m": 44.24725783983939,
+   "violates": false
+  },
+  {
+   "platform": "multirotor_maneuver",
+   "type": "ramp",
+   "detected": true,
+   "delay_s": 26.36442680627651,
+   "undetected_offset_m": 24.733417474867647,
+   "accel": NaN,
+   "rate": 0.9381359972136254,
+   "bound_m": 39.18011725272187,
+   "violates": false
+  },
+  {
+   "platform": "multirotor_maneuver",
+   "type": "ramp",
+   "detected": false,
+   "delay_s": null,
+   "undetected_offset_m": 37.3869513768114,
+   "accel": NaN,
+   "rate": 0.8311809676697355,
+   "bound_m": 38.27715685396846,
+   "violates": false
+  },
+  {
+   "platform": "multirotor_maneuver",
+   "type": "ramp",
+   "detected": false,
+   "delay_s": null,
+   "undetected_offset_m": 10.760567086011559,
+   "accel": NaN,
+   "rate": 0.3999473340130306,
+   "bound_m": 33.843904893986675,
+   "violates": false
+  },
+  {
+   "platform": "multirotor_maneuver",
+   "type": "ramp",
+   "detected": false,
+   "delay_s": null,
+   "undetected_offset_m": 14.572267795131477,
+   "accel": NaN,
+   "rate": 0.45625577371075143,
+   "bound_m": 34.52733158398856,
+   "violates": false
+  },
+  {
+   "platform": "multirotor_maneuver",
+   "type": "ramp",
+   "detected": true,
+   "delay_s": 27.894541616925878,
+   "undetected_offset_m": 27.54212409334728,
+   "accel": NaN,
+   "rate": 0.9873665354800976,
+   "bound_m": 39.5783800128229,
+   "violates": false
+  },
+  {
+   "platform": "multirotor_maneuver",
+   "type": "ramp",
+   "detected": false,
+   "delay_s": null,
+   "undetected_offset_m": 9.250663359425287,
+   "accel": NaN,
+   "rate": 0.2603791896467182,
+   "bound_m": 31.905049239078565,
+   "violates": false
+  },
+  {
+   "platform": "multirotor_maneuver",
+   "type": "ramp",
+   "detected": false,
+   "delay_s": null,
+   "undetected_offset_m": 48.14043369852455,
+   "accel": NaN,
+   "rate": 1.1949126378171704,
+   "bound_m": 41.157167922411574,
+   "violates": true
+  },
+  {
+   "platform": "multirotor_maneuver",
+   "type": "ramp",
+   "detected": false,
+   "delay_s": null,
+   "undetected_offset_m": 46.84430229261676,
+   "accel": NaN,
+   "rate": 1.2299884824326472,
+   "bound_m": 41.41000697004314,
+   "violates": true
+  },
+  {
+   "platform": "multirotor_maneuver",
+   "type": "ramp",
+   "detected": false,
+   "delay_s": null,
+   "undetected_offset_m": 12.315286655743451,
+   "accel": NaN,
+   "rate": 0.39198112014979863,
+   "bound_m": 33.74342338533962,
+   "violates": false
+  },
+  {
+   "platform": "multirotor_maneuver",
+   "type": "ramp",
+   "detected": false,
+   "delay_s": null,
+   "undetected_offset_m": 16.87699052730716,
+   "accel": NaN,
+   "rate": 0.4685790497614667,
+   "bound_m": 34.67117016674626,
+   "violates": false
+  },
+  {
+   "platform": "multirotor_maneuver",
+   "type": "ramp",
+   "detected": true,
+   "delay_s": 24.865831049558807,
+   "undetected_offset_m": 28.025215306712845,
+   "accel": NaN,
+   "rate": 1.1595600228316056,
+   "bound_m": 40.89854999694953,
+   "violates": false
+  },
+  {
+   "platform": "multirotor_maneuver",
+   "type": "ramp",
+   "detected": false,
+   "delay_s": null,
+   "undetected_offset_m": 23.165397430159565,
+   "accel": NaN,
+   "rate": 0.7122429249726623,
+   "bound_m": 37.201749648427615,
+   "violates": false
+  },
+  {
+   "platform": "multirotor_maneuver",
+   "type": "ramp",
+   "detected": true,
+   "delay_s": 38.98860236745226,
+   "undetected_offset_m": 65.42272603138713,
+   "accel": NaN,
+   "rate": 1.6741810158805903,
+   "bound_m": 44.344365636522845,
+   "violates": true
+  },
+  {
+   "platform": "multirotor_maneuver",
+   "type": "ramp",
+   "detected": false,
+   "delay_s": null,
+   "undetected_offset_m": 38.1014418982338,
+   "accel": NaN,
+   "rate": 0.8967128321987732,
+   "bound_m": 38.83684201724786,
+   "violates": false
+  },
+  {
+   "platform": "multirotor_maneuver",
+   "type": "ramp",
+   "detected": false,
+   "delay_s": null,
+   "undetected_offset_m": 27.801493498531453,
+   "accel": NaN,
+   "rate": 0.6799859248776918,
+   "bound_m": 36.894869019943144,
+   "violates": false
+  },
+  {
+   "platform": "multirotor_maneuver",
+   "type": "ramp",
+   "detected": false,
+   "delay_s": null,
+   "undetected_offset_m": 28.55240095574504,
+   "accel": NaN,
+   "rate": 0.9686255799238161,
+   "bound_m": 39.427967200823986,
+   "violates": false
+  },
+  {
+   "platform": "multirotor_maneuver",
+   "type": "ramp",
+   "detected": false,
+   "delay_s": null,
+   "undetected_offset_m": 23.95375522780452,
+   "accel": NaN,
+   "rate": 0.8764646989311184,
+   "bound_m": 38.666160055460765,
+   "violates": false
+  },
+  {
+   "platform": "multirotor_maneuver",
+   "type": "ramp",
+   "detected": true,
+   "delay_s": 26.42152387139156,
+   "undetected_offset_m": 34.68425086443506,
+   "accel": NaN,
+   "rate": 1.317364790382971,
+   "bound_m": 42.024595804387246,
+   "violates": false
+  },
+  {
+   "platform": "multirotor_maneuver",
+   "type": "ramp",
+   "detected": true,
+   "delay_s": 24.077762338834866,
+   "undetected_offset_m": 27.72615856495688,
+   "accel": NaN,
+   "rate": 1.1511881276559133,
+   "bound_m": 40.836731299020784,
+   "violates": false
+  },
+  {
+   "platform": "multirotor_maneuver",
+   "type": "ramp",
+   "detected": true,
+   "delay_s": 16.644434002059334,
+   "undetected_offset_m": 31.758268950795795,
+   "accel": NaN,
+   "rate": 1.8444295798005583,
+   "bound_m": 45.3634185242651,
+   "violates": false
+  },
+  {
+   "platform": "multirotor_maneuver",
+   "type": "ramp",
+   "detected": true,
+   "delay_s": 19.71960771701335,
+   "undetected_offset_m": 32.35584820085486,
+   "accel": NaN,
+   "rate": 1.6639015749952812,
+   "bound_m": 44.28121276023701,
+   "violates": false
+  },
+  {
+   "platform": "multirotor_maneuver",
+   "type": "ramp",
+   "detected": false,
+   "delay_s": null,
+   "undetected_offset_m": 46.892007236166585,
+   "accel": NaN,
+   "rate": 1.2121767301308997,
+   "bound_m": 41.282070701287694,
+   "violates": true
+  },
+  {
+   "platform": "multirotor_maneuver",
+   "type": "ramp",
+   "detected": true,
+   "delay_s": 24.91512170938052,
+   "undetected_offset_m": 43.55511940358081,
+   "accel": NaN,
+   "rate": 1.7474132732453973,
+   "bound_m": 44.78877653772885,
+   "violates": false
+  },
+  {
+   "platform": "multirotor_maneuver",
+   "type": "ramp",
+   "detected": true,
+   "delay_s": 32.0507006422715,
+   "undetected_offset_m": 40.078844373069444,
+   "accel": NaN,
+   "rate": 1.2504819920590629,
+   "bound_m": 41.5560647451551,
+   "violates": false
+  },
+  {
+   "platform": "fixed_wing",
+   "type": "consistent_takeover",
+   "detected": false,
+   "delay_s": null,
+   "undetected_offset_m": 19.25685694490962,
+   "accel": 0.1411580337000336,
+   "rate": NaN
+  },
+  {
+   "platform": "fixed_wing",
+   "type": "consistent_takeover",
+   "detected": true,
+   "delay_s": 29.82673763419013,
+   "undetected_offset_m": 62.5965802313505,
+   "accel": 0.24107826104515007,
+   "rate": NaN
+  },
+  {
+   "platform": "fixed_wing",
+   "type": "consistent_takeover",
+   "detected": false,
+   "delay_s": null,
+   "undetected_offset_m": 55.584246931040596,
+   "accel": 0.25544843256581007,
+   "rate": NaN
+  },
+  {
+   "platform": "fixed_wing",
+   "type": "consistent_takeover",
+   "detected": true,
+   "delay_s": 37.012098748553015,
+   "undetected_offset_m": 63.37128056371488,
+   "accel": 0.2392473105271603,
+   "rate": NaN
+  },
+  {
+   "platform": "fixed_wing",
+   "type": "consistent_takeover",
+   "detected": true,
+   "delay_s": 24.031076120418422,
+   "undetected_offset_m": 36.3556628275695,
+   "accel": 0.185055793031635,
+   "rate": NaN
+  },
+  {
+   "platform": "fixed_wing",
+   "type": "consistent_takeover",
+   "detected": true,
+   "delay_s": 26.56190810724661,
+   "undetected_offset_m": 48.83905850248922,
+   "accel": 0.17322263559596252,
+   "rate": NaN
+  },
+  {
+   "platform": "fixed_wing",
+   "type": "consistent_takeover",
+   "detected": false,
+   "delay_s": null,
+   "undetected_offset_m": 12.635509944614121,
+   "accel": 0.06623214428010012,
+   "rate": NaN
+  },
+  {
+   "platform": "fixed_wing",
+   "type": "consistent_takeover",
+   "detected": false,
+   "delay_s": null,
+   "undetected_offset_m": 22.504655740678157,
+   "accel": 0.06609056130921896,
+   "rate": NaN
+  },
+  {
+   "platform": "fixed_wing",
+   "type": "consistent_takeover",
+   "detected": false,
+   "delay_s": null,
+   "undetected_offset_m": 58.67073993012132,
+   "accel": 0.24375226021800395,
+   "rate": NaN
+  },
+  {
+   "platform": "fixed_wing",
+   "type": "consistent_takeover",
+   "detected": true,
+   "delay_s": 31.36478209484238,
+   "undetected_offset_m": 40.83859263310191,
+   "accel": 0.12024537663565908,
+   "rate": NaN
+  },
+  {
+   "platform": "fixed_wing",
+   "type": "consistent_takeover",
+   "detected": true,
+   "delay_s": 31.455089254455288,
+   "undetected_offset_m": 49.95268190222156,
+   "accel": 0.21446634711851925,
+   "rate": NaN
+  },
+  {
+   "platform": "fixed_wing",
+   "type": "consistent_takeover",
+   "detected": false,
+   "delay_s": null,
+   "undetected_offset_m": 50.215204355506515,
+   "accel": 0.1242573823529977,
+   "rate": NaN
+  },
+  {
+   "platform": "fixed_wing",
+   "type": "consistent_takeover",
+   "detected": true,
+   "delay_s": 26.627501403254225,
+   "undetected_offset_m": 44.929851911845645,
+   "accel": 0.26108551155281307,
+   "rate": NaN
+  },
+  {
+   "platform": "fixed_wing",
+   "type": "consistent_takeover",
+   "detected": false,
+   "delay_s": null,
+   "undetected_offset_m": 35.46293130012908,
+   "accel": 0.19086726853065944,
+   "rate": NaN
+  },
+  {
+   "platform": "fixed_wing",
+   "type": "consistent_takeover",
+   "detected": true,
+   "delay_s": 23.1188619329647,
+   "undetected_offset_m": 29.45289071363614,
+   "accel": 0.22638066607925095,
+   "rate": NaN
+  },
+  {
+   "platform": "fixed_wing",
+   "type": "consistent_takeover",
+   "detected": true,
+   "delay_s": 19.774716830121235,
+   "undetected_offset_m": 43.62235067153032,
+   "accel": 0.293946180425381,
+   "rate": NaN
+  },
+  {
+   "platform": "fixed_wing",
+   "type": "consistent_takeover",
+   "detected": false,
+   "delay_s": null,
+   "undetected_offset_m": 35.444562126968314,
+   "accel": 0.14193089780609602,
+   "rate": NaN
+  },
+  {
+   "platform": "fixed_wing",
+   "type": "consistent_takeover",
+   "detected": true,
+   "delay_s": 27.36959783725132,
+   "undetected_offset_m": 35.98007855746023,
+   "accel": 0.14146091440810826,
+   "rate": NaN
+  },
+  {
+   "platform": "fixed_wing",
+   "type": "consistent_takeover",
+   "detected": false,
+   "delay_s": null,
+   "undetected_offset_m": 18.314071950970696,
+   "accel": 0.06878681281713576,
+   "rate": NaN
+  },
+  {
+   "platform": "fixed_wing",
+   "type": "consistent_takeover",
+   "detected": true,
+   "delay_s": 23.86181661181345,
+   "undetected_offset_m": 46.95740807091986,
+   "accel": 0.2074129931318619,
+   "rate": NaN
+  },
+  {
+   "platform": "fixed_wing",
+   "type": "consistent_takeover",
+   "detected": true,
+   "delay_s": 29.345999644873025,
+   "undetected_offset_m": 57.58600749329936,
+   "accel": 0.21049740007728307,
+   "rate": NaN
+  },
+  {
+   "platform": "fixed_wing",
+   "type": "consistent_takeover",
+   "detected": false,
+   "delay_s": null,
+   "undetected_offset_m": 30.221438501177325,
+   "accel": 0.20305339919189674,
+   "rate": NaN
+  },
+  {
+   "platform": "fixed_wing",
+   "type": "consistent_takeover",
+   "detected": true,
+   "delay_s": 23.337335355708017,
+   "undetected_offset_m": 55.77376160414682,
+   "accel": 0.23983368733461086,
+   "rate": NaN
+  },
+  {
+   "platform": "fixed_wing",
+   "type": "consistent_takeover",
+   "detected": false,
+   "delay_s": null,
+   "undetected_offset_m": 58.71010847386023,
+   "accel": 0.14092089289256043,
+   "rate": NaN
+  },
+  {
+   "platform": "fixed_wing",
+   "type": "consistent_takeover",
+   "detected": false,
+   "delay_s": null,
+   "undetected_offset_m": 8.048688002577567,
+   "accel": 0.05850000638212456,
+   "rate": NaN
+  },
+  {
+   "platform": "fixed_wing",
+   "type": "consistent_takeover",
+   "detected": true,
+   "delay_s": 23.95614016474537,
+   "undetected_offset_m": 52.242409607591405,
+   "accel": 0.2879989395929015,
+   "rate": NaN
+  },
+  {
+   "platform": "fixed_wing",
+   "type": "consistent_takeover",
+   "detected": true,
+   "delay_s": 21.07593436430232,
+   "undetected_offset_m": 32.940852367822266,
+   "accel": 0.2763239700324304,
+   "rate": NaN
+  },
+  {
+   "platform": "fixed_wing",
+   "type": "consistent_takeover",
+   "detected": false,
+   "delay_s": null,
+   "undetected_offset_m": 20.966853499883065,
+   "accel": 0.09772978170279271,
+   "rate": NaN
+  },
+  {
+   "platform": "fixed_wing",
+   "type": "consistent_takeover",
+   "detected": true,
+   "delay_s": 24.86720261815644,
+   "undetected_offset_m": 45.44837875109397,
+   "accel": 0.18925651708395963,
+   "rate": NaN
+  },
+  {
+   "platform": "fixed_wing",
+   "type": "consistent_takeover",
+   "detected": true,
+   "delay_s": 28.038432169418744,
+   "undetected_offset_m": 44.871826095334,
+   "accel": 0.28679587906197945,
+   "rate": NaN
+  },
+  {
+   "platform": "fixed_wing",
+   "type": "consistent_takeover",
+   "detected": true,
+   "delay_s": 19.922698562640406,
+   "undetected_offset_m": 47.82861393921328,
+   "accel": 0.25868055748340746,
+   "rate": NaN
+  },
+  {
+   "platform": "fixed_wing",
+   "type": "consistent_takeover",
+   "detected": true,
+   "delay_s": 25.049195865330233,
+   "undetected_offset_m": 35.512184695229465,
+   "accel": 0.2816050412786525,
+   "rate": NaN
+  },
+  {
+   "platform": "fixed_wing",
+   "type": "consistent_takeover",
+   "detected": true,
+   "delay_s": 29.149048114512755,
+   "undetected_offset_m": 31.51829710264166,
+   "accel": 0.23235291443077444,
+   "rate": NaN
+  },
+  {
+   "platform": "fixed_wing",
+   "type": "consistent_takeover",
+   "detected": false,
+   "delay_s": null,
+   "undetected_offset_m": 11.995324696557274,
+   "accel": 0.059052352990498005,
+   "rate": NaN
+  },
+  {
+   "platform": "fixed_wing",
+   "type": "consistent_takeover",
+   "detected": true,
+   "delay_s": 21.703190481926264,
+   "undetected_offset_m": 53.10779122934703,
+   "accel": 0.27285747495932783,
+   "rate": NaN
+  },
+  {
+   "platform": "fixed_wing",
+   "type": "consistent_takeover",
+   "detected": false,
+   "delay_s": null,
+   "undetected_offset_m": 40.84460813889894,
+   "accel": 0.1652903779772742,
+   "rate": NaN
+  },
+  {
+   "platform": "fixed_wing",
+   "type": "consistent_takeover",
+   "detected": false,
+   "delay_s": null,
+   "undetected_offset_m": 10.65404560120917,
+   "accel": 0.06322411502859711,
+   "rate": NaN
+  },
+  {
+   "platform": "fixed_wing",
+   "type": "consistent_takeover",
+   "detected": true,
+   "delay_s": 33.816145454703914,
+   "undetected_offset_m": 62.07550316286767,
+   "accel": 0.1602368626612889,
+   "rate": NaN
+  },
+  {
+   "platform": "fixed_wing",
+   "type": "consistent_takeover",
+   "detected": false,
+   "delay_s": null,
+   "undetected_offset_m": 47.612921730246654,
+   "accel": 0.1313909885178539,
+   "rate": NaN
+  },
+  {
+   "platform": "fixed_wing",
+   "type": "consistent_takeover",
+   "detected": true,
+   "delay_s": 33.720124899600535,
+   "undetected_offset_m": 64.04140129206144,
+   "accel": 0.2355685484011582,
+   "rate": NaN
+  },
+  {
+   "platform": "fixed_wing",
+   "type": "ramp",
+   "detected": false,
+   "delay_s": null,
+   "undetected_offset_m": 29.740813459045665,
+   "accel": NaN,
+   "rate": 0.7373265989918685,
+   "bound_m": 37.43561158759322,
+   "violates": false
+  },
+  {
+   "platform": "fixed_wing",
+   "type": "ramp",
+   "detected": true,
+   "delay_s": 30.43076478103921,
+   "undetected_offset_m": 56.270727876983045,
+   "accel": NaN,
+   "rate": 1.849113184282836,
+   "bound_m": 45.390773126266794,
+   "violates": true
+  },
+  {
+   "platform": "fixed_wing",
+   "type": "ramp",
+   "detected": false,
+   "delay_s": null,
+   "undetected_offset_m": 20.73119724927995,
+   "accel": NaN,
+   "rate": 0.8227649934950523,
+   "bound_m": 38.203702624436666,
+   "violates": false
+  },
+  {
+   "platform": "fixed_wing",
+   "type": "ramp",
+   "detected": true,
+   "delay_s": 33.87869917168697,
+   "undetected_offset_m": 55.064912398356185,
+   "accel": NaN,
+   "rate": 1.6304617175650133,
+   "bound_m": 44.07441019017496,
+   "violates": true
+  },
+  {
+   "platform": "fixed_wing",
+   "type": "ramp",
+   "detected": true,
+   "delay_s": 26.540098891931606,
+   "undetected_offset_m": 50.394738687015526,
+   "accel": NaN,
+   "rate": 1.8889520056006213,
+   "bound_m": 45.62206526800017,
+   "violates": true
+  },
+  {
+   "platform": "fixed_wing",
+   "type": "ramp",
+   "detected": true,
+   "delay_s": 31.096764606171416,
+   "undetected_offset_m": 43.584658344281564,
+   "accel": NaN,
+   "rate": 1.4068896645079882,
+   "bound_m": 42.633501728472005,
+   "violates": true
+  },
+  {
+   "platform": "fixed_wing",
+   "type": "ramp",
+   "detected": true,
+   "delay_s": 32.47497032594262,
+   "undetected_offset_m": 46.24519767683221,
+   "accel": NaN,
+   "rate": 1.4240009823560327,
+   "bound_m": 42.74765689216746,
+   "violates": true
+  },
+  {
+   "platform": "fixed_wing",
+   "type": "ramp",
+   "detected": false,
+   "delay_s": null,
+   "undetected_offset_m": 38.075567386712045,
+   "accel": NaN,
+   "rate": 0.9995589757238512,
+   "bound_m": 39.6754698008488,
+   "violates": false
+  },
+  {
+   "platform": "fixed_wing",
+   "type": "ramp",
+   "detected": true,
+   "delay_s": 28.873830993100494,
+   "undetected_offset_m": 37.4935048173662,
+   "accel": NaN,
+   "rate": 1.2985403956562225,
+   "bound_m": 41.893953299525144,
+   "violates": false
+  },
+  {
+   "platform": "fixed_wing",
+   "type": "ramp",
+   "detected": true,
+   "delay_s": 26.229951516362696,
+   "undetected_offset_m": 34.2071956880823,
+   "accel": NaN,
+   "rate": 1.3041325892079645,
+   "bound_m": 41.93286178345562,
+   "violates": false
+  },
+  {
+   "platform": "fixed_wing",
+   "type": "ramp",
+   "detected": false,
+   "delay_s": null,
+   "undetected_offset_m": 17.428521643243315,
+   "accel": NaN,
+   "rate": 0.5620516875149981,
+   "bound_m": 35.70572267853171,
+   "violates": false
+  },
+  {
+   "platform": "fixed_wing",
+   "type": "ramp",
+   "detected": true,
+   "delay_s": 21.874370330539854,
+   "undetected_offset_m": 37.08294963035519,
+   "accel": NaN,
+   "rate": 1.6991861610277674,
+   "bound_m": 44.49718283059874,
+   "violates": false
+  },
+  {
+   "platform": "fixed_wing",
+   "type": "ramp",
+   "detected": false,
+   "delay_s": null,
+   "undetected_offset_m": 36.174529424042795,
+   "accel": NaN,
+   "rate": 1.4326290426146975,
+   "bound_m": 42.80495738172448,
+   "violates": false
+  },
+  {
+   "platform": "fixed_wing",
+   "type": "ramp",
+   "detected": false,
+   "delay_s": null,
+   "undetected_offset_m": 19.44332916397568,
+   "accel": NaN,
+   "rate": 0.671995022623547,
+   "bound_m": 36.81772822765398,
+   "violates": false
+  },
+  {
+   "platform": "fixed_wing",
+   "type": "ramp",
+   "detected": true,
+   "delay_s": 24.006357283876486,
+   "undetected_offset_m": 31.314858054612777,
+   "accel": NaN,
+   "rate": 1.3044387178082923,
+   "bound_m": 41.93498930622165,
+   "violates": false
+  },
+  {
+   "platform": "fixed_wing",
+   "type": "ramp",
+   "detected": true,
+   "delay_s": 33.63914927805533,
+   "undetected_offset_m": 65.89277594149212,
+   "accel": NaN,
+   "rate": 1.9587993278660383,
+   "bound_m": 46.02176680607603,
+   "violates": true
+  },
+  {
+   "platform": "fixed_wing",
+   "type": "ramp",
+   "detected": true,
+   "delay_s": 20.0565882946598,
+   "undetected_offset_m": 36.86651606027695,
+   "accel": NaN,
+   "rate": 1.831381661645299,
+   "bound_m": 45.2870284428231,
+   "violates": false
+  },
+  {
+   "platform": "fixed_wing",
+   "type": "ramp",
+   "detected": false,
+   "delay_s": null,
+   "undetected_offset_m": 38.49919510332622,
+   "accel": NaN,
+   "rate": 1.2164799657479972,
+   "bound_m": 41.3130651486819,
+   "violates": false
+  },
+  {
+   "platform": "fixed_wing",
+   "type": "ramp",
+   "detected": false,
+   "delay_s": null,
+   "undetected_offset_m": 13.530372649172005,
+   "accel": NaN,
+   "rate": 0.3156509184565479,
+   "bound_m": 32.72342672522655,
+   "violates": false
+  },
+  {
+   "platform": "fixed_wing",
+   "type": "ramp",
+   "detected": false,
+   "delay_s": null,
+   "undetected_offset_m": 37.4489831240799,
+   "accel": NaN,
+   "rate": 1.2853620755923467,
+   "bound_m": 41.801930578559734,
+   "violates": false
+  },
+  {
+   "platform": "fixed_wing",
+   "type": "ramp",
+   "detected": true,
+   "delay_s": 25.55203961426109,
+   "undetected_offset_m": 37.43180252156136,
+   "accel": NaN,
+   "rate": 1.4649242877076671,
+   "bound_m": 43.017918969406466,
+   "violates": false
+  },
+  {
+   "platform": "fixed_wing",
+   "type": "ramp",
+   "detected": false,
+   "delay_s": null,
+   "undetected_offset_m": 46.72947332911355,
+   "accel": NaN,
+   "rate": 1.1899305121178474,
+   "bound_m": 41.120955575435666,
+   "violates": true
+  },
+  {
+   "platform": "fixed_wing",
+   "type": "ramp",
+   "detected": true,
+   "delay_s": 33.700666640934564,
+   "undetected_offset_m": 58.72064082931048,
+   "accel": NaN,
+   "rate": 1.7411630215859792,
+   "bound_m": 44.751214838432226,
+   "violates": true
+  },
+  {
+   "platform": "fixed_wing",
+   "type": "ramp",
+   "detected": true,
+   "delay_s": 23.013027766617498,
+   "undetected_offset_m": 33.18923802172676,
+   "accel": NaN,
+   "rate": 1.4454998011191416,
+   "bound_m": 42.89011466095565,
+   "violates": false
+  },
+  {
+   "platform": "fixed_wing",
+   "type": "ramp",
+   "detected": true,
+   "delay_s": 20.27209062822444,
+   "undetected_offset_m": 32.26769142428309,
+   "accel": NaN,
+   "rate": 1.591729873591096,
+   "bound_m": 43.8322113807768,
+   "violates": false
+  },
+  {
+   "platform": "fixed_wing",
+   "type": "ramp",
+   "detected": false,
+   "delay_s": null,
+   "undetected_offset_m": 39.5596464567897,
+   "accel": NaN,
+   "rate": 1.5840978983220304,
+   "bound_m": 43.784140678958224,
+   "violates": false
+  },
+  {
+   "platform": "fixed_wing",
+   "type": "ramp",
+   "detected": false,
+   "delay_s": null,
+   "undetected_offset_m": 24.380382623175784,
+   "accel": NaN,
+   "rate": 0.9388606745744073,
+   "bound_m": 39.1860544928868,
+   "violates": false
+  },
+  {
+   "platform": "fixed_wing",
+   "type": "ramp",
+   "detected": true,
+   "delay_s": 24.258795321867836,
+   "undetected_offset_m": 23.232041998442305,
+   "accel": NaN,
+   "rate": 0.9606217792150442,
+   "bound_m": 39.36328647132475,
+   "violates": false
+  },
+  {
+   "platform": "fixed_wing",
+   "type": "ramp",
+   "detected": true,
+   "delay_s": 36.710777515164494,
+   "undetected_offset_m": 19.735841261246108,
+   "accel": NaN,
+   "rate": 0.5163084627969996,
+   "bound_m": 35.21116804255064,
+   "violates": false
+  },
+  {
+   "platform": "fixed_wing",
+   "type": "ramp",
+   "detected": true,
+   "delay_s": 32.985892925646425,
+   "undetected_offset_m": 42.98096180509727,
+   "accel": NaN,
+   "rate": 1.3030114031385824,
+   "bound_m": 41.92506766754563,
+   "violates": true
+  },
+  {
+   "platform": "fixed_wing",
+   "type": "ramp",
+   "detected": false,
+   "delay_s": null,
+   "undetected_offset_m": 7.233690911360622,
+   "accel": NaN,
+   "rate": 0.26752150943592656,
+   "bound_m": 32.015392236369415,
+   "violates": false
+  },
+  {
+   "platform": "fixed_wing",
+   "type": "ramp",
+   "detected": false,
+   "delay_s": null,
+   "undetected_offset_m": 50.48814089478436,
+   "accel": NaN,
+   "rate": 1.424754734003049,
+   "bound_m": 42.75266959938479,
+   "violates": true
+  },
+  {
+   "platform": "fixed_wing",
+   "type": "ramp",
+   "detected": false,
+   "delay_s": null,
+   "undetected_offset_m": 21.10057399016556,
+   "accel": NaN,
+   "rate": 0.5595495092558239,
+   "bound_m": 35.6792028354261,
+   "violates": false
+  },
+  {
+   "platform": "fixed_wing",
+   "type": "ramp",
+   "detected": false,
+   "delay_s": null,
+   "undetected_offset_m": 18.920314661104868,
+   "accel": NaN,
+   "rate": 0.4350879659373249,
+   "bound_m": 34.275647610013415,
+   "violates": false
+  },
+  {
+   "platform": "fixed_wing",
+   "type": "ramp",
+   "detected": true,
+   "delay_s": 21.60175532822393,
+   "undetected_offset_m": 40.505013937053135,
+   "accel": NaN,
+   "rate": 1.8750733599228302,
+   "bound_m": 45.54176939548367,
+   "violates": false
+  },
+  {
+   "platform": "fixed_wing",
+   "type": "ramp",
+   "detected": false,
+   "delay_s": null,
+   "undetected_offset_m": 22.89033078363733,
+   "accel": NaN,
+   "rate": 0.8968765782311672,
+   "bound_m": 38.83821441796576,
+   "violates": false
+  },
+  {
+   "platform": "fixed_wing",
+   "type": "ramp",
+   "detected": true,
+   "delay_s": 24.83217648247197,
+   "undetected_offset_m": 31.1150080581176,
+   "accel": NaN,
+   "rate": 1.2531053627862478,
+   "bound_m": 41.57467490138733,
+   "violates": false
+  },
+  {
+   "platform": "fixed_wing",
+   "type": "ramp",
+   "detected": false,
+   "delay_s": null,
+   "undetected_offset_m": 26.856214165015484,
+   "accel": NaN,
+   "rate": 0.6971310719349776,
+   "bound_m": 37.05886600964739,
+   "violates": false
+  },
+  {
+   "platform": "fixed_wing",
+   "type": "ramp",
+   "detected": false,
+   "delay_s": null,
+   "undetected_offset_m": 43.73829866407429,
+   "accel": NaN,
+   "rate": 1.5613281274583994,
+   "bound_m": 43.640030906280074,
+   "violates": true
+  },
+  {
+   "platform": "fixed_wing",
+   "type": "ramp",
+   "detected": true,
+   "delay_s": 26.98829705059135,
+   "undetected_offset_m": 23.37418663994991,
+   "accel": NaN,
+   "rate": 0.8660844531566918,
+   "bound_m": 38.57789501791674,
+   "violates": false
+  },
+  {
+   "platform": "large_slow",
+   "type": "consistent_takeover",
+   "detected": true,
+   "delay_s": 22.58348169381913,
+   "undetected_offset_m": 32.82386034095936,
+   "accel": 0.17359002277228275,
+   "rate": NaN
+  },
+  {
+   "platform": "large_slow",
+   "type": "consistent_takeover",
+   "detected": false,
+   "delay_s": null,
+   "undetected_offset_m": 25.32699919102963,
+   "accel": 0.09044733369920917,
+   "rate": NaN
+  },
+  {
+   "platform": "large_slow",
+   "type": "consistent_takeover",
+   "detected": false,
+   "delay_s": null,
+   "undetected_offset_m": 41.1307820378727,
+   "accel": 0.20860232398407003,
+   "rate": NaN
+  },
+  {
+   "platform": "large_slow",
+   "type": "consistent_takeover",
+   "detected": true,
+   "delay_s": 39.056583016038104,
+   "undetected_offset_m": 43.55157853296373,
+   "accel": 0.20001052826924615,
+   "rate": NaN
+  },
+  {
+   "platform": "large_slow",
+   "type": "consistent_takeover",
+   "detected": false,
+   "delay_s": null,
+   "undetected_offset_m": 9.832878879856368,
+   "accel": 0.05585072008455773,
+   "rate": NaN
+  },
+  {
+   "platform": "large_slow",
+   "type": "consistent_takeover",
+   "detected": false,
+   "delay_s": null,
+   "undetected_offset_m": 29.177759493960906,
+   "accel": 0.132281521005365,
+   "rate": NaN
+  },
+  {
+   "platform": "large_slow",
+   "type": "consistent_takeover",
+   "detected": false,
+   "delay_s": null,
+   "undetected_offset_m": 43.40108096718654,
+   "accel": 0.23760884055324166,
+   "rate": NaN
+  },
+  {
+   "platform": "large_slow",
+   "type": "consistent_takeover",
+   "detected": true,
+   "delay_s": 28.620650736700345,
+   "undetected_offset_m": 68.21214767180706,
+   "accel": 0.2554715626366532,
+   "rate": NaN
+  },
+  {
+   "platform": "large_slow",
+   "type": "consistent_takeover",
+   "detected": false,
+   "delay_s": null,
+   "undetected_offset_m": 32.07952018975366,
+   "accel": 0.18481791796572777,
+   "rate": NaN
+  },
+  {
+   "platform": "large_slow",
+   "type": "consistent_takeover",
+   "detected": false,
+   "delay_s": null,
+   "undetected_offset_m": 38.54455483305714,
+   "accel": 0.1446050582448034,
+   "rate": NaN
+  },
+  {
+   "platform": "large_slow",
+   "type": "consistent_takeover",
+   "detected": true,
+   "delay_s": 28.483470689508376,
+   "undetected_offset_m": 48.19535502129149,
+   "accel": 0.2488668106580345,
+   "rate": NaN
+  },
+  {
+   "platform": "large_slow",
+   "type": "consistent_takeover",
+   "detected": false,
+   "delay_s": null,
+   "undetected_offset_m": 31.200218017370485,
+   "accel": 0.11892194024942772,
+   "rate": NaN
+  },
+  {
+   "platform": "large_slow",
+   "type": "consistent_takeover",
+   "detected": false,
+   "delay_s": null,
+   "undetected_offset_m": 39.40897157796282,
+   "accel": 0.1675585081171228,
+   "rate": NaN
+  },
+  {
+   "platform": "large_slow",
+   "type": "consistent_takeover",
+   "detected": true,
+   "delay_s": 28.3203925135761,
+   "undetected_offset_m": 46.94648121441202,
+   "accel": 0.18455004090995503,
+   "rate": NaN
+  },
+  {
+   "platform": "large_slow",
+   "type": "consistent_takeover",
+   "detected": true,
+   "delay_s": 25.355978042990344,
+   "undetected_offset_m": 79.67715817068496,
+   "accel": 0.2981675715513652,
+   "rate": NaN
+  },
+  {
+   "platform": "large_slow",
+   "type": "consistent_takeover",
+   "detected": true,
+   "delay_s": 29.40381908640084,
+   "undetected_offset_m": 46.06487597438241,
+   "accel": 0.22771231210599208,
+   "rate": NaN
+  },
+  {
+   "platform": "large_slow",
+   "type": "consistent_takeover",
+   "detected": false,
+   "delay_s": null,
+   "undetected_offset_m": 54.87635992209653,
+   "accel": 0.2904442582282055,
+   "rate": NaN
+  },
+  {
+   "platform": "large_slow",
+   "type": "consistent_takeover",
+   "detected": true,
+   "delay_s": 19.732342361856283,
+   "undetected_offset_m": 33.75421616922651,
+   "accel": 0.24028183948160897,
+   "rate": NaN
+  },
+  {
+   "platform": "large_slow",
+   "type": "consistent_takeover",
+   "detected": true,
+   "delay_s": 17.972299819232738,
+   "undetected_offset_m": 44.404104025189675,
+   "accel": 0.28426848664352566,
+   "rate": NaN
+  },
+  {
+   "platform": "large_slow",
+   "type": "consistent_takeover",
+   "detected": false,
+   "delay_s": null,
+   "undetected_offset_m": 18.46791025562638,
+   "accel": 0.0547720735283974,
+   "rate": NaN
+  },
+  {
+   "platform": "large_slow",
+   "type": "consistent_takeover",
+   "detected": true,
+   "delay_s": 40.03746246535779,
+   "undetected_offset_m": 57.060379050382,
+   "accel": 0.11992900084652104,
+   "rate": NaN
+  },
+  {
+   "platform": "large_slow",
+   "type": "consistent_takeover",
+   "detected": true,
+   "delay_s": 38.871578050730946,
+   "undetected_offset_m": 32.426652206268756,
+   "accel": 0.09439875945720884,
+   "rate": NaN
+  },
+  {
+   "platform": "large_slow",
+   "type": "consistent_takeover",
+   "detected": true,
+   "delay_s": 24.27805130180424,
+   "undetected_offset_m": 63.61562949657979,
+   "accel": 0.2748492707233471,
+   "rate": NaN
+  },
+  {
+   "platform": "large_slow",
+   "type": "consistent_takeover",
+   "detected": true,
+   "delay_s": 40.88024023183944,
+   "undetected_offset_m": 24.84277698618659,
+   "accel": 0.10367796857945229,
+   "rate": NaN
+  },
+  {
+   "platform": "large_slow",
+   "type": "consistent_takeover",
+   "detected": true,
+   "delay_s": 42.1737643080406,
+   "undetected_offset_m": 59.20831623879489,
+   "accel": 0.29860733007810725,
+   "rate": NaN
+  },
+  {
+   "platform": "large_slow",
+   "type": "consistent_takeover",
+   "detected": false,
+   "delay_s": null,
+   "undetected_offset_m": 46.085343263390854,
+   "accel": 0.2696020290959692,
+   "rate": NaN
+  },
+  {
+   "platform": "large_slow",
+   "type": "consistent_takeover",
+   "detected": true,
+   "delay_s": 27.067973604137105,
+   "undetected_offset_m": 58.82854443874719,
+   "accel": 0.23108098758428836,
+   "rate": NaN
+  },
+  {
+   "platform": "large_slow",
+   "type": "consistent_takeover",
+   "detected": true,
+   "delay_s": 25.072299968985764,
+   "undetected_offset_m": 39.79187245660322,
+   "accel": 0.2265613332235899,
+   "rate": NaN
+  },
+  {
+   "platform": "large_slow",
+   "type": "consistent_takeover",
+   "detected": true,
+   "delay_s": 21.892666355558855,
+   "undetected_offset_m": 41.240971273038475,
+   "accel": 0.2757335683901651,
+   "rate": NaN
+  },
+  {
+   "platform": "large_slow",
+   "type": "consistent_takeover",
+   "detected": false,
+   "delay_s": null,
+   "undetected_offset_m": 27.535229632253493,
+   "accel": 0.22813427515293044,
+   "rate": NaN
+  },
+  {
+   "platform": "large_slow",
+   "type": "consistent_takeover",
+   "detected": false,
+   "delay_s": null,
+   "undetected_offset_m": 13.432521453415733,
+   "accel": 0.07721553017966094,
+   "rate": NaN
+  },
+  {
+   "platform": "large_slow",
+   "type": "consistent_takeover",
+   "detected": false,
+   "delay_s": null,
+   "undetected_offset_m": 27.50001553992485,
+   "accel": 0.07683038224604012,
+   "rate": NaN
+  },
+  {
+   "platform": "large_slow",
+   "type": "consistent_takeover",
+   "detected": false,
+   "delay_s": null,
+   "undetected_offset_m": 28.501185569350024,
+   "accel": 0.09585736827799553,
+   "rate": NaN
+  },
+  {
+   "platform": "large_slow",
+   "type": "consistent_takeover",
+   "detected": false,
+   "delay_s": null,
+   "undetected_offset_m": 35.59753434900512,
+   "accel": 0.2438358853952427,
+   "rate": NaN
+  },
+  {
+   "platform": "large_slow",
+   "type": "consistent_takeover",
+   "detected": false,
+   "delay_s": null,
+   "undetected_offset_m": 25.915336610369998,
+   "accel": 0.1115449900687945,
+   "rate": NaN
+  },
+  {
+   "platform": "large_slow",
+   "type": "consistent_takeover",
+   "detected": true,
+   "delay_s": 37.773049747935595,
+   "undetected_offset_m": 24.371314992348246,
+   "accel": 0.05456260101807921,
+   "rate": NaN
+  },
+  {
+   "platform": "large_slow",
+   "type": "consistent_takeover",
+   "detected": true,
+   "delay_s": 22.778384583016006,
+   "undetected_offset_m": 37.60103734062762,
+   "accel": 0.28518082647655335,
+   "rate": NaN
+  },
+  {
+   "platform": "large_slow",
+   "type": "consistent_takeover",
+   "detected": false,
+   "delay_s": null,
+   "undetected_offset_m": 35.8893909810698,
+   "accel": 0.1598193334953124,
+   "rate": NaN
+  },
+  {
+   "platform": "large_slow",
+   "type": "consistent_takeover",
+   "detected": true,
+   "delay_s": 23.438989625524407,
+   "undetected_offset_m": 46.4727050764161,
+   "accel": 0.20166338635776837,
+   "rate": NaN
+  },
+  {
+   "platform": "large_slow",
+   "type": "consistent_takeover",
+   "detected": true,
+   "delay_s": 28.097757188299568,
+   "undetected_offset_m": 46.433538885029854,
+   "accel": 0.23878657100349698,
+   "rate": NaN
+  },
+  {
+   "platform": "large_slow",
+   "type": "ramp",
+   "detected": false,
+   "delay_s": null,
+   "undetected_offset_m": 16.388287698277434,
+   "accel": NaN,
+   "rate": 0.406291034464176,
+   "bound_m": 33.923207226846486,
+   "violates": false
+  },
+  {
+   "platform": "large_slow",
+   "type": "ramp",
+   "detected": true,
+   "delay_s": 23.478520359570247,
+   "undetected_offset_m": 45.64179413282443,
+   "accel": NaN,
+   "rate": 1.9439826541778011,
+   "bound_m": 45.93758155351972,
+   "violates": false
+  },
+  {
+   "platform": "large_slow",
+   "type": "ramp",
+   "detected": true,
+   "delay_s": 26.037616765018335,
+   "undetected_offset_m": 47.213287552952444,
+   "accel": NaN,
+   "rate": 1.8132669013030207,
+   "bound_m": 45.18052153628389,
+   "violates": true
+  },
+  {
+   "platform": "large_slow",
+   "type": "ramp",
+   "detected": true,
+   "delay_s": 23.447182782866214,
+   "undetected_offset_m": 44.860288852132655,
+   "accel": NaN,
+   "rate": 1.917121922707457,
+   "bound_m": 45.7841423462114,
+   "violates": false
+  },
+  {
+   "platform": "large_slow",
+   "type": "ramp",
+   "detected": false,
+   "delay_s": null,
+   "undetected_offset_m": 8.59999700392609,
+   "accel": NaN,
+   "rate": 0.20365642458399494,
+   "bound_m": 30.968632549088742,
+   "violates": false
+  },
+  {
+   "platform": "large_slow",
+   "type": "ramp",
+   "detected": true,
+   "delay_s": 22.913036263889616,
+   "undetected_offset_m": 42.5268298619223,
+   "accel": NaN,
+   "rate": 1.8575081521148755,
+   "bound_m": 45.439717397919196,
+   "violates": false
+  },
+  {
+   "platform": "large_slow",
+   "type": "ramp",
+   "detected": true,
+   "delay_s": 23.14032137720718,
+   "undetected_offset_m": 32.05642325282701,
+   "accel": NaN,
+   "rate": 1.385305581010331,
+   "bound_m": 42.48851253610967,
+   "violates": false
+  },
+  {
+   "platform": "large_slow",
+   "type": "ramp",
+   "detected": false,
+   "delay_s": null,
+   "undetected_offset_m": 19.930557155769698,
+   "accel": NaN,
+   "rate": 0.692616429766632,
+   "bound_m": 37.0158799515261,
+   "violates": false
+  },
+  {
+   "platform": "large_slow",
+   "type": "ramp",
+   "detected": false,
+   "delay_s": null,
+   "undetected_offset_m": 24.690701404485498,
+   "accel": NaN,
+   "rate": 0.6014347268606559,
+   "bound_m": 36.11560809227117,
+   "violates": false
+  },
+  {
+   "platform": "large_slow",
+   "type": "ramp",
+   "detected": false,
+   "delay_s": null,
+   "undetected_offset_m": 38.71329281742396,
+   "accel": NaN,
+   "rate": 1.293293368663238,
+   "bound_m": 41.857370105936155,
+   "violates": false
+  },
+  {
+   "platform": "large_slow",
+   "type": "ramp",
+   "detected": false,
+   "delay_s": null,
+   "undetected_offset_m": 8.59526931247693,
+   "accel": NaN,
+   "rate": 0.3191052117870938,
+   "bound_m": 32.7720931044328,
+   "violates": false
+  },
+  {
+   "platform": "large_slow",
+   "type": "ramp",
+   "detected": false,
+   "delay_s": null,
+   "undetected_offset_m": 20.568070949259173,
+   "accel": NaN,
+   "rate": 0.5728361761083542,
+   "bound_m": 35.81935441615577,
+   "violates": false
+  },
+  {
+   "platform": "large_slow",
+   "type": "ramp",
+   "detected": true,
+   "delay_s": 18.34035249564764,
+   "undetected_offset_m": 35.5384219713903,
+   "accel": NaN,
+   "rate": 1.9678101642243262,
+   "bound_m": 46.07280886664142,
+   "violates": false
+  },
+  {
+   "platform": "large_slow",
+   "type": "ramp",
+   "detected": true,
+   "delay_s": 31.746736633465673,
+   "undetected_offset_m": 44.85767071392597,
+   "accel": NaN,
+   "rate": 1.412987497159897,
+   "bound_m": 42.67426155492361,
+   "violates": true
+  },
+  {
+   "platform": "large_slow",
+   "type": "ramp",
+   "detected": false,
+   "delay_s": null,
+   "undetected_offset_m": 18.39256528857406,
+   "accel": NaN,
+   "rate": 0.45740635703365173,
+   "bound_m": 34.54084288017811,
+   "violates": false
+  },
+  {
+   "platform": "large_slow",
+   "type": "ramp",
+   "detected": false,
+   "delay_s": null,
+   "undetected_offset_m": 6.408431618687449,
+   "accel": NaN,
+   "rate": 0.21934205695627432,
+   "bound_m": 31.239389104833887,
+   "violates": false
+  },
+  {
+   "platform": "large_slow",
+   "type": "ramp",
+   "detected": true,
+   "delay_s": 33.74595391998959,
+   "undetected_offset_m": 46.65880090086029,
+   "accel": NaN,
+   "rate": 1.401959878507546,
+   "bound_m": 42.60048487654695,
+   "violates": true
+  },
+  {
+   "platform": "large_slow",
+   "type": "ramp",
+   "detected": true,
+   "delay_s": 24.049616215467438,
+   "undetected_offset_m": 33.00942677494472,
+   "accel": NaN,
+   "rate": 1.3734754206416537,
+   "bound_m": 42.40856507381517,
+   "violates": false
+  },
+  {
+   "platform": "large_slow",
+   "type": "ramp",
+   "detected": false,
+   "delay_s": null,
+   "undetected_offset_m": 46.257211123406904,
+   "accel": NaN,
+   "rate": 1.5442767068698802,
+   "bound_m": 43.53142316737846,
+   "violates": true
+  },
+  {
+   "platform": "large_slow",
+   "type": "ramp",
+   "detected": true,
+   "delay_s": 18.3150836978017,
+   "undetected_offset_m": 32.9068804755356,
+   "accel": NaN,
+   "rate": 1.7967214739275132,
+   "bound_m": 45.08277578381569,
+   "violates": false
+  },
+  {
+   "platform": "large_slow",
+   "type": "ramp",
+   "detected": false,
+   "delay_s": null,
+   "undetected_offset_m": 37.22310284274085,
+   "accel": NaN,
+   "rate": 0.8533699495240081,
+   "bound_m": 38.46905747898573,
+   "violates": false
+  },
+  {
+   "platform": "large_slow",
+   "type": "ramp",
+   "detected": false,
+   "delay_s": null,
+   "undetected_offset_m": 10.702733893196132,
+   "accel": NaN,
+   "rate": 0.31182612198368315,
+   "bound_m": 32.669228746086375,
+   "violates": false
+  },
+  {
+   "platform": "large_slow",
+   "type": "ramp",
+   "detected": true,
+   "delay_s": 27.87777808073789,
+   "undetected_offset_m": 53.27992118716185,
+   "accel": NaN,
+   "rate": 1.9111992230900796,
+   "bound_m": 45.75016516692888,
+   "violates": true
+  },
+  {
+   "platform": "large_slow",
+   "type": "ramp",
+   "detected": true,
+   "delay_s": 17.902594425539515,
+   "undetected_offset_m": 27.155599283515745,
+   "accel": NaN,
+   "rate": 1.523633217246106,
+   "bound_m": 43.399130450645,
+   "violates": false
+  },
+  {
+   "platform": "large_slow",
+   "type": "ramp",
+   "detected": true,
+   "delay_s": 20.42916199365491,
+   "undetected_offset_m": 32.55341974462775,
+   "accel": NaN,
+   "rate": 1.5934779783741164,
+   "bound_m": 43.843205748400166,
+   "violates": false
+  },
+  {
+   "platform": "large_slow",
+   "type": "ramp",
+   "detected": false,
+   "delay_s": null,
+   "undetected_offset_m": 11.989442097469777,
+   "accel": NaN,
+   "rate": 0.2588365333248135,
+   "bound_m": 31.88101848435275,
+   "violates": false
+  },
+  {
+   "platform": "large_slow",
+   "type": "ramp",
+   "detected": true,
+   "delay_s": 21.896767723951555,
+   "undetected_offset_m": 39.82414699810667,
+   "accel": NaN,
+   "rate": 1.8187171348092674,
+   "bound_m": 45.212622268001525,
+   "violates": false
+  },
+  {
+   "platform": "large_slow",
+   "type": "ramp",
+   "detected": true,
+   "delay_s": 29.1274770084943,
+   "undetected_offset_m": 39.60957375372497,
+   "accel": NaN,
+   "rate": 1.367610467998582,
+   "bound_m": 42.368802443789896,
+   "violates": false
+  },
+  {
+   "platform": "large_slow",
+   "type": "ramp",
+   "detected": true,
+   "delay_s": 27.794930408206557,
+   "undetected_offset_m": 40.66279235684685,
+   "accel": NaN,
+   "rate": 1.4634468975786885,
+   "bound_m": 43.00822829927865,
+   "violates": false
+  },
+  {
+   "platform": "large_slow",
+   "type": "ramp",
+   "detected": false,
+   "delay_s": null,
+   "undetected_offset_m": 23.303888462739586,
+   "accel": NaN,
+   "rate": 0.8628524459559175,
+   "bound_m": 38.550304833474975,
+   "violates": false
+  },
+  {
+   "platform": "large_slow",
+   "type": "ramp",
+   "detected": true,
+   "delay_s": 17.312529320188393,
+   "undetected_offset_m": 23.443717073729356,
+   "accel": NaN,
+   "rate": 1.377168584157147,
+   "bound_m": 42.433560071857656,
+   "violates": false
+  },
+  {
+   "platform": "large_slow",
+   "type": "ramp",
+   "detected": false,
+   "delay_s": null,
+   "undetected_offset_m": 10.489357058896163,
+   "accel": NaN,
+   "rate": 0.384866767087762,
+   "bound_m": 33.65282016409337,
+   "violates": false
+  },
+  {
+   "platform": "large_slow",
+   "type": "ramp",
+   "detected": false,
+   "delay_s": null,
+   "undetected_offset_m": 62.13894069914779,
+   "accel": NaN,
+   "rate": 1.5027641178901587,
+   "bound_m": 43.2644777770011,
+   "violates": true
+  },
+  {
+   "platform": "large_slow",
+   "type": "ramp",
+   "detected": true,
+   "delay_s": 19.590459108316267,
+   "undetected_offset_m": 37.12162713674384,
+   "accel": NaN,
+   "rate": 1.890193185322408,
+   "bound_m": 45.62923180841946,
+   "violates": false
+  },
+  {
+   "platform": "large_slow",
+   "type": "ramp",
+   "detected": false,
+   "delay_s": null,
+   "undetected_offset_m": 12.077852937391842,
+   "accel": NaN,
+   "rate": 0.3710277662851964,
+   "bound_m": 33.47414507936964,
+   "violates": false
+  },
+  {
+   "platform": "large_slow",
+   "type": "ramp",
+   "detected": false,
+   "delay_s": null,
+   "undetected_offset_m": 11.206565329122554,
+   "accel": NaN,
+   "rate": 0.4208353874319784,
+   "bound_m": 34.102720643181904,
+   "violates": false
+  },
+  {
+   "platform": "large_slow",
+   "type": "ramp",
+   "detected": true,
+   "delay_s": 31.951242070923254,
+   "undetected_offset_m": 42.310579016795465,
+   "accel": NaN,
+   "rate": 1.3242233034113162,
+   "bound_m": 42.07196210322126,
+   "violates": true
+  },
+  {
+   "platform": "large_slow",
+   "type": "ramp",
+   "detected": true,
+   "delay_s": 16.89103079931386,
+   "undetected_offset_m": 32.6387214280842,
+   "accel": NaN,
+   "rate": 1.9311770675309043,
+   "bound_m": 45.864564057761896,
+   "violates": false
+  },
+  {
+   "platform": "large_slow",
+   "type": "ramp",
+   "detected": true,
+   "delay_s": 22.051691659680955,
+   "undetected_offset_m": 24.667249820337915,
+   "accel": NaN,
+   "rate": 1.118610095102215,
+   "bound_m": 40.59400654076553,
+   "violates": false
+  },
+  {
+   "platform": "large_slow",
+   "type": "ramp",
+   "detected": false,
+   "delay_s": null,
+   "undetected_offset_m": 21.863819165986754,
+   "accel": NaN,
+   "rate": 0.5252508438106313,
+   "bound_m": 35.309520866916024,
+   "violates": false
+  }
+ ]
+}
