@@ -33,3 +33,19 @@ Rule for "the residual grows on consistent takeover" (the Week 1 claim): AUC >= 
 ## After Week 1 (not started; needs its own pre-registration)
 
 Week 2 CUSUM gate and checks 1-2; Week 3 residual features and retraining (a new feature set means a new validation, and the sealed sets stay sealed; the proposal's "28 features" is 20 + 8 and the 8 are defined at that time); Week 4 fusion layer. The proposal's corridor bound ("provable") and "95% of readings skip the classifier" are claims to test, not to assume: the first needs a bound on the twin drift under a stated disturbance model, the second depends on the clean false-alarm rate of the CUSUM gate.
+
+## Week 2: CUSUM gate on the twin residual (pre-registration, config `configs/twin_week2_plan.json`)
+
+Twin, command model and statistic are the ones of Week 1 amendment 2 (consumer grade, wind sigma 0.3, `T_ref` 30 s, residual reduced by its mean over [5, 15) s and averaged over 3 s). Fresh seeds: 99100 block (calibration clean), 99500 block (evaluation clean and attacked). Four platforms.
+
+Gate: `S = max(0, S + (r - k) * dt)` from t = 15 s; an alarm when `S >= h`, after which `S` restarts at 0. `k` is the 95th percentile of the statistic on the calibration clean sessions (t >= 15 s). `h` is the smallest grid value such that every grid value at or above it gives at most 0.5 clean false alarms per hour on the calibration set (the project's calibration margin; non-monotone searches are checked this way, as in the Part A fix). One global `k` and `h`, not per platform. Classifier hold: after a gate alarm the expensive classifier would run for 10 s.
+
+Data: calibration 600 clean sessions per platform; evaluation 600 clean and 40 consistent takeover, 40 ramp per platform.
+
+Checks (each pass/fail, all reported):
+1. Corridor. A corridor bound is derived, not fitted: a ramp of rate rho m/s that has passed `k + e99` (e99 = 99th percentile of the statistic on calibration clean) accumulates S at a rate that grows linearly, so it is detected before the offset exceeds `B(rho) = k + e99 + sqrt(2 * rho * h)`. The offset is the truth: attacked position minus the position of the same-seed clean session. Undetected offset = offset magnitude at the first gate alarm at or after onset, or at the session end if there is none. Pass: no ramp session exceeds `B(rho)` with its own rate.
+2. Clean false alarms on the evaluation clean set (166.7 h): pass if the point estimate is below 1.0 per hour. Poisson upper 95% bound and per-platform values are reported, not part of the rule.
+4. Gate load: fraction of clean rows (from 15 s) inside a 10 s hold after a gate alarm. Pass: below 5%. (This follows mostly from check 2; stated so.)
+Not a rule: gate-only detection and delay for consistent takeover and ramp, by acceleration bin. The consistent-takeover claim (check 3) belongs to Week 3, with the classifier.
+
+If a check fails it is reported; k, h and the bound are not changed and re-run on the same data.
