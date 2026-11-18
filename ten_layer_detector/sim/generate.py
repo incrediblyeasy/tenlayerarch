@@ -22,6 +22,7 @@ from .attacks import ATTACK_TYPES, attack_offset, normalize_attack_type, sample_
 from .clock_model import clock_state
 from .gnss_model import (
     C,
+    gauss_markov,
     CN0_LOST_DBHZ,
     L1_LAMBDA,
     N_SAT,
@@ -295,6 +296,14 @@ def generate_session(
             "baro_alt_m": baro,
         }
     )
+    if R.get("commands"):  # TWIN_PLAN.md: ground-station velocity command, own stream (seed, 23)
+        cmd = dict(R["commands"])
+        crng = np.random.default_rng([int(seed), 23])
+        sigma, tau_w, lag = float(cmd.get("wind_sigma_mps", 0.3)), float(cmd.get("wind_tau_s", 20.0)), float(cmd.get("lag_s", 1.0))
+        wind = np.stack([gauss_markov(crng, n, dt, sigma, tau_w) if sigma > 0 else np.zeros(n) for _ in range(3)], axis=1)
+        cmd_v = true_vel + lag * traj["acc"] - wind
+        frame["cmd_vn_mps"], frame["cmd_ve_mps"], frame["cmd_vd_mps"] = cmd_v[:, 0], cmd_v[:, 1], cmd_v[:, 2]
+        meta["commands"] = cmd
     if return_metadata:
         return frame, meta
     return frame
