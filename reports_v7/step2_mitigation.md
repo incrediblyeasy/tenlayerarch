@@ -1,6 +1,6 @@
 # CODE_FIX_PLAN step 2: bounded position error (simulated)
 
-Config `configs/b3_mitigation.json` (commit fdce1ec) was committed before any mitigation result. Code `ten_layer_detector/mitigation.py`, runner `v7_b3.py`, results `results/b3_mitigation.json`. Data: the paired worlds of step 1 (`b1_<grade>_*`, hashes in DATASETS.md). Position error is measured against the session's unspoofed twin (the same seed generated as clean), which includes about 1 m of ordinary receiver noise.
+Config `configs/b3_mitigation.json` (commit fdce1ec) was committed before any mitigation result. Code `ten_layer_detector/mitigation.py`, runner `v7_b3.py`, results `results/b3_mitigation.json`. Data: the paired worlds of step 1 (`b1_<grade>_*`, hashes in DATASETS.md). Position error is measured against the session's unspoofed paired session (the same seed generated as clean), which includes about 1 m of ordinary receiver noise.
 
 ## Calibrated parameters (clean calibration sessions only)
 
@@ -32,4 +32,4 @@ The pre-registered criterion is a reduction of at least 50% in the 95th-percenti
 
 ## Limits
 
-The reference is the twin's GNSS track, which carries receiver noise. The error is horizontal only. The filter is the same one used for the Xie baseline, with its assumed noise values. A cap that is independent of the GNSS correction (for example a barometer and IMU-only height hold, or a longer coasting memory) was not tried and would need its own plan.
+The reference is the paired unspoofed session's GNSS track, which carries receiver noise. The error is horizontal only. The filter is the same one used for the Xie baseline, with its assumed noise values. A cap that is independent of the GNSS correction (for example a barometer and IMU-only height hold, or a longer coasting memory) was not tried and would need its own plan.

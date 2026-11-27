@@ -1,0 +1,71 @@
+{
+  "version": 3,
+  "note": "Amendment 2. Runs 1 and 2 (reports_v7/kinematic_week1_v1.md, kinematic_week1_v2.md) did not meet the rule. Diagnosis from run 2: the clean window-maximum residual is 9-10 m even at wind sigma 0, which is the GPS error itself (several metres, correlated over seconds) and a fixed start offset; weak takeovers (< 0.15 m/s^2) move the fix only a few metres in the window. Change, one statistic and nothing else: the residual is first reduced by its own mean over the quiet start [5, 15) s (before the earliest possible onset; causal, frozen after 15 s) and then averaged over a trailing 3 s. Kinematic estimator, command model, grids, window, rule unchanged. Fresh seed block 98100, committed before it is generated. Third look at the same question: reported as such.",
+  "command_model": {
+    "lag_s": 1.0,
+    "wind_tau_s": 20.0,
+    "stream": [
+      23
+    ],
+    "columns": [
+      "cmd_vn_mps",
+      "cmd_ve_mps",
+      "cmd_vd_mps"
+    ]
+  },
+  "wind_sigma_mps": [
+    0.0,
+    0.3,
+    1.0
+  ],
+  "T_ref_s": [
+    30.0,
+    100.0,
+    null
+  ],
+  "init_s": 5.0,
+  "kinematic": {
+    "sigma_acc": 0.3,
+    "sigma_bias_walk": 0.01,
+    "cmd_var_floor": 0.1,
+    "lag_comp_s": 1.0
+  },
+  "data": {
+    "seed_base": 98100,
+    "platforms": [
+      "multirotor_hover",
+      "multirotor_maneuver",
+      "fixed_wing",
+      "large_slow"
+    ],
+    "n_clean": 40,
+    "n_consistent_takeover": 20,
+    "n_ramp": 20,
+    "imu_grades": [
+      "consumer",
+      "tactical"
+    ],
+    "quiet_from": "configs/sim_v5.json"
+  },
+  "window_s": 20.0,
+  "pseudo_onset_uniform_s": [
+    15.0,
+    35.0
+  ],
+  "pseudo_onset_seed": 98199,
+  "rule": {
+    "metric": "AUC of window-max residual, consistent takeover vs clean",
+    "threshold": 0.9,
+    "platforms_required": 3,
+    "of": 4,
+    "condition": "wind_sigma 0.3, consumer grade, at least one T_ref"
+  },
+  "if_rule_not_met": "Weeks 2-5 not started; report as is",
+  "stat": {
+    "baseline_s": [
+      5.0,
+      15.0
+    ],
+    "smooth_s": 3.0
+  }
+}

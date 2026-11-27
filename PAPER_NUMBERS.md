@@ -59,3 +59,48 @@ Matched level: threshold with a 95% Poisson upper bound of at most 1 FA/h on an 
 ## CODE_IMPROVEMENT_TODO (simulated, validation)
 - Part A corrections, old and new values: reports_v7/part_a_corrections.md (results/before_part_a, results/v7_*_val.json).
 - B5, without const_diff_m: consistent takeover 0.379 against 0.571, detection 0.832 against 0.877 (results/part_b.json).
+
+## Kinematic estimator Week 3 (2026-11-23, simulated; results/kinematic_week3_test.json, reports_v7/kinematic_week3_test.md; paper Section V-G, Table "kinematic estimator")
+World: sim_v4 builder with the v5 quiet block, consumer IMU, command stream (wind 0.3 m/s, lag 1.0 s assumed). Sealed test: 1,120 attacked sessions (7 types x 160), 83.3 clean hours; weak test separate (few clean hours, upper FA bound about 2.6/h).
+- Set A (18 GPS features after Spearman cleanup; 2 of 20 dropped): LightGBM detection 0.849, consistent takeover 0.406, slow CT 0.348, FA 0.11/h (upper 0.21).
+- Set B (A + 8 kinematic estimator features, rule-accepted): LightGBM 0.965 / 0.787 / 0.609, FA 0.91/h (upper 1.14), precision 0.934, F1 0.949, PR-AUC 0.938; locked v4 ensemble 0.950 / 0.769 / 0.580, FA 0.61/h (upper 0.80).
+- Set C (B + clock; not accepted on validation): LightGBM 0.963 / 0.769 / 0.594, FA 0.67/h; ensemble 0.944 / 0.756 / 0.551, FA 0.46/h (upper 0.63).
+- Measured: overall detection 0.97; consistent takeover 0.787; slow consistent takeover 0.609; FA 0.91/h (B, LightGBM).
+- Not claimed: corridor bound (32 of 160 ramps exceed it, up to 21.1 m), gate skipping the classifier, clock features help, any hardware result.
+- Precision and F1 depend on the clean/attacked ratio (9 clean false-alarm events vs 1,120 attacked sessions for A/LightGBM). Do not compare the 0.994 of the original simulator with 0.965 here: different worlds (the first is sim_v3 without matched-power attackers or the realistic IMU).
+
+## Week 3 follow-ups (results/kinematic_week3_followup.json, reports_v7/kinematic_week3_followup.md; paper Section V-G)
+- Attribution (validation, exploratory): A 0.44 CT / 0.18 weak CT; A + {magnitude, rate, CUSUM, variance} 0.78 / 0.70 at 0.55 FA/h hold-out; B 0.78 / 0.72 at 0.96; A + {baro_vs_gps_alt, imu_vs_gps_accel} 0.50 / 0.23. Main validation CT has n = 18, so differences under 0.1 are noise.
+- FA fix on sim_t3_test2 (set B, LightGBM; 41.7 clean h): F0 locked 1.66/h (upper 2.10), det 0.970, CT 0.831; F1 0.67 (0.97), 0.961, 0.787; F2 1.15 (1.53), 0.965, 0.806; F3 0.50 (0.77), 0.960, 0.781. None accepted. F0 on the sealed test was 0.91/h: false-alarm rates differ by nearly 2x between fresh sets.
+- Robustness (80 CT sessions per scenario; kinematic estimator assumes lag 1.0 s, wind 0.3): B CT / FA per hour: lag 0.5 s 0.89 / 1.9; lag 1.5 s 0.86 / 3.5 (rule: fails narrowly); wind 0.6 0.78 / 19.2; wind 1.0 0.80 / 106. A: FA 0.12-0.55. B with threshold recalibrated on half the scenario's clean sessions: FA 0.4-0.7, CT 0.74 (lag 0.5), 0.73 (lag 1.5), 0.50 (wind 0.6), 0.33 (wind 1.0).
+
+## Phase 1.2 (exploratory, validation sets; `reports_v7/phase12.md`, `results/phase12.json`)
+LightGBM, persistence 5. Detection / consistent takeover (95% CI) / hold-out FA/h: X (the four layer-1 statistics of [12], repo reading) 0.45 / 0.00 (0.00-0.18) / 0.36; RX (12 receiver observables) 0.60 / 0.44 / 0.91; X+RX 0.70 / 0.44 / 0.89; A 0.85 / 0.44 / 0.43; B 0.97 / 0.78 (0.55-0.91) / 0.96. Table 2 of [12] was not checked against the paper.
+
+## Phase 2A: Nayfeh clean streams + injected attacks (`reports_v7/nayfeh_hybrid.md`, `results/nayfeh_hybrid.json`)
+Receiver files hold only position/velocity/DOP/sats (no IMU, baro, C/N0, commands). Six receiver-available features, LightGBM trained and calibrated on simulation, frozen. Real clean 0.95 h: 0 false-alarm events (upper 95% 3.89/h). Detection 0.00 on 1176 hybrid sessions (CT 840, step 168, ramp 168; upper bound 0.01); the same model on simulated validation detects 0.04. Uninformative for detection: position+velocity+DOP alone do not separate these attacks from benign jumps.
+
+## Stack (Step 1), sealed sim_t3_test3 (`results/stack_test.json`, `results/stack_val.json`, `configs/locked_stack.json`)
+Locked LightGBM/B: det 0.973, CT 0.83, FA 1.25 (up 1.64), delay 1.8/14.8; stack default: 0.971, 0.83, 1.49; stack tuned (k 4): 0.952, 0.83, 0.53 (up 0.80), delay 2.4/15.0. Validation: 0.968/0.960/0.913, CT 0.78/0.78/0.72. Comment 4 (slow CT withheld): <0.10 oc 0.58 vs bin 0.61; 0.10-0.15 oc 0.78 vs bin 0.63; >=0.15 oc 0.94 vs bin 0.88; FA 0.89 vs 0.58 (not equal FA). Comment 1c: X (Xie layer-1) det 0.43, CT 0.00, FA 0.26; B 0.97, 0.83, 1.25.
+
+## PX4 ULog hybrid evaluation (`results/px4_hybrid_eval.json`, `reports_v7/px4_hybrid_eval.md`, plan `configs/px4_hybrid_eval_plan.json`)
+Frozen tuned stack (locked_stack.json, k 4, threshold 0.880 from the simulated calibration split), no refit or recalibration on PX4 data; 10 of 26 features zero-filled (no C/N0, clock or lock fields in PX4 logs). Attacks injected on the GPS stream only; IMU, barometer, attitude and commands are the recorded ones.
+**Provenance caveats:** only one segment has real GPS: `2eb639d6`, 77 s (1.3 min), a single outdoor flight. It is an end-to-end flight-stack proof of concept, not a statistical real-hardware benchmark. The other 24 segments (118.8 min) come from autopilot simulation (SITL and HITL/SIH with hdop 0 and constant satellites), so their IMU, barometer and commands are simulated. Multi-hour real-hardware evaluation is scoped to Cube Orange DataFlash recordings.
+- Real GPS (28 attacked sessions, 0.02 clean h): detection 0.89 (0.73-0.96); consistent takeover 0.85 (0.64-0.95), below 0.15 m/s^2 0.62 (0.31-0.86, n 8); ramp 1.00, step 1.00 (n 4 each); F1 0.94; delay median 12.9 s, p90 15.9 s; FA 0 events, upper bound 198/h (uninformative).
+- Simulated GPS, all 24 segments (672 attacked, 1.91 clean h): detection 0.80 (0.77-0.83); CT 0.79; ramp 0.79; step 0.86; F1 0.86; PR-AUC 0.935; FA 44 events, 23.0/h (upper 30.9), almost all from the four divergent logs; delay median 13.1 s, p90 68.0 s.
+- Simulated GPS, 20 convergent segments (560 attacked, 1.55 clean h; excludes 834bb031, bb622592, d146fd4e, ec6f3963 pre-identified from the unedited kinematic estimator residual): detection 0.84 (0.81-0.87); CT 0.81; CT < 0.15 m/s^2 0.54 (0.47-0.62); CT >= 0.15 0.98; ramp 0.90; step 0.99; F1 0.91; PR-AUC 0.980; FA 1 event, 0.65/h (upper 3.59); delay median 12.7 s, p90 37.7 s.
+
+## Row-level PR-AUC, sealed sim_t3_test3, clean rows + consistent takeover (`paper/figs/fig_pr_curves.png`)
+X (layer-1 statistics of [12]) 0.04; A 0.51; B locked LightGBM 0.71; tuned stack 0.73. Row-level; feature-set variants, not re-implemented baselines.
+
+## Same search for all methods, sealed sim_t3_test4 (`reports_v7/baselines_tuned.md`, `results/baselines_tuned.json`, plan `configs/baselines_tuned_plan.json`)
+Detection / CT / slow CT / FA/h (upper) / delay med-p90: B default k5 0.966 / 0.81 / 0.59 / 1.10 (1.47) / 1.8-14.5; B tuned k1 0.952 / 0.79 / 0.56 / 0.82 (1.14) / 2.3-14.2; Xie layer-1 + tuned LightGBM k2 0.489 / 0.01 / 0.02 / 0.86 (1.20); Gormus features + tuned XGBoost k5 0.316 / 0.23 / 0.23 / 2.16 (2.66); Gormus default 0.224 / 0.21 / 0.19 / 1.54; KF innovation (untuned, threshold only) k1 0.838 / 0.01 / 0.00 / 0.46 (0.71). Feature-set variants in our pipeline, not full re-implementations; Xie layer 2 not included.
+
+## Event-based false-alarm ratio FAR_event = 100*FP/(TP+FP) = 100 - precision (`results/far_event.json`, from saved counts, no retraining)
+FP = clean false-alarm events, TP = detected attacked sessions; ratio-dependent (false discovery ratio), always reported with FA/h.
+sim_t3_test3: B locked 4.6% (1.25/h), stack default 5.4% (1.49/h), stack tuned 2.0% (0.53/h); Xie layer-1 stats 2.2% (0.26/h, CT 0.00).
+sim_t3_test4: B default 4.1% (1.10/h), B tuned 3.1% (0.82/h), Xie12 6.2%, Gormus13 20.3% (2.16/h), KF14 2.0% (0.46/h; CT 0.01).
+PX4: real GPS 0.0% (25 TP, 0 FP, 0.02 clean h: uninformative), simulated GPS all 7.6% (23.0/h), convergent 0.2% (0.65/h).
+Validation (phase12): X 9.5%, RX 20.2%, X+RX 12.9%, A 0.9%, B 10.9%.
+Note: the 6.6% quoted in the plan is 100 - 93.4 from the older sim_t3_test; each set has its own value.
+Terminology: the paper now says "kinematic consistency estimator / features" instead of "kinematic consistency estimator"; the code keeps the names kinematic estimator.py, kinematic_features.py.

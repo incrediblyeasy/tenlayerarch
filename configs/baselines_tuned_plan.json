@@ -1,0 +1,18 @@
+{
+ "version": 1,
+ "note": "Journal revision, comments 1b and 3e: the same hyperparameter search for our model and the re-implemented comparison detectors. Written before sim_t4 is generated and before any tuned baseline is scored.",
+ "data": {
+  "tuning_and_calibration": "training and calibration splits of sim_t3_val (as for the stack)",
+  "sealed": "sim_t3_test4: python -m ten_layer_detector.world_v4 --out datasets/sim_t3_test4 --seed 161000 --n-clean 750 --n-per-attack 40 --quiet-json configs/sim_v5.json --commands-json configs/kinematic_week3_plan.json; opened once"
+ },
+ "search": "Optuna TPE, 30 trials per method, seed 0; objective = mean row-level average precision over 3 session-grouped folds of the training split (fold = hash of the session index, as in v9_stack); each trial refits on two folds and scores the third. Persistence k in 1..10 chosen afterwards on the calibration split (highest detection of attacked sessions at 0.5 FA/h; ties: lower median delay)",
+ "methods": {
+  "B_default": "locked LightGBM on set B (31 leaves, lr 0.1, 200 trees), persistence 5: the reference already reported",
+  "B_tuned": "LightGBM on set B, tuned: num_leaves 15-127, max_depth 3-10, learning_rate 0.01-0.2 (log), min_child_samples 10-100, subsample 0.6-1, colsample_bytree 0.6-1, reg_lambda and reg_alpha 1e-3-10 (log); n_estimators 200",
+  "Xie12": "the four layer-1 window statistics of [12] (baselines/xie_layer1.py) with a LightGBM tuned in the same space as B_tuned. The cascade thresholds of its second layer are not part of this study",
+  "Gormus13": "the 16 features of baselines/gormus_full.py with XGBoost: n_estimators 50-400, max_depth 3-10, learning_rate 0.01-0.3 (log), subsample 0.6-1, colsample_bytree 0.6-1, min_child_weight 1-20, reg_lambda 1e-3-10 (log), after a StandardScaler",
+  "KF14": "generic Kalman-innovation statistic (x2_nis_window): it has no model parameters, only the threshold; it is calibrated by the clean-flight rule and listed untuned"
+ },
+ "reported": "per method on the sealed set: detection overall and for consistent takeover (Wilson 95%), slow consistent takeover (< 0.15 m/s^2), precision, F1, row PR-AUC, false alarms per hour with Poisson 95% upper bound, delay median and p90; selected hyperparameters; trial history. No accept rule, no ranking claim beyond overlapping intervals.",
+ "output": ["results/baselines_tuned.json", "reports_v7/baselines_tuned.md"]
+}

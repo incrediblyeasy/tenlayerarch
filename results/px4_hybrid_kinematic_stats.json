@@ -1,0 +1,830 @@
+{
+ "logs": [
+  {
+   "log": "05873753-2643-41c3-90da-4d8a5c4ec471",
+   "ver_hw": "PX4_SITL",
+   "duration_s": 78.948,
+   "setpoint_source": "vehicle_local_position_setpoint",
+   "segments": [
+    {
+     "session_id": "05873753-2643-41c3-90da-4d8a5c4ec471_s0",
+     "start_s": 0.1000000000003638,
+     "duration_s": 74.3
+    }
+   ],
+   "gps_provenance": "simulated_gps"
+  },
+  {
+   "log": "2e7c33db-0f79-44b2-8ea8-9d434b3dfc6a",
+   "ver_hw": "PX4_FMU_V3",
+   "duration_s": 109.939835,
+   "setpoint_source": "vehicle_local_position_setpoint",
+   "segments": [
+    {
+     "session_id": "2e7c33db-0f79-44b2-8ea8-9d434b3dfc6a_s0",
+     "start_s": 0.900000000000091,
+     "duration_s": 106.4
+    }
+   ],
+   "gps_provenance": "simulated_gps",
+   "time_check": {
+    "offset_s": 1751092.4659032046,
+    "rate_ppm": -33.56318082570198,
+    "jitter_s": 0.001981349243370542,
+    "max_abs_residual_s": 0.015881277387961745
+   }
+  },
+  {
+   "log": "2eb639d6-3086-4425-a241-003bcf67be91",
+   "ver_hw": "PX4_FMU_V3",
+   "duration_s": 82.163934,
+   "setpoint_source": "vehicle_local_position_setpoint",
+   "segments": [
+    {
+     "session_id": "2eb639d6-3086-4425-a241-003bcf67be91_s0",
+     "start_s": 0.8000000000000114,
+     "duration_s": 77.0
+    }
+   ],
+   "gps_provenance": "real_gps",
+   "time_check": {
+    "offset_s": 1761862767.7979648,
+    "rate_ppm": -117.86566304428092,
+    "jitter_s": 0.002317840573268252,
+    "max_abs_residual_s": 0.007403373718261719
+   }
+  },
+  {
+   "log": "3881f022-4bdd-4df1-bec7-34c49515c49d",
+   "ver_hw": "PX4_SITL",
+   "duration_s": 570.876,
+   "setpoint_source": "vehicle_local_position_setpoint",
+   "segments": [
+    {
+     "session_id": "3881f022-4bdd-4df1-bec7-34c49515c49d_s0",
+     "start_s": 0.09999999999990905,
+     "duration_s": 565.9
+    }
+   ],
+   "gps_provenance": "simulated_gps"
+  },
+  {
+   "log": "3a88d5e1-a8b3-45db-8628-65593083b667",
+   "ver_hw": "PX4_FMU_V3",
+   "duration_s": 149.549354,
+   "setpoint_source": "vehicle_local_position_setpoint",
+   "segments": [
+    {
+     "session_id": "3a88d5e1-a8b3-45db-8628-65593083b667_s0",
+     "start_s": 0.10000000000002274,
+     "duration_s": 107.60000000000001
+    }
+   ],
+   "gps_provenance": "simulated_gps",
+   "time_check": {
+    "offset_s": 1750291.995418718,
+    "rate_ppm": -28.273590407801308,
+    "jitter_s": 0.0015754675465379441,
+    "max_abs_residual_s": 0.004014302510768175
+   }
+  },
+  {
+   "log": "3c13fe34-5afa-4794-b08a-07bb187ceb25",
+   "ver_hw": "PX4_SITL",
+   "duration_s": 319.972,
+   "setpoint_source": "vehicle_local_position_setpoint",
+   "segments": [
+    {
+     "session_id": "3c13fe34-5afa-4794-b08a-07bb187ceb25_s0",
+     "start_s": 0.1000000000003638,
+     "duration_s": 314.3
+    }
+   ],
+   "gps_provenance": "simulated_gps"
+  },
+  {
+   "log": "6ab00b31-7743-460a-9abc-ce9e37dd6aaf",
+   "ver_hw": "PX4_FMU_V5",
+   "duration_s": 18.964471,
+   "setpoint_source": "vehicle_local_position_setpoint",
+   "segments": [],
+   "gps_provenance": "real_gps",
+   "skipped": "shorter than the minimum segment"
+  },
+  {
+   "log": "784bf401-62a0-4f5e-8adf-f9fc88a69a37",
+   "ver_hw": "PX4_FMU_V3",
+   "duration_s": 9.868363,
+   "setpoint_source": "trajectory_setpoint",
+   "segments": [],
+   "gps_provenance": "simulated_gps",
+   "skipped": "shorter than the minimum segment"
+  },
+  {
+   "log": "78d7daaa-962b-4947-9027-f30324aa02c7",
+   "ver_hw": "PX4_FMU_V3",
+   "duration_s": 526.805942,
+   "setpoint_source": "vehicle_local_position_setpoint",
+   "segments": [
+    {
+     "session_id": "78d7daaa-962b-4947-9027-f30324aa02c7_s0",
+     "start_s": 0.09999999999990905,
+     "duration_s": 517.4
+    }
+   ],
+   "gps_provenance": "simulated_gps",
+   "time_check": {
+    "offset_s": 1749656.90867463,
+    "rate_ppm": -35.21478749357598,
+    "jitter_s": 0.0018346278698105423,
+    "max_abs_residual_s": 0.019847579766064882
+   }
+  },
+  {
+   "log": "834bb031-810c-4ae8-8711-7d4ae1280907",
+   "ver_hw": "PX4_SITL",
+   "duration_s": 659.928,
+   "setpoint_source": "vehicle_local_position_setpoint",
+   "segments": [
+    {
+     "session_id": "834bb031-810c-4ae8-8711-7d4ae1280907_s0",
+     "start_s": 0.1000000000003638,
+     "duration_s": 657.6
+    }
+   ],
+   "gps_provenance": "simulated_gps"
+  },
+  {
+   "log": "84a249bd-21d9-426b-bb63-4d572d96ace7",
+   "ver_hw": "PX4_FMU_V5",
+   "duration_s": 10.965495,
+   "setpoint_source": "trajectory_setpoint",
+   "segments": [],
+   "gps_provenance": "real_gps",
+   "skipped": "shorter than the minimum segment"
+  },
+  {
+   "log": "8fa8fcc6-5217-4ac2-8a0b-e90f1f4ffba2",
+   "ver_hw": "PX4_SITL",
+   "duration_s": 247.868,
+   "setpoint_source": "vehicle_local_position_setpoint",
+   "segments": [
+    {
+     "session_id": "8fa8fcc6-5217-4ac2-8a0b-e90f1f4ffba2_s0",
+     "start_s": 0.1000000000003638,
+     "duration_s": 225.8
+    }
+   ],
+   "gps_provenance": "simulated_gps"
+  },
+  {
+   "log": "92729e15-d1c3-499d-9458-f606e387e0a5",
+   "ver_hw": "PX4_SITL",
+   "duration_s": 51.988,
+   "setpoint_source": "vehicle_local_position_setpoint",
+   "segments": [],
+   "gps_provenance": "simulated_gps",
+   "skipped": "shorter than the minimum segment"
+  },
+  {
+   "log": "9c384bc6-137a-46fb-9f32-0b51ef84b22b",
+   "ver_hw": "PX4_SITL",
+   "duration_s": 570.952,
+   "setpoint_source": "vehicle_local_position_setpoint",
+   "segments": [
+    {
+     "session_id": "9c384bc6-137a-46fb-9f32-0b51ef84b22b_s0",
+     "start_s": 0.09999999999990905,
+     "duration_s": 565.7
+    }
+   ],
+   "gps_provenance": "simulated_gps"
+  },
+  {
+   "log": "a1bb3d67-848d-4764-a871-72d17478b95b",
+   "ver_hw": "PX4_FMU_V3",
+   "duration_s": 138.973713,
+   "setpoint_source": "vehicle_local_position_setpoint",
+   "segments": [
+    {
+     "session_id": "a1bb3d67-848d-4764-a871-72d17478b95b_s0",
+     "start_s": 2.300000000000182,
+     "duration_s": 131.1
+    }
+   ],
+   "gps_provenance": "simulated_gps",
+   "time_check": {
+    "offset_s": 1750983.4134493996,
+    "rate_ppm": -35.99369909801364,
+    "jitter_s": 0.00201836450310225,
+    "max_abs_residual_s": 0.021042403765022755
+   }
+  },
+  {
+   "log": "a334942c-cfd1-4a0f-9ab9-faf357b8f148",
+   "ver_hw": "PX4_FMU_V3",
+   "duration_s": 61.959047,
+   "setpoint_source": "vehicle_local_position_setpoint",
+   "segments": [],
+   "gps_provenance": "simulated_gps",
+   "skipped": "shorter than the minimum segment"
+  },
+  {
+   "log": "a3dc824f-c1ae-49fa-84cc-dd10ef9e44c0",
+   "ver_hw": "PX4_SITL",
+   "duration_s": 353.928,
+   "setpoint_source": "vehicle_local_position_setpoint",
+   "segments": [
+    {
+     "session_id": "a3dc824f-c1ae-49fa-84cc-dd10ef9e44c0_s0",
+     "start_s": 0.1000000000003638,
+     "duration_s": 71.7
+    },
+    {
+     "session_id": "a3dc824f-c1ae-49fa-84cc-dd10ef9e44c0_s1",
+     "start_s": 79.0,
+     "duration_s": 169.0
+    },
+    {
+     "session_id": "a3dc824f-c1ae-49fa-84cc-dd10ef9e44c0_s2",
+     "start_s": 272.0,
+     "duration_s": 76.60000000000001
+    }
+   ],
+   "gps_provenance": "simulated_gps"
+  },
+  {
+   "log": "a7494ba8-35db-47ef-8834-e028a1995363",
+   "ver_hw": "PX4_FMU_V5",
+   "duration_s": 12.993483,
+   "setpoint_source": "trajectory_setpoint",
+   "segments": [],
+   "gps_provenance": "real_gps",
+   "skipped": "shorter than the minimum segment"
+  },
+  {
+   "log": "b586564f-8fe1-462e-b4e0-480775aa049b",
+   "ver_hw": "PX4_FMU_V3",
+   "duration_s": 270.897281,
+   "setpoint_source": "vehicle_local_position_setpoint",
+   "segments": [
+    {
+     "session_id": "b586564f-8fe1-462e-b4e0-480775aa049b_s0",
+     "start_s": 0.1000000000003638,
+     "duration_s": 265.90000000000003
+    }
+   ],
+   "gps_provenance": "simulated_gps",
+   "time_check": {
+    "offset_s": 1738257.7947134797,
+    "rate_ppm": -35.01252994408954,
+    "jitter_s": 0.0024921615027881797,
+    "max_abs_residual_s": 0.035822815261781216
+   }
+  },
+  {
+   "log": "bb622592-e5db-48db-b1b9-11752ebed06d",
+   "ver_hw": "PX4_SITL",
+   "duration_s": 86.924,
+   "setpoint_source": "vehicle_local_position_setpoint",
+   "segments": [
+    {
+     "session_id": "bb622592-e5db-48db-b1b9-11752ebed06d_s0",
+     "start_s": 0.1000000000003638,
+     "duration_s": 82.30000000000001
+    }
+   ],
+   "gps_provenance": "simulated_gps"
+  },
+  {
+   "log": "bcf10a06-cf5c-4109-b1e5-9c4fc9dee90d",
+   "ver_hw": "PX4_SITL",
+   "duration_s": 191.968,
+   "setpoint_source": "vehicle_local_position_setpoint",
+   "segments": [
+    {
+     "session_id": "bcf10a06-cf5c-4109-b1e5-9c4fc9dee90d_s0",
+     "start_s": 0.1000000000003638,
+     "duration_s": 187.0
+    }
+   ],
+   "gps_provenance": "simulated_gps"
+  },
+  {
+   "log": "be2cf37a-364b-4276-a699-14c4f722eb77",
+   "ver_hw": "PX4_FMU_V3",
+   "duration_s": 9.884452,
+   "setpoint_source": "trajectory_setpoint",
+   "segments": [],
+   "gps_provenance": "simulated_gps",
+   "skipped": "shorter than the minimum segment"
+  },
+  {
+   "log": "d146fd4e-ec78-46c9-98b8-0aaea7f8dc2a",
+   "ver_hw": "PX4_SITL",
+   "duration_s": 77.948,
+   "setpoint_source": "vehicle_local_position_setpoint",
+   "segments": [
+    {
+     "session_id": "d146fd4e-ec78-46c9-98b8-0aaea7f8dc2a_s0",
+     "start_s": 0.1000000000003638,
+     "duration_s": 73.0
+    }
+   ],
+   "gps_provenance": "simulated_gps"
+  },
+  {
+   "log": "d3a71cc5-ffd0-4916-a32c-85a6b7f76dd6",
+   "ver_hw": "PX4_FMU_V5",
+   "duration_s": 10.958534,
+   "setpoint_source": "trajectory_setpoint",
+   "segments": [],
+   "gps_provenance": "real_gps",
+   "skipped": "shorter than the minimum segment"
+  },
+  {
+   "log": "df746f30-afaa-4bd9-8476-806d59795036",
+   "ver_hw": "PX4_SITL",
+   "duration_s": 319.928,
+   "setpoint_source": "vehicle_local_position_setpoint",
+   "segments": [
+    {
+     "session_id": "df746f30-afaa-4bd9-8476-806d59795036_s0",
+     "start_s": 0.09999999999854481,
+     "duration_s": 315.3
+    }
+   ],
+   "gps_provenance": "simulated_gps"
+  },
+  {
+   "log": "e39b04bf-9c76-4ad1-8c58-6c84c35bc067",
+   "ver_hw": "PX4_SITL",
+   "duration_s": 569.908,
+   "setpoint_source": "vehicle_local_position_setpoint",
+   "segments": [
+    {
+     "session_id": "e39b04bf-9c76-4ad1-8c58-6c84c35bc067_s0",
+     "start_s": 0.1000000000003638,
+     "duration_s": 565.2
+    }
+   ],
+   "gps_provenance": "simulated_gps"
+  },
+  {
+   "log": "e4728d43-d601-421b-b99d-ca36b772459a",
+   "ver_hw": "PX4_FMU_V3",
+   "duration_s": 110.955769,
+   "setpoint_source": "vehicle_local_position_setpoint",
+   "segments": [
+    {
+     "session_id": "e4728d43-d601-421b-b99d-ca36b772459a_s0",
+     "start_s": 0.2999999999999545,
+     "duration_s": 103.2
+    }
+   ],
+   "gps_provenance": "simulated_gps",
+   "time_check": {
+    "offset_s": 1750381.4990527877,
+    "rate_ppm": -41.86184862497999,
+    "jitter_s": 0.002137406831894154,
+    "max_abs_residual_s": 0.024185036774724722
+   }
+  },
+  {
+   "log": "ec6f3963-c1bf-4195-89ad-51cdf2eb58b6",
+   "ver_hw": "PX4_SITL",
+   "duration_s": 540.98,
+   "setpoint_source": "vehicle_local_position_setpoint",
+   "segments": [
+    {
+     "session_id": "ec6f3963-c1bf-4195-89ad-51cdf2eb58b6_s0",
+     "start_s": 0.09999999999990905,
+     "duration_s": 535.7
+    }
+   ],
+   "gps_provenance": "simulated_gps"
+  },
+  {
+   "log": "f2a396e0-17bb-44a9-aa2e-745b22e2f827",
+   "ver_hw": "PX4_FMU_V3",
+   "duration_s": 144.969536,
+   "setpoint_source": "vehicle_local_position_setpoint",
+   "segments": [
+    {
+     "session_id": "f2a396e0-17bb-44a9-aa2e-745b22e2f827_s0",
+     "start_s": 0.20000000000004547,
+     "duration_s": 123.2
+    }
+   ],
+   "gps_provenance": "simulated_gps",
+   "time_check": {
+    "offset_s": 1751109.177937287,
+    "rate_ppm": -21.606757413028532,
+    "jitter_s": 0.004866643172257307,
+    "max_abs_residual_s": 0.07139737182296813
+   }
+  },
+  {
+   "log": "fbbec1fe-adff-4eec-96be-eb4f1af30366",
+   "ver_hw": "PX4_FMU_V3",
+   "duration_s": 1306.960476,
+   "setpoint_source": "vehicle_local_position_setpoint",
+   "segments": [
+    {
+     "session_id": "fbbec1fe-adff-4eec-96be-eb4f1af30366_s0",
+     "start_s": 1.7999999999992724,
+     "duration_s": 206.5
+    },
+    {
+     "session_id": "fbbec1fe-adff-4eec-96be-eb4f1af30366_s1",
+     "start_s": 212.79999999999927,
+     "duration_s": 1087.4
+    }
+   ],
+   "gps_provenance": "simulated_gps",
+   "time_check": {
+    "offset_s": 1749212.727309367,
+    "rate_ppm": -29.768819835851446,
+    "jitter_s": 0.08983592614189916,
+    "max_abs_residual_s": 4.57968489266932
+   }
+  }
+ ],
+ "segments": [
+  {
+   "session_id": "05873753-2643-41c3-90da-4d8a5c4ec471_s0",
+   "start_s": 0.1000000000003638,
+   "duration_s": 74.19999999999982,
+   "log": "05873753-2643-41c3-90da-4d8a5c4ec471",
+   "ver_hw": "PX4_SITL",
+   "gps_provenance": "simulated_gps",
+   "nonfinite": 0,
+   "resid_mean_m": 6.311032181556779,
+   "resid_p95_m": 12.698395189214041,
+   "resid_max_m": 13.855320208213746,
+   "cusum_end": 0.0,
+   "frac_above_k": 0.17200674536256325,
+   "clean": true
+  },
+  {
+   "session_id": "2e7c33db-0f79-44b2-8ea8-9d434b3dfc6a_s0",
+   "start_s": 0.900000000000091,
+   "duration_s": 106.29999999999995,
+   "log": "2e7c33db-0f79-44b2-8ea8-9d434b3dfc6a",
+   "ver_hw": "PX4_FMU_V3",
+   "gps_provenance": "simulated_gps",
+   "nonfinite": 0,
+   "resid_mean_m": 0.16152997604408556,
+   "resid_p95_m": 0.22577145017596106,
+   "resid_max_m": 1.3740843059096155,
+   "cusum_end": 0.0,
+   "frac_above_k": 0.0,
+   "clean": true
+  },
+  {
+   "session_id": "2eb639d6-3086-4425-a241-003bcf67be91_s0",
+   "start_s": 0.8000000000000114,
+   "duration_s": 76.89999999999998,
+   "log": "2eb639d6-3086-4425-a241-003bcf67be91",
+   "ver_hw": "PX4_FMU_V3",
+   "gps_provenance": "real_gps",
+   "nonfinite": 0,
+   "resid_mean_m": 1.6303384104021477,
+   "resid_p95_m": 3.1394634811415694,
+   "resid_max_m": 3.8102011256283235,
+   "cusum_end": 0.0,
+   "frac_above_k": 0.0,
+   "clean": true
+  },
+  {
+   "session_id": "3881f022-4bdd-4df1-bec7-34c49515c49d_s0",
+   "start_s": 0.09999999999990905,
+   "duration_s": 565.8000000000002,
+   "log": "3881f022-4bdd-4df1-bec7-34c49515c49d",
+   "ver_hw": "PX4_SITL",
+   "gps_provenance": "simulated_gps",
+   "nonfinite": 0,
+   "resid_mean_m": 1.9063291961815156,
+   "resid_p95_m": 4.518821263631492,
+   "resid_max_m": 6.4655826277588595,
+   "cusum_end": 0.0,
+   "frac_above_k": 0.0,
+   "clean": true
+  },
+  {
+   "session_id": "3a88d5e1-a8b3-45db-8628-65593083b667_s0",
+   "start_s": 0.10000000000002274,
+   "duration_s": 107.5,
+   "log": "3a88d5e1-a8b3-45db-8628-65593083b667",
+   "ver_hw": "PX4_FMU_V3",
+   "gps_provenance": "simulated_gps",
+   "nonfinite": 0,
+   "resid_mean_m": 0.22333699316915928,
+   "resid_p95_m": 0.45985556036463193,
+   "resid_max_m": 1.445875955560627,
+   "cusum_end": 0.0,
+   "frac_above_k": 0.0,
+   "clean": true
+  },
+  {
+   "session_id": "3c13fe34-5afa-4794-b08a-07bb187ceb25_s0",
+   "start_s": 0.1000000000003638,
+   "duration_s": 314.1999999999998,
+   "log": "3c13fe34-5afa-4794-b08a-07bb187ceb25",
+   "ver_hw": "PX4_SITL",
+   "gps_provenance": "simulated_gps",
+   "nonfinite": 0,
+   "resid_mean_m": 1.590629863798092,
+   "resid_p95_m": 4.1659954199328375,
+   "resid_max_m": 6.048165686985613,
+   "cusum_end": 0.0,
+   "frac_above_k": 0.0,
+   "clean": true
+  },
+  {
+   "session_id": "78d7daaa-962b-4947-9027-f30324aa02c7_s0",
+   "start_s": 0.09999999999990905,
+   "duration_s": 517.3000000000002,
+   "log": "78d7daaa-962b-4947-9027-f30324aa02c7",
+   "ver_hw": "PX4_FMU_V3",
+   "gps_provenance": "simulated_gps",
+   "nonfinite": 0,
+   "resid_mean_m": 0.9170229108349521,
+   "resid_p95_m": 1.0821584028930977,
+   "resid_max_m": 1.3457267168298352,
+   "cusum_end": 0.0,
+   "frac_above_k": 0.0,
+   "clean": true
+  },
+  {
+   "session_id": "834bb031-810c-4ae8-8711-7d4ae1280907_s0",
+   "start_s": 0.1000000000003638,
+   "duration_s": 657.5,
+   "log": "834bb031-810c-4ae8-8711-7d4ae1280907",
+   "ver_hw": "PX4_SITL",
+   "gps_provenance": "simulated_gps",
+   "nonfinite": 0,
+   "resid_mean_m": 323.6649746306393,
+   "resid_p95_m": 349.66584489347184,
+   "resid_max_m": 352.2236401188421,
+   "cusum_end": 201376.51344222797,
+   "frac_above_k": 1.0,
+   "clean": false
+  },
+  {
+   "session_id": "8fa8fcc6-5217-4ac2-8a0b-e90f1f4ffba2_s0",
+   "start_s": 0.1000000000003638,
+   "duration_s": 225.69999999999982,
+   "log": "8fa8fcc6-5217-4ac2-8a0b-e90f1f4ffba2",
+   "ver_hw": "PX4_SITL",
+   "gps_provenance": "simulated_gps",
+   "nonfinite": 0,
+   "resid_mean_m": 2.497683165659375,
+   "resid_p95_m": 4.796293100631201,
+   "resid_max_m": 5.567096495925713,
+   "cusum_end": 0.0,
+   "frac_above_k": 0.0,
+   "clean": true
+  },
+  {
+   "session_id": "9c384bc6-137a-46fb-9f32-0b51ef84b22b_s0",
+   "start_s": 0.09999999999990905,
+   "duration_s": 565.5999999999999,
+   "log": "9c384bc6-137a-46fb-9f32-0b51ef84b22b",
+   "ver_hw": "PX4_SITL",
+   "gps_provenance": "simulated_gps",
+   "nonfinite": 0,
+   "resid_mean_m": 1.9633838701164656,
+   "resid_p95_m": 4.539576107816403,
+   "resid_max_m": 6.4341287816558115,
+   "cusum_end": 0.0,
+   "frac_above_k": 0.0,
+   "clean": true
+  },
+  {
+   "session_id": "a1bb3d67-848d-4764-a871-72d17478b95b_s0",
+   "start_s": 2.300000000000182,
+   "duration_s": 131.0,
+   "log": "a1bb3d67-848d-4764-a871-72d17478b95b",
+   "ver_hw": "PX4_FMU_V3",
+   "gps_provenance": "simulated_gps",
+   "nonfinite": 0,
+   "resid_mean_m": 1.5107624242929247,
+   "resid_p95_m": 2.7388038919957896,
+   "resid_max_m": 2.811567297730225,
+   "cusum_end": 0.0,
+   "frac_above_k": 0.0,
+   "clean": true
+  },
+  {
+   "session_id": "a3dc824f-c1ae-49fa-84cc-dd10ef9e44c0_s0",
+   "start_s": 0.1000000000003638,
+   "duration_s": 71.59999999999945,
+   "log": "a3dc824f-c1ae-49fa-84cc-dd10ef9e44c0",
+   "ver_hw": "PX4_SITL",
+   "gps_provenance": "simulated_gps",
+   "nonfinite": 0,
+   "resid_mean_m": 1.0816655572234621,
+   "resid_p95_m": 2.2742585740059575,
+   "resid_max_m": 2.6810808570233307,
+   "cusum_end": 0.0,
+   "frac_above_k": 0.0,
+   "clean": true
+  },
+  {
+   "session_id": "a3dc824f-c1ae-49fa-84cc-dd10ef9e44c0_s1",
+   "start_s": 79.0,
+   "duration_s": 168.89999999999964,
+   "log": "a3dc824f-c1ae-49fa-84cc-dd10ef9e44c0",
+   "ver_hw": "PX4_SITL",
+   "gps_provenance": "simulated_gps",
+   "nonfinite": 0,
+   "resid_mean_m": 1.840757426681978,
+   "resid_p95_m": 4.144031967198775,
+   "resid_max_m": 5.540607567747442,
+   "cusum_end": 0.0,
+   "frac_above_k": 0.0,
+   "clean": true
+  },
+  {
+   "session_id": "a3dc824f-c1ae-49fa-84cc-dd10ef9e44c0_s2",
+   "start_s": 272.0,
+   "duration_s": 76.5,
+   "log": "a3dc824f-c1ae-49fa-84cc-dd10ef9e44c0",
+   "ver_hw": "PX4_SITL",
+   "gps_provenance": "simulated_gps",
+   "nonfinite": 0,
+   "resid_mean_m": 1.2527489143993134,
+   "resid_p95_m": 2.5103491791460018,
+   "resid_max_m": 2.5751192933444593,
+   "cusum_end": 0.0,
+   "frac_above_k": 0.0,
+   "clean": true
+  },
+  {
+   "session_id": "b586564f-8fe1-462e-b4e0-480775aa049b_s0",
+   "start_s": 0.1000000000003638,
+   "duration_s": 265.7999999999993,
+   "log": "b586564f-8fe1-462e-b4e0-480775aa049b",
+   "ver_hw": "PX4_FMU_V3",
+   "gps_provenance": "simulated_gps",
+   "nonfinite": 0,
+   "resid_mean_m": 0.6026839806823823,
+   "resid_p95_m": 1.5859253763838157,
+   "resid_max_m": 2.5525412392513314,
+   "cusum_end": 0.0,
+   "frac_above_k": 0.0,
+   "clean": true
+  },
+  {
+   "session_id": "bb622592-e5db-48db-b1b9-11752ebed06d_s0",
+   "start_s": 0.1000000000003638,
+   "duration_s": 82.19999999999982,
+   "log": "bb622592-e5db-48db-b1b9-11752ebed06d",
+   "ver_hw": "PX4_SITL",
+   "gps_provenance": "simulated_gps",
+   "nonfinite": 0,
+   "resid_mean_m": 29.346340697879967,
+   "resid_p95_m": 58.21156109992138,
+   "resid_max_m": 59.55284195376378,
+   "cusum_end": 1286.8131248622385,
+   "frac_above_k": 0.8647845468053492,
+   "clean": false
+  },
+  {
+   "session_id": "bcf10a06-cf5c-4109-b1e5-9c4fc9dee90d_s0",
+   "start_s": 0.1000000000003638,
+   "duration_s": 186.89999999999964,
+   "log": "bcf10a06-cf5c-4109-b1e5-9c4fc9dee90d",
+   "ver_hw": "PX4_SITL",
+   "gps_provenance": "simulated_gps",
+   "nonfinite": 0,
+   "resid_mean_m": 1.5496771139116094,
+   "resid_p95_m": 4.119015118225319,
+   "resid_max_m": 5.093155325730708,
+   "cusum_end": 0.0,
+   "frac_above_k": 0.0,
+   "clean": true
+  },
+  {
+   "session_id": "d146fd4e-ec78-46c9-98b8-0aaea7f8dc2a_s0",
+   "start_s": 0.1000000000003638,
+   "duration_s": 72.89999999999964,
+   "log": "d146fd4e-ec78-46c9-98b8-0aaea7f8dc2a",
+   "ver_hw": "PX4_SITL",
+   "gps_provenance": "simulated_gps",
+   "nonfinite": 0,
+   "resid_mean_m": 54.86441635772986,
+   "resid_p95_m": 94.03003097054176,
+   "resid_max_m": 94.29194958612734,
+   "cusum_end": 2585.9609008727075,
+   "frac_above_k": 0.993103448275862,
+   "clean": false
+  },
+  {
+   "session_id": "df746f30-afaa-4bd9-8476-806d59795036_s0",
+   "start_s": 0.09999999999854481,
+   "duration_s": 315.2000000000007,
+   "log": "df746f30-afaa-4bd9-8476-806d59795036",
+   "ver_hw": "PX4_SITL",
+   "gps_provenance": "simulated_gps",
+   "nonfinite": 0,
+   "resid_mean_m": 1.5768136299113105,
+   "resid_p95_m": 3.8745224939634717,
+   "resid_max_m": 6.0980320241335315,
+   "cusum_end": 0.0,
+   "frac_above_k": 0.0,
+   "clean": true
+  },
+  {
+   "session_id": "e39b04bf-9c76-4ad1-8c58-6c84c35bc067_s0",
+   "start_s": 0.1000000000003638,
+   "duration_s": 565.0999999999995,
+   "log": "e39b04bf-9c76-4ad1-8c58-6c84c35bc067",
+   "ver_hw": "PX4_SITL",
+   "gps_provenance": "simulated_gps",
+   "nonfinite": 0,
+   "resid_mean_m": 1.945333088150368,
+   "resid_p95_m": 4.472029115139824,
+   "resid_max_m": 6.305852154705041,
+   "cusum_end": 0.0,
+   "frac_above_k": 0.0,
+   "clean": true
+  },
+  {
+   "session_id": "e4728d43-d601-421b-b99d-ca36b772459a_s0",
+   "start_s": 0.2999999999999545,
+   "duration_s": 103.10000000000002,
+   "log": "e4728d43-d601-421b-b99d-ca36b772459a",
+   "ver_hw": "PX4_FMU_V3",
+   "gps_provenance": "simulated_gps",
+   "nonfinite": 0,
+   "resid_mean_m": 0.21325773873972045,
+   "resid_p95_m": 0.32105734293131705,
+   "resid_max_m": 0.3337288430999553,
+   "cusum_end": 0.0,
+   "frac_above_k": 0.0,
+   "clean": true
+  },
+  {
+   "session_id": "ec6f3963-c1bf-4195-89ad-51cdf2eb58b6_s0",
+   "start_s": 0.09999999999990905,
+   "duration_s": 535.5999999999999,
+   "log": "ec6f3963-c1bf-4195-89ad-51cdf2eb58b6",
+   "ver_hw": "PX4_SITL",
+   "gps_provenance": "simulated_gps",
+   "nonfinite": 0,
+   "resid_mean_m": 13.799108169675051,
+   "resid_p95_m": 94.96596463953082,
+   "resid_max_m": 141.5690515133236,
+   "cusum_end": 3216.150528810812,
+   "frac_above_k": 0.2198962934511235,
+   "clean": false
+  },
+  {
+   "session_id": "f2a396e0-17bb-44a9-aa2e-745b22e2f827_s0",
+   "start_s": 0.20000000000004547,
+   "duration_s": 123.09999999999991,
+   "log": "f2a396e0-17bb-44a9-aa2e-745b22e2f827",
+   "ver_hw": "PX4_FMU_V3",
+   "gps_provenance": "simulated_gps",
+   "nonfinite": 0,
+   "resid_mean_m": 0.4303520696085372,
+   "resid_p95_m": 0.8208006130479788,
+   "resid_max_m": 1.0954896354719175,
+   "cusum_end": 0.0,
+   "frac_above_k": 0.0,
+   "clean": true
+  },
+  {
+   "session_id": "fbbec1fe-adff-4eec-96be-eb4f1af30366_s0",
+   "start_s": 1.7999999999992724,
+   "duration_s": 206.40000000000146,
+   "log": "fbbec1fe-adff-4eec-96be-eb4f1af30366",
+   "ver_hw": "PX4_FMU_V3",
+   "gps_provenance": "simulated_gps",
+   "nonfinite": 0,
+   "resid_mean_m": 0.953468323715089,
+   "resid_p95_m": 1.1687441096493971,
+   "resid_max_m": 1.2117429665702084,
+   "cusum_end": 0.0,
+   "frac_above_k": 0.0,
+   "clean": true
+  },
+  {
+   "session_id": "fbbec1fe-adff-4eec-96be-eb4f1af30366_s1",
+   "start_s": 212.79999999999927,
+   "duration_s": 1087.300000000001,
+   "log": "fbbec1fe-adff-4eec-96be-eb4f1af30366",
+   "ver_hw": "PX4_FMU_V3",
+   "gps_provenance": "simulated_gps",
+   "nonfinite": 0,
+   "resid_mean_m": 1.5326332856426252,
+   "resid_p95_m": 1.7123344605629354,
+   "resid_max_m": 1.77689278255215,
+   "cusum_end": 0.0,
+   "frac_above_k": 0.0,
+   "clean": true
+  }
+ ]
+}

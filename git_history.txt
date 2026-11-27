@@ -1,0 +1,30 @@
+28dd927 Twin Week 2 result: checks 2 and 4 pass, check 1 (corridor) fails; gate misses slow takeovers
+01ea5bc Twin Week 2: CUSUM gate plan and rules, before any run
+95c05e9 Twin Week 1 amendment 2 result: rule met narrowly (third look); limits stated
+9cf09be Twin Week 1 amendment 2 (baseline-removed, smoothed residual) before the new seed block
+400409c Twin Week 1 run 2 (amendment 1): rule not met; Weeks 2-5 not started
+8c1f614 Twin Week 1 run 1: rule not met (twin ignored the command lag); amendment 1 committed before the new seed block
+3096ab2 Twin proposal Week 1: plan and pre-registered rule (before any run); redrawn paper figures 4-6 without overlaps
+e5ad14a Paper: note on the corrected detection rule (sealed test numbers keep the earlier definition); report wording
+3bc5f54 Part B results: B3 and B4 not accepted, B5 cost of losing const_diff_m reported
+540779c Part B runner (B3, B4, B5)
+6be25b3 Pre-register CODE_IMPROVEMENT_TODO part B (B3, B4, B5 arms and rules; B1 and B2 decisions), before any run
+ca51c24 Part A: Xie seed fix (A3), Gormus seed arms removed (A4), Layer 1 check (A5); re-run comparisons under the corrected counting rule, old results kept; unreviewed v7 comparison runners now committed with their results
+e086153 Part A fixes A1 (detections need a rising edge at or after onset, legacy rule recorded alongside) and A2 (threshold search verified against lower candidates), with tests
+1f805f9 Pre-register CODE_IMPROVEMENT_TODO part A (correctness fixes), before any change
+2006f7b Organize repository: plans and hardware docs under docs/, diagrams under docs/figures, early logs under results/old_logs, README repository map
+94d0431 Nayfeh plan: score wording (predict_proba), before any run
+f92305d Pre-register Nayfeh comparison on validation
+e1b6cc3 Pre-register Spanghero comparison on validation
+7db72e0 Pre-register Xie comparison on validation
+11398db Pre-register Gormus comparison on validation
+283e59a Per-feature separation figure (AUC by attack type, simulated)
+0ad9c25 CODE_FIX_PLAN steps 1 and 3 results: tactical IMU rule met by B2 (locked test 0.831 vs 0.481); level-shift check not accepted; layer score figure
+36f4304 Step 3 runner
+71df9a8 CODE_FIX_PLAN step 3: pre-registered v8 world and checks experiment (ephemeris feature not built, with the budget that shows why)
+3eb7837 Step 3 code: code-carrier level-shift feature (opt-in), ionosphere sign test, world flag for iono-unmatched ordinary attackers
+ba76a87 Step 2 report wording
+0430771 CODE_FIX_PLAN step 2 result: cap calibrated to L=5 m, T=5 s, R=10 s; not accepted (consistent takeover error unchanged); tactical IMU helps slow ramps
+89f2510 Step 2 runner (mitigation)
+fdce1ec CODE_FIX_PLAN step 2: pre-registered mitigation config (grids, calibration rule from clean data only, error metric, acceptance)
+00c9926 Step 1 runner (IMU grade) and step 2 mitigation code with tests

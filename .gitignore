@@ -37,3 +37,7 @@ datasets/
 Research_Paper_Draft*.pdf
 *.pdf
 .cache_v4/
+
+# Real flight logs and generated hybrid data (large)
+data/
+*.zip

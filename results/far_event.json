@@ -1,0 +1,173 @@
+{
+ "stack_test3/M0": {
+  "tp": 1090,
+  "fp": 52,
+  "n_att": 1120,
+  "far_event_pct": 4.553415061295972,
+  "fa_per_hour": 1.2479999999999989,
+  "precision_saved": 0.9544658493870403,
+  "precision_check": 0.9544658493870403
+ },
+ "stack_test3/M1": {
+  "tp": 1088,
+  "fp": 62,
+  "n_att": 1120,
+  "far_event_pct": 5.391304347826087,
+  "fa_per_hour": 1.4879999999999987,
+  "precision_saved": 0.9460869565217391,
+  "precision_check": 0.9460869565217391
+ },
+ "stack_test3/M2": {
+  "tp": 1066,
+  "fp": 22,
+  "n_att": 1120,
+  "far_event_pct": 2.0220588235294117,
+  "fa_per_hour": 0.5279999999999995,
+  "precision_saved": 0.9797794117647058,
+  "precision_check": 0.9797794117647058
+ },
+ "stack_test3/comment1c_X": {
+  "tp": 479,
+  "fp": 11,
+  "n_att": 1120,
+  "far_event_pct": 2.2448979591836733,
+  "fa_per_hour": 0.26399999999999973,
+  "precision_saved": 0.9775510204081632,
+  "precision_check": 0.9775510204081632
+ },
+ "stack_test3/comment1c_B": {
+  "tp": 1090,
+  "fp": 52,
+  "n_att": 1120,
+  "far_event_pct": 4.553415061295972,
+  "fa_per_hour": 1.2479999999999989,
+  "precision_saved": 0.9544658493870403,
+  "precision_check": 0.9544658493870403
+ },
+ "test4/B_default": {
+  "tp": 1082,
+  "fp": 46,
+  "n_att": 1120,
+  "far_event_pct": 4.078014184397163,
+  "fa_per_hour": 1.103999999999999,
+  "precision_saved": 0.9592198581560284,
+  "precision_check": 0.9592198581560284
+ },
+ "test4/B_tuned": {
+  "tp": 1066,
+  "fp": 34,
+  "n_att": 1120,
+  "far_event_pct": 3.090909090909091,
+  "fa_per_hour": 0.8159999999999992,
+  "precision_saved": 0.9690909090909091,
+  "precision_check": 0.9690909090909091
+ },
+ "test4/Xie12": {
+  "tp": 548,
+  "fp": 36,
+  "n_att": 1120,
+  "far_event_pct": 6.164383561643835,
+  "fa_per_hour": 0.8639999999999992,
+  "precision_saved": 0.9383561643835616,
+  "precision_check": 0.9383561643835616
+ },
+ "test4/Gormus13": {
+  "tp": 354,
+  "fp": 90,
+  "n_att": 1120,
+  "far_event_pct": 20.27027027027027,
+  "fa_per_hour": 2.159999999999998,
+  "precision_saved": 0.7972972972972973,
+  "precision_check": 0.7972972972972973
+ },
+ "test4/Gormus13_default": {
+  "tp": 251,
+  "fp": 64,
+  "n_att": 1120,
+  "far_event_pct": 20.317460317460316,
+  "fa_per_hour": 1.5359999999999985,
+  "precision_saved": 0.7968253968253968,
+  "precision_check": 0.7968253968253968
+ },
+ "test4/KF14": {
+  "tp": 938,
+  "fp": 19,
+  "n_att": 1120,
+  "far_event_pct": 1.9853709508881923,
+  "fa_per_hour": 0.4559999999999996,
+  "precision_saved": 0.9801462904911181,
+  "precision_check": 0.9801462904911181
+ },
+ "px4/real_gps": {
+  "tp": 25,
+  "fp": 0,
+  "n_att": 28,
+  "far_event_pct": 0.0,
+  "fa_per_hour": 0.0,
+  "precision_saved": 1.0,
+  "precision_check": 1.0
+ },
+ "px4/simulated_gps_all": {
+  "tp": 536,
+  "fp": 44,
+  "n_att": 672,
+  "far_event_pct": 7.586206896551724,
+  "fa_per_hour": 22.996181820820723,
+  "precision_saved": 0.9241379310344827,
+  "precision_check": 0.9241379310344827
+ },
+ "px4/simulated_gps_convergent": {
+  "tp": 473,
+  "fp": 1,
+  "n_att": 560,
+  "far_event_pct": 0.2109704641350211,
+  "fa_per_hour": 0.6452191056546056,
+  "precision_saved": 0.9978902953586498,
+  "precision_check": 0.9978902953586498
+ },
+ "phase12_val/X": {
+  "tp": 57,
+  "fp": 6,
+  "n_att": 126,
+  "far_event_pct": 9.523809523809524,
+  "fa_per_hour": 0.35999999999999915,
+  "precision_saved": 0.9047619047619048,
+  "precision_check": 0.9047619047619048
+ },
+ "phase12_val/RX": {
+  "tp": 75,
+  "fp": 19,
+  "n_att": 126,
+  "far_event_pct": 20.21276595744681,
+  "fa_per_hour": 1.1399999999999972,
+  "precision_saved": 0.7978723404255319,
+  "precision_check": 0.7978723404255319
+ },
+ "phase12_val/X+RX": {
+  "tp": 88,
+  "fp": 13,
+  "n_att": 126,
+  "far_event_pct": 12.871287128712872,
+  "fa_per_hour": 0.7799999999999981,
+  "precision_saved": 0.8712871287128713,
+  "precision_check": 0.8712871287128713
+ },
+ "phase12_val/A": {
+  "tp": 107,
+  "fp": 1,
+  "n_att": 126,
+  "far_event_pct": 0.9259259259259259,
+  "fa_per_hour": 0.05999999999999985,
+  "precision_saved": 0.9907407407407407,
+  "precision_check": 0.9907407407407407
+ },
+ "phase12_val/B": {
+  "tp": 122,
+  "fp": 15,
+  "n_att": 126,
+  "far_event_pct": 10.94890510948905,
+  "fa_per_hour": 0.8999999999999978,
+  "precision_saved": 0.8905109489051095,
+  "precision_check": 0.8905109489051095
+ }
+}

@@ -1,0 +1,19 @@
+{
+ "version": 1,
+ "note": "Frozen-model evaluation on data/px4_hybrid/ (configs/px4_hybrid_plan.json). Written before any PX4 session was scored or any label of it was read by the evaluation. Descriptive: no accept rule, nothing is tuned on these data.",
+ "model": {
+  "artifact": "configs/locked_stack.json (tuned stack M2: Optuna parameters and persistence k = 4)",
+  "training": "exactly as in v9_stack.test(): Stack(params).fit on the training split of sim_t3_val; threshold calibrated at 0.5 FA/h on the clean sessions of the calibration split of sim_t3_val. No refit, no recalibration and no threshold change on PX4 data.",
+  "features": "the 26 columns of locked set B, computed on the PX4 sessions with the same code (features.compute_features for the receiver and inertial features, kinematic_features for the kinematic estimator features)",
+  "missing_inputs": "PX4 logs carry no C/N0, clock, lock, code-carrier or second-constellation fields. Features whose input is absent (cn0_shift_db, cn0_std_drop_db, clk_innov_ns, clk_drift_step_nsps, allan_dev_nsps, lock_reset, code_carrier_m, cn0_rise_db, const_diff_m, clock_bias_rate_mps) are set to 0, the value of a deviation feature with no evidence, and this is stated in every report. Any NaN left in another feature is also set to 0 and counted."
+ },
+ "dataset": "data/px4_hybrid/: 25 clean segments (at least 60 s) and 700 hybrid sessions (consistent takeover 0.05-0.30 m/s^2 x4 repeats, step x4, ramp x4 per segment, onset 30 s, first 180 s)",
+ "slices": {
+  "real_gps": "segment 2eb639d6_s0 (77 s, hdop 0.5-0.6, 18-22 satellites) and its 28 hybrid sessions. Reported separately as an end-to-end proof of concept; one 77 s clean segment gives about 0.02 clean hours, so its false-alarm rate is not informative.",
+  "simulated_gps_all": "the 24 clean segments with simulated GPS (SITL and HITL/SIH logs) and their hybrid sessions",
+  "simulated_gps_convergent": "the same without the four logs 834bb031, bb622592, d146fd4e and ec6f3963, whose unedited kinematic estimator residual diverged (58-350 m) before any scoring (reports_v7/px4_hybrid_kinematic_stats.md)"
+ },
+ "metrics": "detection rate overall and for consistent_takeover, ramp, step (Wilson 95%); consistent takeover below and at/above 0.15 m/s^2; precision, recall, F1 (false-alarm events on the slice's clean segments against detected attacked sessions; depends on the clean/attacked ratio); row-level PR-AUC; false alarms per hour on the slice's clean segments after the 10 s warm-up with Poisson 95% upper bound; delay median and p90 (s) of detected sessions",
+ "reading_rules": "Provenance caveats are printed with every table: only one segment has real GPS; the simulated-GPS segments come from autopilot simulation, so their IMU, barometer and commands are simulated as well; injected attacks are synthetic; hybrid sessions inherit the held 2-5 Hz GPS of the source log; 10 of 26 features are zero-filled. Multi-hour real-hardware evaluation is scoped to Cube Orange DataFlash recordings and is not claimed here.",
+ "output": ["results/px4_hybrid_eval.json", "reports_v7/px4_hybrid_eval.md"]
+}

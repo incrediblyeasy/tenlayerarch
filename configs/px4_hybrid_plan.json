@@ -1,0 +1,34 @@
+{
+ "version": 1,
+ "note": "Real PX4 ULog hybrid sessions (user request, journal revision). Written before the loader or the builder was run on any log. Data-building and kinematic estimator sanity check only: no detector is trained or scored on these sessions in this step.",
+ "source": "data/px4_clean_ulogs/*.ulg (30 files, untracked, 1.4 GB)",
+ "survey_before_run": {
+  "ver_hw": {
+   "PX4_SITL": 14,
+   "PX4_FMU_V3": 12,
+   "PX4_FMU_V5": 4
+  },
+  "finding": "11 of 16 hardware-flagged logs have hdop exactly 0, 15 constant satellites and a 13-19 m position span even at 500-1300 s, which indicates simulated GPS (HITL/SIH). One log (cf67be91, 82 s, hdop 0.5-0.6, 18-22 satellites, 85 m span) looks like a real flight with a command channel; four V5 logs are 11-19 s and nearly stationary, three without setpoints."
+ },
+ "provenance_rule": "gps_provenance = 'simulated_gps' if ver_hw is PX4_SITL or (max hdop == 0 and the satellite count is constant); otherwise 'real_gps'. Reported separately; every result table splits by this tag.",
+ "grid": "10 Hz uniform grid from the first GPS epoch; GPS zero-order hold (causal, flagged gps_new, stale after 2 s), IMU mean per 0.1 s cell, attitude and setpoint zero-order hold (setpoint stale after 1 s), barometer cell mean with hold",
+ "command_channel": "vehicle_local_position_setpoint vx, vy (NED) as cmd_vn_mps, cmd_ve_mps; fallback trajectory_setpoint. This is the position controller's velocity setpoint, a proxy for an operator command",
+ "usable_segment": "contiguous rows with a valid fix, fresh GPS and fresh setpoint; segments of at least 60 s only",
+ "kinematic_check": {
+  "settings": "Week 3 as locked: configs/kinematic_week1_amend2.json kinematic estimator block, wind sigma 0.3, T_ref 30, init 5 s; no re-tuning",
+  "logged_per_segment": "duration, residual magnitude (baseline-removed, 3 s smoothed) mean/p95/max after 15 s, end CUSUM score, fraction of rows above the Week 2 CUSUM k, NaN/inf count",
+  "clean_means": "no NaN or inf; p95 of the residual below 20 m. Results outside this are reported as findings, not hidden or tuned away"
+ },
+ "injection": {
+  "module": "ten_layer_detector.sim.attacks.attack_offset",
+  "axes": "north and east only, added to lat/lon (and to velocity for the consistent takeover); IMU, barometer, attitude, setpoint and GPS quality columns are copied unchanged",
+  "onset_s": 30.0,
+  "per_segment": "consistent_takeover at 0.05, 0.10, 0.15, 0.20, 0.30 m/s^2 x 4 repeats; step x 4; ramp x 4",
+  "min_segment_s": 60.0,
+  "seed_base": 151000,
+  "crop": "attacked sessions use the first 180 s of the segment (onset 30 s) to keep the file small; clean sessions keep the whole segment; the injected offset is applied at GPS update rows and held (gps_new) like the receiver output"
+ },
+ "output": "data/px4_hybrid/ (sessions.csv.gz + sessions_meta.json), reports_v7/px4_hybrid_kinematic_stats.md, results/px4_hybrid_kinematic_stats.json",
+ "amendment_note": "crop added after the loader was run on one log (cf67be91) and before the builder was run on any log",
+ "amendment_2": "After the loader unit tests: 1 us edge tolerance added to the cell edges (a fix exactly on a grid-cell edge made gps_new/hold depend on float rounding). The data in data/px4_hybrid were rebuilt; no detector had been scored on them."
+}

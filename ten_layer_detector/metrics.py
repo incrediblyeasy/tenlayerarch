@@ -87,6 +87,15 @@ def rate(k: int, n: int) -> dict:
     return {"rate": k / n if n else float("nan"), "k": int(k), "n": int(n), "ci95": [lo, hi]}
 
 
+def far_event_pct(tp: float, fp: float) -> float:
+    """Event-based false-alarm ratio in percent: FP / (TP + FP) * 100 = 100 - precision (%).
+
+    FP are clean-flight false-alarm events, TP detected attacked sessions. It depends on the ratio of clean to
+    attacked sessions in the evaluation set (a false discovery rate), so it is reported next to false alarms per hour.
+    Returns 0.0 when there is no alarm event at all."""
+    return 100.0 * fp / (tp + fp) if tp + fp else 0.0
+
+
 def summarize_outcomes(clean: List[dict], attacked: Dict[str, List[dict]]) -> dict:
     events = sum(o["fa_events"] for o in clean)
     hours = sum(o["clean_s"] for o in clean) / 3600.0
@@ -99,6 +108,7 @@ def summarize_outcomes(clean: List[dict], attacked: Dict[str, List[dict]]) -> di
         "fa_events": int(events),
         "clean_hours": hours,
         "false_alarms_per_hour": events / hours if hours else float("nan"),
+        "false_alarm_event_rate_pct": far_event_pct(sum(o["detected"] for o in all_outs), events),
         "clean_sessions_alarmed": rate(sum(o["alarmed"] for o in clean), len(clean)),
         "pre_onset_fa_events": int(sum(o["fa_events_pre_onset"] for o in all_outs)),
         "all_attacks_legacy": rate(sum(o["detected_legacy"] for o in all_outs), len(all_outs)),

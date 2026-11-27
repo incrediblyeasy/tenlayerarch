@@ -296,7 +296,7 @@ def generate_session(
             "baro_alt_m": baro,
         }
     )
-    if R.get("commands"):  # TWIN_PLAN.md: ground-station velocity command, own stream (seed, 23)
+    if R.get("commands"):  # KINEMATIC_CONSISTENCY_PLAN.md: ground-station velocity command, own stream (seed, 23)
         cmd = dict(R["commands"])
         crng = np.random.default_rng([int(seed), 23])
         sigma, tau_w, lag = float(cmd.get("wind_sigma_mps", 0.3)), float(cmd.get("wind_tau_s", 20.0)), float(cmd.get("lag_s", 1.0))

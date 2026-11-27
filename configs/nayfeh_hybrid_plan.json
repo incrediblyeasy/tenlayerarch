@@ -1,0 +1,14 @@
+{
+ "version": 1,
+ "note": "Journal revision, Phase 2 (Comment 2), option A. Written before any real recording is scored. Descriptive, no accept rule.",
+ "finding_before_run": "The public Nayfeh Clean.xlsx and Attack.xlsx contain only the PX4 GPS message (position, velocity, DOP, satellite count, fix type). There is no IMU, barometer, C/N0 or command channel, so the kinematic estimator and set B cannot be run on them.",
+ "real_data": "12 clean sheets of Nayfeh et al. (COEX Clover, about 5 Hz), cut into contiguous pieces at timestamp gaps > 1 s or non-increasing time (as in nuisance_run.py), 63.85 min in 42 pieces. Converted to CSV outside the repository.",
+ "hybrid": {
+  "injection": "sim.attacks.attack_offset (north/east part) added to real latitude/longitude, and its derivative added to real velocity; HDOP and satellite count are left as recorded (a matched-signal attacker). Onset at 30 s. Pieces of at least 60 s only.",
+  "types_per_piece": "consistent_takeover at fixed accelerations 0.05, 0.10, 0.15, 0.20, 0.30 m/s^2, 4 repeats each (20); step 4; ramp 4",
+  "seed": 131000
+ },
+ "model": "LightGBM trained on the training split of sim_t3_val using only the receiver-available features posvel_mps, implied_accel_mps2, hdop_change, hdop_rise, sv_change, sv_drop; persistence 5; threshold calibrated at 0.5 FA/h on the calibration split of sim_t3_val (simulated), then frozen",
+ "why_frozen": "63.85 min of real clean data cannot calibrate a 0.5 FA/h threshold (it would allow 0.5 events)",
+ "reported": "Real clean false alarms per hour with Poisson 95% bounds; detection by type and by takeover acceleration with Wilson 95% intervals on the hybrid sessions; the same six-feature model on the simulated validation split for reference. Limits: sampling rate 5 Hz vs 10 Hz, one drone and receiver, one site, injected attacks, receiver-level features only."
+}

@@ -1,4 +1,4 @@
-\documentclass[conference]{IEEEtran}
+\documentclass[journal]{IEEEtran}
 \IEEEoverridecommandlockouts
 \usepackage{cite}
 \usepackage{amsmath,amssymb,amsfonts}
@@ -12,8 +12,8 @@
 
 \begin{document}
 
-\title{A Ten-Layer Causal Detector for GNSS Spoofing on UAVs:\\
-Reproducible Evaluation and Calibration to Real Clean Flights}
+\title{Multi-Domain Feature Engineering and Machine Learning for\\
+Stealthy UAV GNSS Spoofing Detection}
 
 \author{\IEEEauthorblockN{First Author}
 \IEEEauthorblockA{\textit{Department, Institution}\\
@@ -29,7 +29,7 @@ email@institution.edu}
 \maketitle
 
 \begin{abstract}
-Unmanned aerial vehicles rely on satellite navigation, and civilian GNSS signals can be forged without the receiver noticing. Existing defences combine signal checks, inertial cross-checks and learned classifiers, and are usually tested on one attack style under controlled conditions. What remains open is a detector that fuses complementary evidence and is judged by false alarms per hour of flight, against stronger attackers, with parameters grounded in real receiver behaviour. This paper presents a ten-layer spoofing detector for UAVs. It turns time, signal-quality, geometry, multi-constellation, inertial, barometric, clock and carrier-phase evidence into one causal score, raises an alarm after a short persistence, and sets its threshold on clean flights. We evaluate it in a reproducible simulation framework with seven attack types, matched-power and adaptive attackers, realistic inertial sensors and four airframe classes, using pre-registered rules and fresh test sets. On the original simulator the detector reaches 0.99 detection with 0.72 false alarms per hour and a median delay of 0.94 s. Calibrating the simulator's clean-flight behaviour to twelve real flights then lowers false alarms to 0.07 per hour, with a 95\% upper bound of 0.16. The framework, datasets and decision rules are documented to support independent replication.
+Unmanned aerial vehicles rely on satellite navigation, and civilian GNSS signals can be forged without the receiver noticing. Existing defences combine signal checks, inertial cross-checks and learned classifiers, and are usually tested on one attack style under controlled conditions. What remains open is a detector that fuses complementary evidence and is judged by false alarms per hour of flight, against stronger attackers, with parameters grounded in real receiver behaviour. This paper presents a ten-layer spoofing detector for UAVs. It turns time, signal-quality, geometry, multi-constellation, inertial, barometric, clock and carrier-phase evidence into one causal score, raises an alarm after a short persistence, and sets its threshold on clean flights. We evaluate it in a reproducible simulation framework with seven attack types, matched-power and adaptive attackers, realistic inertial sensors and four airframe classes, using pre-registered rules and fresh test sets. On the original simulator the detector reaches 0.99 detection with 0.72 false alarms per hour and a median delay of 0.94 s. Calibrating the simulator's clean-flight behaviour to twelve real flights then lowers false alarms to 0.07 per hour, with a 95\% upper bound of 0.16. Consistent takeover, the attack that leaves every receiver-only statistic in its normal range, is the weak spot (0.41 detected on a sealed test). Adding eight features from a command-driven kinematic consistency estimator raises it to 0.79 and overall detection from 0.85 to 0.97 in simulation, at 0.9 false alarms per hour (95\% upper bound 1.1); the estimator rests on an assumed command model and has no hardware validation, and it fails when the real wind is twice the assumed one (false alarms of 19 per hour). On a second sealed set, with the same Bayesian hyperparameter search for every method, our features detect 0.97 of all attacks and 0.81 of consistent takeovers, with 4.1\% of alarm events false (1.10 false alarms per hour), whereas feature-set variants of two published detectors detect 0.01 and 0.23 of consistent takeovers. The framework, datasets and decision rules are documented to support independent replication.
 \end{abstract}
 
 \begin{IEEEkeywords}
@@ -58,10 +58,13 @@ We combine evidence from ten complementary \emph{layers} (time, signal quality, 
 \item A reproducible simulation framework with seven attack types, matched-power and adaptive attackers, realistic inertial sensors, ionosphere, multipath and four airframe classes. Every dataset is rebuilt from a seed and checked by a content hash.
 \item An evaluation protocol that fixes decision rules before the data are generated, uses fresh test sets, and reports false alarms per hour with confidence bounds.
 \item A calibration of the simulator's clean-flight behaviour to twelve real clean flights, which shows how strongly false-alarm results depend on the environment in which a detector is calibrated.
+\item Eight features from a command-driven kinematic consistency estimator (the drone's position predicted from the ground-station velocity command and the inertial sensor, without GNSS), with a three-set ablation on a sealed test set (Section~\ref{sec:eval}). The pre-registered corridor-safety bound for the estimator failed and is not claimed.
+\item A same-budget comparison: one Bayesian hyperparameter search (Optuna) for our model and for feature-set variants of the cited detectors, a feature selection by Spearman pruning and SHAP ranking, and an argument and a test for training the novelty model on clean flights only (Section~\ref{sec:eval}).
+\item An event-based false-alarm ratio reported next to false alarms per hour, with its dependence on the session mix stated.
 \end{enumerate}
 
 \subsection{Main results}
-On the original simulator the detector reaches a detection rate of 0.994 with 0.72 false alarms per hour and a median delay of 0.94 s. In a harder world with realistic sensors and stronger attackers it detects 0.87 of the attacks at 0.66 false alarms per hour. After the simulator is calibrated to real clean flights, retraining holds the false-alarm rate at 0.07 per hour, with every aircraft class below 0.2 per hour.
+On the original simulator the detector reaches a detection rate of 0.994 with 0.72 false alarms per hour and a median delay of 0.94 s. In a harder world with realistic sensors and stronger attackers it detects 0.87 of the attacks at 0.66 false alarms per hour. After the simulator is calibrated to real clean flights, retraining holds the false-alarm rate at 0.07 per hour, with every aircraft class below 0.2 per hour. In a further world with a simulated command stream, adding kinematic-residual features lifts consistent-takeover detection from 0.41 to 0.79 and overall detection from 0.85 to 0.97 (sealed test, simulation only); false alarms are 0.91 per hour (upper bound 1.14), and consistent takeover reaches 0.79 on the sealed test (Section~\ref{sec:eval}).
 
 \subsection{Organisation}
 Section~\ref{sec:related} reviews related work. Section~\ref{sec:model} defines the system model, the threat model and the detection problem. Section~\ref{sec:impl} describes the implementation. Section~\ref{sec:eval} reports the performance evaluation, and Section~\ref{sec:conclusion} concludes.
@@ -163,10 +166,26 @@ For an attacked session with onset $t_0$ the detection indicator is $D=\mathbf{1
 \subsection{Ten evidence layers and features}
 Figure~\ref{fig:arch} shows the pipeline and Table~\ref{tab:layers} lists the features of each layer. All features are \emph{causal}: they use the current and earlier samples only. Each is expressed relative to a baseline frozen at the end of the 10-s warm-up, so the same detector works for different aircraft and receivers. Latitude, longitude, altitude and absolute time are never used as inputs, because they would let a model learn where and when a flight took place.
 
+Figure~\ref{fig:shap} shows the mean absolute SHAP value of each feature of set B in the locked LightGBM (validation sessions, simulation), and no pair of the 26 features has a Spearman correlation above 0.85 (heatmap in the repository). The inertial dead-reckoning residual, the 10~s variance of the kinematic residual, the constellation difference, the C/N0 rise and the kinematic residual itself rank highest. Receiver signal features (layers 1--3, 7 and 9) react when a parallel signal chain is injected; the inertial and kinematic residuals and the barometer difference react to the slow drift of the navigation solution that defines a consistent takeover.
+
 \begin{figure}[t]
 \centering
-\includegraphics[width=0.78\columnwidth]{figs/architecture.png}
-\caption{Pipeline of the ten-layer detector. Evidence from the receiver, IMU and barometer is turned into 20 causal features; a learned model gives one score; an alarm needs $k$ consecutive high scores; the threshold comes from clean flights.}
+\includegraphics[width=0.95\columnwidth]{figs/feature_shap.png}
+\caption{Mean impact of the features of set B on the locked LightGBM (SHAP, 4000 validation rows, simulation).}
+\label{fig:shap}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.95\columnwidth]{figs/feature_heatmap.png}
+\caption{Pairwise Spearman correlation of the 26 features of set B (training rows, simulation). No pair exceeds 0.85, the cut of the cleanup rule.}
+\label{fig:heat}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.98\columnwidth]{figs/architecture.png}
+\caption{Left: the threat scene, with authentic satellite signals, a ground spoofer, and a UAV whose IMU, barometer, receiver and flight controller (with the ground-station command link) see the true path while the receiver reports a spoofed one. Right: the detection pipeline: receiver and sensor layers and the command-driven kinematic estimator give the 26 features of set B, an optional first stage of two clean-only one-class SVMs adds two distances, a LightGBM scores each row, and an alarm needs $k$ consecutive high scores above a threshold set on clean flights.}
 \label{fig:arch}
 \end{figure}
 
@@ -196,11 +215,18 @@ Layer & Evidence & Features \\
 \subsection{Learned fusion and alarm rule}
 Layer~10 compares thirteen model families under a selection rule that was written before the comparison: a model must keep clean false alarms within 1 per hour, detect more than half of the attacks, and still detect without any signal-strength feature; among eligible models the best detection and robustness win, and ties are broken by delay. The main models are LightGBM~\cite{ke2017lightgbm}, XGBoost~\cite{chen2016xgboost} and a one-class SVM~\cite{scholkopf2001estimating} trained on clean data only. In the harder world we also use a rank-averaged ensemble of LightGBM and the one-class SVM. The persistence is $k=5$ samples (0.5~s), and the calibration budget is $\lambda=0.5$ false alarms per hour.
 
+\emph{Why the one-class model and the threshold use clean flights only.} A one-class SVM estimates the support of normal flight without knowing any attack parameter. A binary SVM trained on clean and attacked sessions fits its boundary to the takeover rates and offsets seen in training and can generalise worse to slower or stronger ones; the boosted model, which does use attacked sessions, is therefore the only part that learns attack signatures. The threshold and the persistence are calibrated on clean sessions only, which bounds the false-alarm rate on clean flights independently of the ratio of attacked to clean sessions in training; calibrating on mixed data would let that ratio shift the threshold. In our test with slow takeovers withheld from training (Section~\ref{sec:eval}) the two first stages could not be told apart, so this choice rests on the argument above and on a weak 0.78 against 0.63 difference for 0.10--0.15~m/s$^2$ with overlapping intervals.
+
+\subsection{Command-driven kinematic-consistency features}
+Consistent takeover moves the reported position slowly enough that every receiver-only statistic stays in its normal range. A kinematic estimator driven by the ground-station velocity command and the inertial sensor gives an independent position reference. Per horizontal axis a Kalman filter on position, velocity and accelerometer bias is driven by the attitude-rotated accelerometer signal; the commanded velocity from the ground station is its measurement; GNSS is used only for the start position and a slow re-anchoring with time constant 30~s. The residual is the distance between the reported fix and the estimator's position. It is reduced by its own mean over the quiet start of the session (5--15~s) and averaged over a trailing 3~s. Eight causal features are derived from it and are zero before 15~s: the residual magnitude; its rate over 10~s; its north and east components; a CUSUM score of the magnitude (reference level fixed from the calibration of an earlier gate experiment, never reset); the barometer--GNSS altitude difference; the inertial-minus-GNSS acceleration residual (an existing feature, included for the ablation); and the 10~s variance of the residual. Two clock features were also tested (Section~\ref{sec:eval}).
+
+The command model is an assumption: the commanded velocity equals the true velocity plus 1.0~s times the acceleration minus a Gauss--Markov disturbance (wind) with standard deviation 0.3~m/s and time constant 20~s. The lag of 1.0~s has not been measured on a real flight controller. A CUSUM gate on this residual was tested as a cheap filter in front of the classifier; it detected 0.56 of consistent takeovers and only 0.23 of the slow ones (below 0.15~m/s$^2$), so the classifier runs on every row and the CUSUM value enters only as a feature.
+
 \subsection{Simulation framework}
 Sessions are generated at 10~Hz from a seed. The simulator contains a smooth three-dimensional trajectory, ten satellites with geometry-based DOP, a two-state receiver clock, Gauss--Markov position errors, an IMU and a barometer, and nuisances that occur in clean flights as well (satellite occlusions, multipath jumps, a per-session gain on $C/N_0$). Optional realism adds: an entry-level IMU with bias, random walk and thrust-aligned attitude; an ionospheric delay of 3--12~m (code delayed, carrier advanced); correlated multipath; and four airframe classes (hovering multirotor, manoeuvring multirotor, fixed wing, large slow aircraft). Options are switched on from separate random streams, so older results remain bit-identical.
 
 \subsection{Evaluation protocol and reproducibility}
-Plans, selection rules and targets are committed to version control before the data are generated. Each claim is tested on a fresh set generated from a new seed and opened once. Splits are by session, never by row. Every dataset is rebuilt from its seed and verified by a content hash. The code also includes decoders for u-blox UBX messages (position, DOP, raw measurements) and for ArduPilot DataFlash logs, which are tested on synthetic frames and prepared for bench recordings.
+Plans and selection rules are committed to version control before the data are generated. Each claim is tested on a fresh set generated from a new seed and opened once. Splits are by session, never by row. Every dataset is rebuilt from its seed and verified by a content hash. The code also includes decoders for u-blox UBX messages (position, DOP, raw measurements) and for ArduPilot DataFlash logs, which are tested on synthetic frames and prepared for bench recordings.
 
 \subsection{Calibrating clean-flight behaviour to real data}
 To tie the simulator to reality we measured benign receiver behaviour in twelve real clean flights of the public Nayfeh data set~\cite{nayfeh2023machine} (about 64 minutes, a quadrotor with a PX4 flight stack). For each flight we counted episodes per minute of satellite-count drops and rises (at least one in 1~s), HDOP changes of at least 0.2 in 1~s, and position jumps of at least 3~m beyond the velocity integral. The simulator's nuisance parameters (satellite-use smoothing, occlusion and multipath-jump probabilities, position noise) were then chosen by a pre-registered grid search to match those rates.
@@ -210,7 +236,9 @@ To tie the simulator to reality we measured benign receiver behaviour in twelve 
 \label{sec:eval}
 
 \subsection{Setup and metrics}
-Unless stated otherwise, a test set holds 6000 clean sessions (83.3 clean hours) and 1050--1120 attacked sessions, with seven attack types and a weak-power companion set. We report detection with 95\% Wilson intervals, false alarms per hour with exact Poisson ranges, the median and 90th-percentile delay, and results for consistent takeover and for weak (0--1~dB) spoofers. All numbers are simulated unless marked as real.
+Unless stated otherwise, a test set holds 6000 clean sessions (83.3 clean hours) and 1050--1120 attacked sessions, with seven attack types and a weak-power companion set. We report detection with 95\% Wilson intervals, the event-based false-alarm ratio FAR$_{\mathrm{ev}}$ with Wilson intervals, false alarms per hour with exact Poisson ranges, the median and 90th-percentile delay, and results for consistent takeover and for weak (0--1~dB) spoofers. All numbers are simulated unless marked as real.
+
+The event-based false-alarm ratio is $\mathrm{FAR}_{\mathrm{ev}}=100\,\mathrm{FP}/(\mathrm{TP}+\mathrm{FP})$ in percent, equal to 100 minus the precision: FP counts false-alarm events on clean flights, TP the attacked sessions that are detected, so it is the share of all alarm events that are false (a false discovery ratio). It depends on how many clean and attacked sessions an evaluation contains, so it is comparable only between methods scored on the same set, and we always give false alarms per hour next to it; that rate is a property of the clean flight time alone and bounds the burden on a flight.
 
 \subsection{Results on the original simulator}
 With the final settings (persistence 5, budget 0.5 per hour) the LightGBM detector reaches a detection rate of 0.994 (0.988--0.997) with 0.72 false alarms per hour (range 0.55--0.93) and a median delay of 0.94~s (90th percentile 3.2~s). Consistent takeover is detected in 0.96 of the sessions. For weak spoofers the overall detection is 0.950.
@@ -307,16 +335,152 @@ Two-layer~\cite{xie2026robust} & All & 0.087 & 0.00 & 3.1 & 0.86 \\
 \end{tabular}
 \end{table}
 
-Four observations follow. First, among the methods that use all inputs and learn from our features, detection lies between 0.87 and 0.91, and the 95\% intervals overlap almost completely (for example 0.795--0.914 for the baseline and 0.850--0.951 for the drift-corrected variant), so we do not rank them. Second, inertial and barometric inputs help: the receiver-only methods detect 0.83, reach only 0.80 against weak spoofers (0.88--0.92 with all inputs), and have a median delay of 3.6--4.4~s against 1.1--2.1~s. Third, the generic Kalman-innovation detector reaches 0.85 but never detects consistent takeover, and the generic direct comparison reaches 0.43; both are generic versions of method families that~\cite{xie2026robust} cites without defining. Fourth, the two-layer method of Xie \emph{et al.} reaches 0.09 on our sessions at this level. Its position-slope statistic equals the vehicle speed and is not normalised across our four airframe classes, and our simulated IMU is a consumer-grade sensor about two orders of magnitude noisier than the one in their Table~II. The comparison therefore shows how the method behaves under our conditions, and it is not a test of that method under its published ones.
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.9\columnwidth]{figs/fig_delay_far_tradeoff.png}
+\caption{Median detection delay against false alarms per hour for the methods of Table~\ref{tab:cmp} (simulation; lower left is better).}
+\label{fig:pareto}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.9\columnwidth]{figs/fig_pr_curves.png}
+\caption{Row-level precision--recall curves on the sealed set (clean rows and consistent-takeover sessions) for four feature sets of the same LightGBM and for the tuned stack (average precision in the legend). These are feature-set variants, not re-implementations of the cited detectors.}
+\label{fig:pr}
+\end{figure}
+
+Four observations follow. First, among the methods that use all inputs and learn from our features, detection lies between 0.87 and 0.91, and the 95\% intervals overlap almost completely (for example 0.795--0.914 for the baseline and 0.850--0.951 for the drift-corrected variant), so we do not rank them. Second, inertial and barometric inputs help: the receiver-only methods detect 0.83, reach only 0.80 against weak spoofers (0.88--0.92 with all inputs), and have a median delay of 3.6--4.4~s against 1.1--2.1~s. Third, the generic Kalman-innovation detector reaches 0.85 but never detects consistent takeover, and the generic direct comparison reaches 0.43; both are generic versions of method families that~\cite{xie2026robust} cites without defining. Fourth, the two-layer method of Xie \emph{et al.} reaches 0.09 on our sessions at this level. Its position-slope statistic equals the vehicle speed and is not normalised across our four airframe classes, and our simulated IMU is a consumer-grade sensor (accelerometer noise 0.2~m/s$^2$ per sample) while their Table~II corresponds to about $2.3\times10^{-4}$~m/s$^2$ per sample at 10~Hz. The comparison therefore shows how the method behaves under our conditions, and it is not a test of that method under its published ones.
+
+\subsection{Kinematic-consistency features: ablation on a sealed test set}
+\emph{Protocol.} The plan, feature definitions, acceptance rule and seeds were committed before the sessions were generated. Sessions come from the calibrated world with the command stream added (four airframe classes, consumer IMU, wind 0.3~m/s). A GPS-only set A is the 20 features after a Spearman cleanup (pairs with $|\rho|>0.85$, the feature with lower LightGBM gain dropped): only two features went, \texttt{imu\_resid\_long\_mps2} ($\rho=0.96$ with \texttt{imu\_resid\_mps2}) and \texttt{cn0\_fall\_db} ($0.86$ with \texttt{cn0\_rise\_db}), leaving 18. Set B adds the eight kinematic-consistency features (26); set C adds the clock-bias rate and the Allan deviation (27). On validation data, B replaced A if consistent takeover rose by at least 0.03 on both validation sets, weak-power detection did not fall and hold-out false alarms stayed at or below 1 per hour; C was compared with the accepted set. B was accepted (consistent takeover +0.33 and +0.53); C was not (+0.00 and +0.02). The sealed test sets (1\,120 attacked sessions, 83.3 clean hours) were generated after the lock and each set was scored once. Leave-one-session-out cross-validation was not used: it is not feasible with a one-class SVM at about 8\,000 sessions, and the session-level split with a sealed test already keeps the test data out of fitting.
+
+\begin{table*}[t]
+\caption{Ablation on the sealed test set (simulation). Precision and F1 count false-alarm events on clean sessions against detected attacked sessions (1\,120 attacked sessions, 83.3 clean hours), so they depend on that ratio. CT = consistent takeover (160 sessions); slow = acceleration below 0.15~m/s$^2$ (69 sessions). PR-AUC is computed on rows.}
+\label{tab:kc}
+\centering
+\footnotesize
+\begin{tabular}{@{}llcccccccc@{}}
+\toprule
+Set & Recipe & Detection & CT & Slow CT & Precision & F1 & PR-AUC & FA/h (upper 95\%) & Delay med./p90 (s) \\
+\midrule
+A (18, GPS only) & LightGBM & 0.849 & 0.406 & 0.348 & 0.991 & 0.914 & 0.880 & 0.11 (0.21) & 5.3 / 18.2 \\
+A & ensemble & 0.865 & 0.494 & 0.435 & 0.943 & 0.902 & 0.882 & 0.71 (0.91) & 1.0 / 15.4 \\
+B (26, + kinematic estimator) & LightGBM & 0.965 & 0.787 & 0.609 & 0.934 & 0.949 & 0.938 & 0.91 (1.14) & 1.7 / 14.5 \\
+B & ensemble & 0.950 & 0.769 & 0.580 & 0.954 & 0.952 & 0.939 & 0.61 (0.80) & 1.4 / 15.0 \\
+C (27, + clock) & LightGBM & 0.963 & 0.769 & 0.594 & 0.951 & 0.957 & 0.939 & 0.67 (0.87) & 1.9 / 14.7 \\
+C & ensemble & 0.944 & 0.756 & 0.551 & 0.965 & 0.954 & 0.939 & 0.46 (0.63) & 1.5 / 15.1 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\emph{Results.} The kinematic-consistency features are what moves consistent takeover: from 0.41 to 0.79 with LightGBM and from 0.49 to 0.77 with the rank-averaged ensemble of Section~\ref{sec:impl}, and overall detection from 0.85 to 0.97 and 0.87 to 0.95 (Table~\ref{tab:kc}). Against weak-power spoofers, B reaches 0.95 detection and 0.73--0.77 on consistent takeover, against 0.78--0.85 and 0.17--0.46 for A; the weak test set has few clean hours, so its false-alarm bounds are wide (upper bound about 2.6 per hour). The clock features add nothing measurable in simulation, and we do not claim that they help. The gain over A is larger than the earlier feasibility results for the residual alone suggested, and we have not isolated which of the eight features carries it.
+
+\emph{Which features carry the gain.} On the validation sets we added each of the eight features to set A, removed each from set B, and added three groups (exploratory, not used to change set B). The four residual-size features (magnitude, rate, CUSUM score, variance) together reproduce the gain: consistent takeover 0.78 (0.55--0.91) and 0.70 on the weak set, against 0.78 and 0.72 for all of B, with 0.55 instead of 0.96 false alarms per hour on the hold-out. The two features that do not use the estimator (barometer--GNSS altitude and the inertial acceleration residual) reach only 0.50 and 0.23, so the improvement comes from the estimator and not from those cross-checks. The north and east components add false alarms without adding detection. No single feature is necessary: removing any one leaves detection unchanged, so the features are redundant. With 18 consistent-takeover sessions on the main validation set, differences below about 0.1 are within noise.
+
+\emph{Calibration and false alarms.} We tried to lower the false-alarm rate with three changes to the thresholds of set B, decided on a fresh test set by a rule written beforehand (at most 0.6 per hour, detection not more than 0.02 and consistent takeover not more than 0.03 below the locked threshold): a threshold calibrated on 83 clean hours instead of 11, one threshold per airframe class, and persistence 10 instead of 5. None qualified. The locked threshold itself gave 1.66 false alarms per hour on this fresh set (upper bound 2.10) against 0.91 on the sealed test, so false-alarm rates of this detector vary by almost a factor of two between fresh sets of 42--83 hours. The large calibration set gave 0.67 (0.97) and a consistent takeover of 0.79 (rule failed on false alarms); per-airframe thresholds gave 1.15, with fixed-wing sessions at 2.5 per hour; persistence 10 gave 0.50 (0.77) but consistent takeover fell to 0.78 from 0.83, 0.02 beyond the allowed drop, so it was not accepted and not re-tuned.
+
+\emph{Robustness to a wrong command model.} The estimator assumes a command lag of 1.0~s and wind of 0.3~m/s. We scored sets A and B unchanged on worlds with a true lag of 0.5 or 1.5~s and a true wind of 0.6 or 1.0~m/s (80 consistent-takeover sessions each). A wrong lag is tolerable: at 0.5~s consistent takeover is 0.89 and false alarms 1.9 per hour; at 1.5~s they are 0.86 and 3.5 per hour, which just fails our rule (at most twice the nominal false-alarm rate, 3.3 per hour). A wrong wind level is not: at 0.6~m/s the false-alarm rate rises to 19 per hour and at 1.0~m/s to 106 per hour, while set A stays at 0.1--0.6 per hour. Recalibrating the threshold on half of the scenario's clean sessions brings false alarms back to 0.4--0.7 per hour, but then consistent takeover falls to 0.50 at 0.6~m/s and 0.33 at 1.0~m/s, no better than set A (0.49 and 0.44). The kinematic-consistency features therefore help only when the assumed wind level is close to the real one; a wind-aware or adaptive command-noise model would be needed before the result can be expected to transfer to flight.
+
+\emph{Summary of measured values.} Overall detection is 0.97. Consistent takeover is 0.787 and 0.769 on the two sealed sets, and slow consistent takeover is 0.58--0.61. False alarms for set B are 0.91 per hour with LightGBM (upper bound 1.14) and 0.61 with the ensemble (upper bound 0.80); the same sessions give 0.11 per hour for set A with LightGBM, so the kinematic-consistency features cost false alarms. We report both recipes rather than pick one.
+
+\emph{What is not claimed.} (i) A corridor-safety guarantee: a bound on how far an undetected ramp can move the fix was derived from the gate parameters and tested; 32 of 160 ramp sessions exceeded it, by up to 21~m, so only the measured worst case is reported. (ii) That most rows can skip the classifier: the gate cannot replace it. (iii) That clock features help. (iv) Any hardware result: the command model, the 1.0~s lag and the wind level are assumptions, and a wrong lag would shift the residual and raise false alarms in flight.
+
+\subsection{Real receiver streams with injected attacks}
+The public Nayfeh recordings contain only the receiver's position message: position, velocity, HDOP, satellite count and fix type, at about 5~Hz. They have no inertial, barometer, C/N0 or command channel, so the kinematic-consistency features and set B cannot be evaluated on them, and we cannot build a hybrid set that keeps real inertial and command logs. What we could do, and pre-registered beforehand, is to add simulated attacks to the real position and velocity streams (consistent takeover at 0.05--0.30~m/s$^2$, step and ramp; HDOP and satellite count unchanged, as for a signal-matched attacker) and to score them with a LightGBM trained on simulation using only the six features computable from these fields. The 0.95 hours of real clean data (42 contiguous pieces) gave no false alarm (upper bound 3.9 per hour), which is too little data to say more. The same six-feature model detects almost nothing, in simulation (0.04) as well as on the 1176 hybrid sessions (0.00, 95\% upper bound 0.01), including steps. Position and velocity alone cannot separate these attacks from the benign position jumps that the calibrated simulator reproduces; the other layers need inertial and signal-level inputs that these recordings lack. This experiment therefore adds no evidence of detection on real data. A hybrid set with real inertial and command logs needs our own flight recordings.
+
+\subsection{Two-subspace one-class stacking and tuning}
+We tested a stacked detector on a fresh sealed set of 4120 sessions (seed 141000, opened once, simulation only). Stage 1 fits one RBF one-class SVM on clean rows of the kinematic and inertial features and a second on the signal, clock and receiver features; their out-of-fold distances join set B as inputs to a LightGBM. We tuned the SVM and LightGBM settings and the persistence length with Optuna (40 trials, objective: row-level average precision, 3-fold cross-validation grouped by session on the training sessions; leave-one-session-out was not feasible with about 3000 sessions). Table~\ref{tab:hp} lists the ranges and the selected values. The baselines of Table~\ref{tab:cmp} were not tuned in this way.
+
+\begin{table}[t]
+\caption{Search ranges and selected values of the tuned stack (Optuna, 40 trials).}
+\label{tab:hp}
+\centering
+\footnotesize
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Parameter & Range & Selected \\
+\midrule
+SVM $\nu$ & 0.005--0.15 (log) & 0.064 \\
+SVM $\gamma$ & 0.001--1 (log) & 0.052 \\
+Leaves & 15--127 & 56 \\
+Max depth & 3--10 & 6 \\
+Learning rate & 0.01--0.2 (log) & 0.016 \\
+Min.\ child samples & 10--100 & 56 \\
+Subsample & 0.6--1.0 & 0.71 \\
+Column sample & 0.6--1.0 & 0.80 \\
+$\lambda_2$, $\lambda_1$ & 0.001--10 (log) & 4.75, 0.020 \\
+Takeover row weight & 1--5 & 1.48 \\
+Persistence $k$ & 1--10 & 4 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+On the sealed set (Table~\ref{tab:stack}) the stack does not improve on the locked LightGBM on set B: detection is 0.973 (locked), 0.971 (stack, default settings) and 0.952 (tuned); consistent takeover is 0.83 for all three. Tuning lowered false alarms from 1.25 to 0.53 per hour (upper bounds 1.64 and 0.80) at a lower detection and a longer median delay (2.4~s against 1.8~s), mostly through the shorter persistence and the threshold, and the cross-validated average precision rose only from 0.937 to 0.941. We therefore treat the stage-1 distances as not shown to help, and we do not claim the stack as an improvement. The locked LightGBM on set B, with persistence 5, therefore remains our final model, and the stack is reported as a negative result.
+
+\begin{table}[t]
+\caption{Sealed test of the stack (simulation; 95\%\ intervals). FA/h with the event-based false-alarm ratio FAR$_{\mathrm{ev}}$ in brackets.}
+\label{tab:stack}
+\centering
+\footnotesize
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+Model & Det. & Cons.\ tak. & F1 & PR-AUC & FA/h & Delay med/p90 (s) \\
+\midrule
+Locked, set B & 0.973 & 0.83 & 0.964 & 0.955 & 1.25 [4.6\%] & 1.8 / 14.8 \\
+Stack, default & 0.971 & 0.83 & 0.959 & 0.952 & 1.49 [5.4\%] & 2.0 / 14.9 \\
+Stack, tuned & 0.952 & 0.83 & 0.966 & 0.959 & 0.53 [2.0\%] & 2.4 / 15.0 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\emph{Clean-only against binary first stage.} We withheld all consistent takeovers below 0.15~m/s$^2$ from training and compared one-class distances (trained on clean rows) with binary-SVM distances (trained on clean and attacked rows) at persistence 5 and a 0.5 per hour calibration. For takeovers below 0.10~m/s$^2$ (33 sessions) the detection is 0.58 (0.41--0.73) with one-class and 0.61 (0.44--0.75) with binary distances, so the data do not separate them; for 0.10--0.15~m/s$^2$ (27 sessions) it is 0.78 (0.59--0.89) against 0.63 (0.44--0.78), and for 0.15~m/s$^2$ and above (100 sessions) 0.94 against 0.88, with overlapping intervals. The false-alarm rates differ (0.89 and 0.58 per hour), so the comparison is not at equal false alarms. We read this as weak support for the clean-only choice, not as proof.
+
+\emph{Receiver statistics of the reference method.} With the same LightGBM and rule on the sealed set, the four layer-1 statistics of~\cite{xie2026robust} give a detection of 0.43 and no consistent takeover detected (0.00), at 0.26 false alarms per hour, against 0.97 and 0.83 for set B (1.25 per hour).
+
+\subsection{Real PX4 flight logs with injected attacks}
+Where the public receiver recordings lack inertial and command data, 30 PX4 ULog files supply them: IMU, barometer, attitude, receiver fixes and the controller's velocity setpoint, resampled to 10~Hz with the receiver fix held between its 2--5~Hz updates. Plan and rules were written before scoring. Only one log has real GPS (HDOP 0.5--0.6 with 18--22 satellites): a single outdoor flight of 77~s. The other 24 usable segments come from autopilot simulation (simulator or hardware-in-the-loop, with HDOP 0 and a constant satellite count), so their inertial and command data are simulated as well. We injected consistent takeover (0.05--0.30~m/s$^2$), ramps and steps on the receiver stream only; the recorded IMU, barometer, attitude and commands, and the receiver output before the 30~s onset, are unchanged bit for bit. The estimator ran on the unedited logs and its residual stayed small on 21 of 25 segments (95th percentile below 20~m); on four simulated logs it diverged (58--350~m), which we identified before scoring and report separately.
+
+We scored the tuned stack of the previous subsection without refitting or recalibration; ten of its 26 features have no input in these logs and were set to zero. On the real-GPS flight the event-based false-alarm ratio is 0\% (25 detected sessions, no false-alarm event; the 0.02 clean hours make this uninformative); on the 20 convergent simulated-GPS segments it is 0.2\%, and with the four divergent segments 7.6\%. On the real-GPS flight the detection is 0.89 (0.73--0.96, 28 sessions): 0.85 for consistent takeover, 0.62 (8 sessions) below 0.15~m/s$^2$, and all steps and ramps, with a median delay of 12.9~s. This is an end-to-end proof of concept on one 77~s flight, not a statistical result; its clean time of 0.02 hours gives no usable false-alarm rate. On the 20 convergent simulated-GPS segments (560 attacks, 1.55 clean hours) detection is 0.84 (0.81--0.87), consistent takeover 0.81, and 0.54 (0.47--0.62) below 0.15~m/s$^2$, with 0.65 false alarms per hour (upper bound 3.6). Including the four divergent segments raises false alarms to 23 per hour (almost all from those logs) and lowers detection to 0.80, which shows how a command stream that does not match the motion defeats the estimator. Multi-hour evaluation on real hardware is left to flight-controller recordings of our own.
+
+\subsection{The same hyperparameter search for all methods}
+To avoid comparing tuned and untuned models, we ran the same Optuna search (30 trials, row-level average precision in a 3-fold cross-validation by session on the training sessions, plan written beforehand) for our model on set B, for the four layer-1 statistics of~\cite{xie2026robust} with a LightGBM, and for the features of~\cite{gormus2026realtime} with an XGBoost, and chose the persistence of each on the calibration sessions. The generic Kalman-innovation statistic has no model parameter and keeps its clean-flight threshold only. All methods were scored once on a new sealed set (4120 sessions, seed 161000). The second layer of~\cite{xie2026robust} and the other parts of the cited systems are not included, so the rows are feature-set variants in our pipeline, not full re-implementations.
+
+\begin{table*}[t]
+\caption{Same search, one sealed set (simulation). Det.: detection; CT: consistent takeover; slow CT: below 0.15~m/s$^2$; FAR$_{\mathrm{ev}}$: event-based false-alarm ratio in \%; FA/h with 95\% Poisson upper bound.}
+\label{tab:tuned}
+\centering
+\footnotesize
+\begin{tabular}{@{}lcccccclc@{}}
+\toprule
+Method & $k$ & Det. & CT & Slow CT & FAR$_{\mathrm{ev}}$ (\%) & FA/h (upper) & Delay med / p90 (s) \\
+\midrule
+Set B, default (locked) & 5 & 0.966 & 0.81 & 0.59 & 4.1 & 1.10 (1.47) & 1.8 / 14.5 \\
+Set B, tuned & 1 & 0.952 & 0.79 & 0.56 & 3.1 & 0.82 (1.14) & 2.3 / 14.2 \\
+Layer-1 statistics of~\cite{xie2026robust}, tuned & 2 & 0.489 & 0.01 & 0.02 & 6.2 & 0.86 (1.20) & 0.8 / 14.2 \\
+Features of~\cite{gormus2026realtime}, tuned & 5 & 0.316 & 0.23 & 0.23 & 20.3 & 2.16 (2.66) & 0.8 / 12.8 \\
+Features of~\cite{gormus2026realtime}, default & 5 & 0.224 & 0.21 & 0.19 & 20.3 & 1.54 (1.96) & 0.6 / 15.6 \\
+Kalman innovation (generic), untuned & 1 & 0.838 & 0.01 & 0.00 & 2.0 & 0.46 (0.71) & 1.5 / 12.1 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figs/fig_baseline_comparison.pdf}
+\caption{The methods of Table~\ref{tab:tuned} on the sealed set (simulation). (a) Overall and consistent-takeover detection with 95\% Wilson intervals. (b) Event-based false-alarm ratio FP/(TP+FP) in percent with 95\% Wilson intervals; false alarms per hour are printed beside each bar. (c) Detection delay: bar = median, tick = 90th percentile.}
+\label{fig:cmp}
+\end{figure*}
+
+In event terms, 4.1\% of the alarm events of set B (default) are false, against 3.1\% tuned, 6.2\% for the layer-1 statistics, 20.3\% for the features of~\cite{gormus2026realtime} and 2.0\% for the innovation statistic, whose low ratio comes with a detection of consistent takeover of only 0.01. Tuning did not help our own model: set B with the default settings has detection 0.966, consistent takeover 0.81 and 1.10 false alarms per hour, and the tuned model 0.952, 0.79 and 0.82, with intervals that overlap. The receiver-statistic methods stay far below set B for consistent takeover even when tuned (0.01 for the layer-1 statistics, 0.23 for the features of~\cite{gormus2026realtime}), because these attacks leave receiver-level statistics in their normal range. The generic innovation statistic detects 0.84 of all attacks at 0.46 false alarms per hour but almost no consistent takeover (0.01); its false-alarm rate is the lowest of all methods. Tuning raised the detection of the features of~\cite{gormus2026realtime} from 0.22 to 0.32 and their false alarms from 1.54 to 2.16 per hour.
 
 \subsection{Scope and limitations}
-All detection and delay results come from simulation. Clock, sensor and spoofer parameters are assumptions, and only three families of clean-flight events (satellite drops and rises, HDOP changes and position jumps) were calibrated, against twelve flights of one drone and receiver at one open-sky site. The clean false-alarm rates of the calibrated world therefore describe sites of that kind. Larger HDOP jumps and the fine position-velocity jitter of real receivers are still above the real values in the simulator, and lock-reset behaviour could not be calibrated because the public data have no lock flag. The hardware decoders have been tested on synthetic frames only. Weak-power consistent takeover (0.69 on the original simulator, 0.49 in the harder world) remains below our 0.85 target, and delays for slow attacks remain long. Matching two methods to the same false-alarm rate on one clean set does not give the same rate on another (0.34 to 1.42 per hour in our check), because alarms cluster in sessions with nuisance events. The next steps are bench recordings with a u-blox receiver and the flight controller, a replay through a conducted setup, and on-board latency measurement.
+All detection and delay results come from simulation; the public real recordings have no inertial, barometer, signal-level or command data, so they support only the clean-behaviour calibration (Section~\ref{sec:eval}). Clock, sensor and spoofer parameters are assumptions, and only three families of clean-flight events (satellite drops and rises, HDOP changes and position jumps) were calibrated, against twelve flights of one drone and receiver at one open-sky site. The clean false-alarm rates of the calibrated world therefore describe sites of that kind. Larger HDOP jumps and the fine position-velocity jitter of real receivers are still above the real values in the simulator, and lock-reset behaviour could not be calibrated because the public data have no lock flag. The hardware decoders have been tested on synthetic frames only. The kinematic-consistency experiments add three assumptions that are untested on hardware: the command model with a 1.0~s lag, wind of 0.3~m/s (the detector breaks down at 0.6~m/s and above if the estimator is not told, Section~\ref{sec:eval}), and consumer-grade IMU noise parameters that are assumed, not measured. Three design decisions should be read with care. The long-window inertial feature was designed after the consistent-takeover weakness showed in an earlier test, so its improvement is not a blind prediction. The model-selection rule was amended once (a minimum detection of 0.5, after a decision tree and an isolation forest passed with almost no detection); the original and amended rules select the same model. The one-class SVM won the original selection by a delay tie-break of 0.08~s (one sample), and boosted models were better on a later fresh test, so the choice between the rule-selected and the adopted model is a judgement. Weak-power consistent takeover (0.69 on the original simulator, 0.49 in the harder world) remains lower than for other attacks, and delays for slow attacks remain long. Matching two methods to the same false-alarm rate on one clean set does not give the same rate on another (0.34 to 1.42 per hour in our check), because alarms cluster in sessions with nuisance events. The next steps are bench recordings with a u-blox receiver and the flight controller, a replay through a conducted setup, and on-board latency measurement.
 
 %% ------------------------------------------------------------------
 \section{Conclusion}
 \label{sec:conclusion}
 
-We presented a ten-layer causal detector for GNSS spoofing on UAVs, together with a reproducible simulation framework, a pre-registered evaluation protocol and a calibration of clean-flight behaviour to real flights. On the original simulator the detector reaches 0.99 detection with 0.72 false alarms per hour and a median delay of 0.94~s. Stronger attackers and a more realistic world show clearly which cues matter. Calibrating the simulator to real clean flights and retraining brings false alarms to 0.07 per hour, with a 95\% upper bound of 0.16. We hope the protocol, with its fixed rules and hashed datasets, helps others compare detectors on equal terms. Our next steps are real bench and flight recordings, on-board latency measurement and a feature that keeps false-alarm rates steady across airframe classes.
+We presented a ten-layer causal detector for GNSS spoofing on UAVs, together with a reproducible simulation framework, a pre-registered evaluation protocol and a calibration of clean-flight behaviour to real flights. On the original simulator the detector reaches 0.99 detection with 0.72 false alarms per hour and a median delay of 0.94~s. Stronger attackers and a more realistic world show clearly which cues matter. Calibrating the simulator to real clean flights and retraining brings false alarms to 0.07 per hour, with a 95\% upper bound of 0.16. We hope the protocol, with its fixed rules and hashed datasets, helps others compare detectors on equal terms. Adding a command-driven kinematic residual raised consistent-takeover detection from 0.41 to 0.79 on a sealed simulated test, with overall detection of 0.97 and 0.9 false alarms per hour; none of three threshold fixes was accepted, and the result depends on an assumed command model: it does not survive a wind level twice the assumed one without a wind-aware estimator. A two-subspace one-class stack with tuned parameters did not improve on the locked model on a sealed set, so the simpler model is kept. Our next steps are real bench and flight recordings, a measurement of the command lag, on-board latency measurement and a feature that keeps false-alarm rates steady across airframe classes.
 
 \section*{Acknowledgment}
 [To be added.]
@@ -334,7 +498,7 @@ We presented a ten-layer causal detector for GNSS spoofing on UAVs, together wit
 \bibitem{shang2026covert} X. Shang, L. Cai, X. Wang, G. Xu, and P. Du, ``Covert UAV directional spoofing algorithm evading multiple anti-spoofing techniques,'' \emph{IEEE Trans. Veh. Technol.}, vol. 75, no. 7, p. 13604, Jul. 2026.
 \bibitem{zeng2026gnss} Y. Zeng, Z. Lu, X. Zhao, Z. Xiao, S. Ni, Z. Han, and K. Li, ``GNSS jamming and spoofing threats in UAV navigation: Countermeasure status and challenges,'' \emph{IEEE Commun. Surveys Tuts.}, vol. 28, pp. 5909--5948, 2026.
 \bibitem{psiaki2016gnss} M. L. Psiaki and T. E. Humphreys, ``GNSS spoofing and detection,'' \emph{Proc. IEEE}, vol. 104, no. 6, pp. 1258--1270, Jun. 2016.
-\bibitem{spanghero2024time} M. Spanghero and P. Papadimitratos, ``Time-based GNSS attack detection,'' KTH Royal Institute of Technology, Stockholm, Sweden, author copy. [Venue and year to be confirmed.]
+\bibitem{spanghero2024time} M. Spanghero and P. Papadimitratos, ``Time-based GNSS attack detection,'' IEEE Trans.\ Aerosp.\ Electron.\ Syst., early access, 2025, arXiv:2502.03868.
 \bibitem{nayfeh2023machine} M. Nayfeh, Y. Li, K. Al Shamaileh, V. Devabhaktuni, and N. Kaabouch, ``Machine learning modeling of GPS features with applications to UAV location spoofing detection and classification,'' \emph{Comput. Secur.}, vol. 126, Art. no. 103085, 2023.
 \bibitem{gormus2026realtime} A. F. Gormus, M. E. Hatayoglu, E. Pirverdiyev, G. Karacayilmaz, S. Gonen, and D. Dahman, ``Real-time detection of GPS jamming and spoofing attacks on unmanned aerial vehicles using machine learning,'' \emph{Comput. Ind. Eng.}, vol. 219, Art. no. 112207, 2026.
 \bibitem{xie2026robust} L. Xie, T. Xiao, M. Zhou, W. Nie, and X. Yang, ``Robust two-layer UAV spoofing detection based on multi-source/multi-dimensional data analysis for low-altitude networks,'' \emph{IEEE Trans. Netw. Sci. Eng.}, vol. 13, pp. 6737--6753, 2026.

@@ -1,0 +1,94 @@
+{
+ "version": 1,
+ "note": "Follow-up to Kinematic estimator Week 3 (docs/plans/KINEMATIC_CONSISTENCY_PLAN.md, 'Week 3 follow-ups'). Written before any session of these seed blocks is generated. Three parts: (1) which features carry the gain, (2) a false-alarm fix, (3) robustness to a wrong command model. All simulated.",
+ "reuse": {
+  "features": "sim_t3_val / sim_t3_weakval / sim_t3_fahold with the Week 3 features (cached); model, rule and sets A and B as in configs/kinematic_week3_plan.json and configs/locked_kinematic_week3.json; the sealed sim_t3_test sets stay sealed and are not touched"
+ },
+ "datasets": {
+  "sim_t3_cal": {
+   "use": "clean-only, large calibration set for thresholds (part 2); 83.3 h",
+   "cmd": "python -m ten_layer_detector.world_v4 --out datasets/sim_t3_cal --seed 116000 --n-clean 1500 --n-per-attack 0 --quiet-json configs/sim_v5.json --commands-json configs/kinematic_week3_plan.json"
+  },
+  "sim_t3_test2": {
+   "use": "fresh test for part 2 and the nominal control of part 3, opened once; 750 clean + 40 per attack type per platform",
+   "cmd": "python -m ten_layer_detector.world_v4 --out datasets/sim_t3_test2 --seed 118000 --n-clean 750 --n-per-attack 40 --quiet-json configs/sim_v5.json --commands-json configs/kinematic_week3_plan.json"
+  },
+  "sim_t3_r_lag05": {
+   "use": "robustness scenario lag05: true command model {'lag_s': 0.5, 'wind_sigma_mps': 0.3}, kinematic estimator still assumes lag 1.0 s / wind 0.3 m/s; 750 clean + 20 per attack type per platform",
+   "cmd": "python -m ten_layer_detector.world_v4 --out datasets/sim_t3_r_lag05 --seed 121000 --n-clean 750 --n-per-attack 20 --quiet-json configs/sim_v5.json --commands-json configs/kinematic_robust_lag05.json"
+  },
+  "sim_t3_r_lag15": {
+   "use": "robustness scenario lag15: true command model {'lag_s': 1.5, 'wind_sigma_mps': 0.3}, kinematic estimator still assumes lag 1.0 s / wind 0.3 m/s; 750 clean + 20 per attack type per platform",
+   "cmd": "python -m ten_layer_detector.world_v4 --out datasets/sim_t3_r_lag15 --seed 122000 --n-clean 750 --n-per-attack 20 --quiet-json configs/sim_v5.json --commands-json configs/kinematic_robust_lag15.json"
+  },
+  "sim_t3_r_wind06": {
+   "use": "robustness scenario wind06: true command model {'lag_s': 1.0, 'wind_sigma_mps': 0.6}, kinematic estimator still assumes lag 1.0 s / wind 0.3 m/s; 750 clean + 20 per attack type per platform",
+   "cmd": "python -m ten_layer_detector.world_v4 --out datasets/sim_t3_r_wind06 --seed 123000 --n-clean 750 --n-per-attack 20 --quiet-json configs/sim_v5.json --commands-json configs/kinematic_robust_wind06.json"
+  },
+  "sim_t3_r_wind10": {
+   "use": "robustness scenario wind10: true command model {'lag_s': 1.0, 'wind_sigma_mps': 1.0}, kinematic estimator still assumes lag 1.0 s / wind 0.3 m/s; 750 clean + 20 per attack type per platform",
+   "cmd": "python -m ten_layer_detector.world_v4 --out datasets/sim_t3_r_wind10 --seed 124000 --n-clean 750 --n-per-attack 20 --quiet-json configs/sim_v5.json --commands-json configs/kinematic_robust_wind10.json"
+  }
+ },
+ "part1_attribution": {
+  "status": "exploratory, report only; no model or feature set is changed by it",
+  "data": "sim_t3_val train/calibration/validation, sim_t3_weakval, sim_t3_fahold (as in the Week 3 validation run)",
+  "model": "LightGBM, persistence 5, calibrated at 0.5 FA/h on the calibration split, seed 0",
+  "arms": {
+   "add_one": "A + one of the 8 kinematic estimator features (8 arms)",
+   "drop_one": "B minus one of the 8 (8 arms)",
+   "groups": {
+    "G1_residual_size": [
+     "residual_magnitude",
+     "residual_rate",
+     "cusum_score",
+     "residual_variance_10s"
+    ],
+    "G2_residual_direction": [
+     "residual_direction_n",
+     "residual_direction_e"
+    ],
+    "G3_no_kinematic": [
+     "baro_vs_gps_alt",
+     "imu_vs_gps_accel"
+    ]
+   },
+   "group_arms": "A+G1, A+G2, A+G3, A+G1+G2 (the kinematic estimator-only features), B"
+  },
+  "why_G3": "baro_vs_gps_alt and imu_vs_gps_accel do not use the kinematic estimator. If A+G3 explains most of the gain, the 'kinematic estimator' claim in the paper is wrong and must be rewritten.",
+  "reported": "detection, consistent takeover, weak consistent takeover, hold-out FA/h per arm, with Wilson 95% intervals for consistent takeover (n about 18 and 60: differences under about 0.1 are noise)"
+ },
+ "part2_false_alarms": {
+  "problem": "Set B/LightGBM gives 0.91/h on the sealed test (upper 1.14) against the 0.5 target; on validation hold-out 0.96/h. The threshold was calibrated on about 11 clean hours.",
+  "arms": {
+   "F0": "as locked: threshold from the sim_t3_val calibration split",
+   "F1": "same model, one global threshold calibrated at 0.5 FA/h on sim_t3_cal (83 h)",
+   "F2": "as F1 but one threshold per airframe class, each calibrated at 0.5 FA/h on that class's sim_t3_cal sessions (airframe class is known to the operator)",
+   "F3": "as F1 with persistence 10 (1 s) instead of 5"
+  },
+  "model": "set B, LightGBM, fit on the sim_t3_val train split (unchanged)",
+  "accept_rule": "an arm replaces F0 only if on sim_t3_test2 ALL hold: (1) clean false alarms per hour (point) <= 0.6; (2) overall detection >= F0's - 0.02; (3) consistent-takeover detection >= F0's - 0.03. If several qualify take the lowest false-alarm point, ties to higher detection. Nothing is retuned after seeing test2. All arms are reported either way, with the Poisson upper 95% bound and per-airframe false alarms.",
+  "note": "test2 is opened once for all four arms; sim_t3_cal is used only for thresholds"
+ },
+ "part3_robustness": {
+  "claim_tested": "the Week 3 gain of set B over set A survives a wrong command model",
+  "scenarios": {
+   "nominal": "sim_t3_test2 (lag 1.0 s, wind 0.3 m/s)",
+   "lag05": "true lag 0.5 s",
+   "lag15": "true lag 1.5 s",
+   "wind06": "true wind sigma 0.6 m/s",
+   "wind10": "true wind sigma 1.0 m/s"
+  },
+  "kinematic_assumption": "unchanged in all scenarios: lag compensation 1.0 s, wind sigma 0.3 m/s",
+  "arms": "sets A and B, LightGBM, fit on sim_t3_val train, threshold from its calibration split (the locked recipe), scored on each scenario unchanged; plus 'recal': for B, the threshold recalibrated at 0.5 FA/h on a random half of the scenario's clean sessions (split by session, seed 0) and scored on the other half and all attacked sessions, as a deployer with a recording of clean flight could do",
+  "rule": "descriptive, stated before the run: the claim is called robust to a scenario if B's consistent-takeover detection exceeds A's by at least 0.15 AND B's false alarms per hour (point) are at most twice B's nominal value on test2. Otherwise it is reported as not robust in that scenario. No tuning to repair a failing scenario in this round."
+ },
+ "metrics": [
+  "detection with Wilson 95%",
+  "consistent takeover and slow consistent takeover",
+  "precision, F1 (clean events vs attacked sessions; ratio stated)",
+  "FA/h with Poisson upper 95%",
+  "per-airframe FA/h"
+ ],
+ "stop_rules": "No arm, rule or threshold is changed after the numbers are seen and the run repeated on the same data. A code fix after a first run is reported with the first result."
+}

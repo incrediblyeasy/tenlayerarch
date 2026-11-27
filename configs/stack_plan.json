@@ -1,0 +1,36 @@
+{
+ "version": 1,
+ "note": "Journal revision Step 1 (Comments 1a, 1b, 1c, 3e, 4). Written before sim_t3_test3 is generated and before any stacked model is scored. Supersedes nothing: locked Week 3 results stay as they are.",
+ "data": {
+  "tuning_and_selection": "sim_t3_val train / calibration split, sim_t3_weakval, sim_t3_fahold (validation use; they were seen in Week 3)",
+  "sealed": {"sim_t3_test3": "python -m ten_layer_detector.world_v4 --out datasets/sim_t3_test3 --seed 141000 --n-clean 750 --n-per-attack 40 --quiet-json configs/sim_v5.json --commands-json configs/kinematic_week3_plan.json; opened once, after the lock, for the final models"}
+ },
+ "features": "locked set B of configs/locked_kinematic_week3.json (26) plus the two stage-1 distances",
+ "stage1": {
+  "kin_subspace": ["residual_magnitude", "residual_rate", "cusum_score", "residual_variance_10s", "imu_vs_gps_accel", "baro_vs_gps_alt"],
+  "sig_subspace": "all other columns of set B: signal, clock, geometry and receiver features",
+  "model": "RBF one-class SVM per subspace on standardised clean rows only (up to 20000 rows); score = -decision_function",
+  "leakage_control": "distances used to train stage 3 are out-of-fold: 3 folds by session over the training split, clean sessions of the other two folds fit the SVM; test-time distances come from an SVM fitted on all clean training rows"
+ },
+ "stage3": "LightGBM (class_weight balanced) on set B plus d_kin, d_sig; persistence rule on the score; threshold calibrated at 0.5 FA/h on clean sessions of the calibration split",
+ "arms": {
+  "M0": "locked Week 3 recipe: LightGBM on set B, persistence 5 (reference, no stage 1)",
+  "M1": "stack with the default settings: nu 0.05, gamma scale, LightGBM 31 leaves / lr 0.1 / 200 trees, persistence 5",
+  "M2": "stack tuned by Optuna"
+ },
+ "tuning": {
+  "method": "Optuna TPE, 40 trials, seed 0. Replaces the plan's nested leave-one-session-out: the training split has about 3000 sessions, so leave-one-out with 40 trials is not feasible; the inner loop is 3-fold cross-validation grouped by session on the training split",
+  "objective": "mean over the 3 folds of row-level average precision on the held-out sessions (distances for the held-out fold from SVMs fitted on the other folds' clean rows)",
+  "space": {"nu": "[0.005, 0.15] log", "gamma": "log-uniform [1e-3, 1.0] (applied to standardised features)", "num_leaves": "[15, 127]", "max_depth": "[3, 10]", "learning_rate": "[0.01, 0.2] log", "min_child_samples": "[10, 100]", "subsample": "[0.6, 1.0]", "colsample_bytree": "[0.6, 1.0]", "reg_lambda": "[1e-3, 10] log", "reg_alpha": "[1e-3, 10] log", "ct_sample_weight": "[1.0, 5.0] (weight of consistent-takeover attack rows)"},
+  "persistence": "k in 1..10 chosen after tuning as the value with the highest detection on the calibration split's attacked sessions at 0.5 FA/h (ties: lower median delay). Only a consecutive-k rule exists in the code; M-of-N and EWMA are not implemented here"
+ },
+ "reported_for_M0_M1_M2": "validation set, weak set, hold-out FA/h; then once on sim_t3_test3: detection, consistent takeover, slow consistent takeover (< 0.15 m/s^2), precision, F1, row PR-AUC, FA/h with Poisson 95% bound, delay median and p90; Wilson 95% intervals. No accept rule: all three are reported",
+ "check_comment_4": {
+  "question": "Does a clean-only one-class stage-1 generalise to slower takeovers than a binary SVM stage-1 trained with attacks?",
+  "arms": "S_oc: stack M1 with one-class SVMs. S_bin: the same stack with RBF binary SVMs (C 1, gamma scale, balanced) per subspace, fitted on clean + attacked rows, replacing the one-class distances. Both: stage 3 and the SVMs see no consistent takeover with acceleration below 0.15 m/s^2 in training (those sessions are removed from the training split; other attacks stay)",
+  "test": "sim_t3_test3 consistent-takeover sessions with acceleration < 0.10 (primary), 0.10-0.15, and >= 0.15, detection with Wilson 95% intervals, persistence 5, threshold at 0.5 FA/h",
+  "primary_statistic": "difference S_oc minus S_bin in detection of consistent takeover with acceleration < 0.10"
+ },
+ "check_comment_1c": "already run as Phase 1.2 on the validation sets (reports_v7/phase12.md); repeated once on sim_t3_test3 with LightGBM, persistence 5: X (four layer-1 statistics of [12]) vs B",
+ "baselines": "Tuning of the baselines of [12], [13] and [14] with the same Optuna procedure is a separate step and is not part of this plan"
+}

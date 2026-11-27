@@ -1,0 +1,14 @@
+{
+ "version": 1,
+ "note": "Journal revision plan, Phase 1.2 (journal_revision_implementation_plan.md). Written before the run. Exploratory, validation sets only (sim_t3_val train/calibration/validation, sim_t3_weakval, sim_t3_fahold); no sealed set is opened and no feature set is changed by the result.",
+ "question": "How much of the consistent-takeover gain comes from cross-domain physical features compared with the receiver-level features of Xie et al. [12] and receiver observables?",
+ "model": "LightGBM, persistence 5, threshold calibrated at 0.5 FA/h on the calibration split, seed 0 (as in Week 3)",
+ "arms": {
+  "X": "the four layer-1 window statistics of [12] as implemented in baselines/xie_layer1.py (mad_dd, rho_va, slope_p, slope_v). Table 2 of [12] could not be checked from the repository; this is the repository's reading of it",
+  "RX": ["cn0_shift_db","cn0_std_drop_db","hdop_change","sv_change","hdop_rise","sv_drop","code_carrier_m","lock_reset","const_diff_m","clk_innov_ns","clk_drift_step_nsps","allan_dev_nsps"],
+  "X+RX": "X plus RX",
+  "A": "Week 3 set A (18, locked)",
+  "B": "Week 3 set B (26, locked)"
+ },
+ "reported": "per arm on the validation set and the weak-power set: detection, precision, recall, F1 (clean false-alarm events against detected attacked sessions), row PR-AUC, FA/h (hold-out, Poisson upper 95%), consistent takeover recall with Wilson 95% interval, delay median and p90. No accept rule; descriptive."
+}

@@ -1,0 +1,64 @@
+{
+  "version": 2,
+  "note": "Amendment 1 to the Week 1 plan. Run 1 (configs/kinematic_week1_plan.json; results/kinematic_v1, reports_v7/kinematic_week1_v1.md) did not meet the rule; its residual at wind sigma 0 was already 18 m median on fixed wing, because the kinematic estimator used the commanded velocity as if it were the true velocity while the command leads the true motion by the lag. That is an error in the kinematic estimator model, not a tuned value. The kinematic estimator now measures z = command - lag * IMU acceleration (lag 1.0 s, the same autopilot lag the command model states). Run 1 is kept and counted as a failed arm. Amendment committed before any session of the new seed block is generated; the rule, windows, sigma and T_ref grids are unchanged.",
+  "command_model": {
+    "lag_s": 1.0,
+    "wind_tau_s": 20.0,
+    "stream": [
+      23
+    ],
+    "columns": [
+      "cmd_vn_mps",
+      "cmd_ve_mps",
+      "cmd_vd_mps"
+    ]
+  },
+  "wind_sigma_mps": [
+    0.0,
+    0.3,
+    1.0
+  ],
+  "T_ref_s": [
+    30.0,
+    100.0,
+    null
+  ],
+  "init_s": 5.0,
+  "kinematic": {
+    "sigma_acc": 0.3,
+    "sigma_bias_walk": 0.01,
+    "cmd_var_floor": 0.1,
+    "lag_comp_s": 1.0
+  },
+  "data": {
+    "seed_base": 97500,
+    "platforms": [
+      "multirotor_hover",
+      "multirotor_maneuver",
+      "fixed_wing",
+      "large_slow"
+    ],
+    "n_clean": 40,
+    "n_consistent_takeover": 20,
+    "n_ramp": 20,
+    "imu_grades": [
+      "consumer",
+      "tactical"
+    ],
+    "quiet_from": "configs/sim_v5.json"
+  },
+  "window_s": 20.0,
+  "pseudo_onset_uniform_s": [
+    15.0,
+    35.0
+  ],
+  "pseudo_onset_seed": 97599,
+  "rule": {
+    "metric": "AUC of window-max residual, consistent takeover vs clean",
+    "threshold": 0.9,
+    "platforms_required": 3,
+    "of": 4,
+    "condition": "wind_sigma 0.3, consumer grade, at least one T_ref"
+  },
+  "if_rule_not_met": "Weeks 2-5 not started; report as is"
+}

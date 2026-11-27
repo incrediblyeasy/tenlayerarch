@@ -1,0 +1,6 @@
+datasets/b1_consumer_val  sessions=4420  sha256[:16]=c74f8e05e946dcd6
+datasets/b1_consumer_eval  sessions=2080  sha256[:16]=dab16904aee5b47d
+datasets/b1_consumer_fahold  sessions=3000  sha256[:16]=40a0113a868bce23
+datasets/b1_tactical_val  sessions=4420  sha256[:16]=6d3f1e82ebeafafa
+datasets/b1_tactical_eval  sessions=2080  sha256[:16]=525d8c1f14b6656e
+datasets/b1_tactical_fahold  sessions=3000  sha256[:16]=b8b1b98d8c0d849c

@@ -47,7 +47,7 @@ CELL = ParagraphStyle("cell", fontName="Serif", fontSize=7.8, leading=9, alignme
 REF = ParagraphStyle("ref", fontName="Serif", fontSize=8, leading=9.3, alignment=TA_JUSTIFY, leftIndent=0.26 * inch, firstLineIndent=-0.26 * inch, spaceAfter=1.5)
 ITEM = ParagraphStyle("item", parent=BODY, firstLineIndent=0, leftIndent=0.22 * inch, bulletIndent=0.04 * inch)
 
-ROMAN = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII"]
+ROMAN = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII"]
 GREEK = {"lambda": "λ", "theta": "θ", "tau": "τ", "delta": "δ", "rho": "ρ", "varepsilon": "ε", "omega": "ω", "phi": "φ", "Sigma": "Σ", "sigma": "σ", "sum": "Σ"}
 SYMS = {r"\geq": "≥", r"\ge": "≥", r"\leq": "≤", r"\le": "≤", r"\times": "×", r"\approx": "≈", r"\in": " in ", r"\mathbb{R}": "R", r"\lVert": "‖", r"\rVert": "‖", r"\dots": "…", r"\ldots": "…",
         r"\forall": "for all ", r"\exists": "there exists ", r"\max": "max", r"\min": "min", r"\cdot": "·", r"\quad": "  ", r"\,": " ", r"\;": " "}
@@ -111,6 +111,7 @@ def braced(text: str, cmd: str) -> str:
 class Doc:
     def __init__(self, tex: str):
         t = re.sub(r"(?<!\\)%.*", "", tex)
+        t = t.replace("{table*}", "{table}")  # the preview has one column; main.tex keeps table* for IEEEtran
         self.t = t
         self.bib = re.findall(r"\\bibitem\{([^}]+)\}(.*?)(?=\\bibitem|\\end\{thebibliography\})", t, re.S)
         self.bibnum = {k: i + 1 for i, (k, _) in enumerate(self.bib)}

@@ -24,7 +24,8 @@ def _job(args):
     platform, kind, seed, n_clean, n_per_attack, weak, quiet, force_reset, *rest = args
     imu_grade = rest[0] if rest else None
     iono_unmatched = bool(rest[1]) if len(rest) > 1 else False
-    realism = {**REALISM, "platform": platform, **({"quiet": quiet} if quiet else {}), **({"imu_grade": imu_grade} if imu_grade else {})}
+    commands = rest[2] if len(rest) > 2 else None
+    realism = {**REALISM, "platform": platform, **({"quiet": quiet} if quiet else {}), **({"imu_grade": imu_grade} if imu_grade else {}), **({"commands": commands} if commands else {})}
     matched = kind == "m"
     sessions, meta = generate_mixed_dataset(
         n_clean, n_per_attack, seed=seed, realism=realism, matched_power=matched,
@@ -39,18 +40,18 @@ def _job(args):
     return sessions, meta
 
 
-def build(out: str, seed: int, n_clean: int, n_per_attack: int, weak: bool = False, workers: int = 8, quiet: dict | None = None, force_reset: bool = False, imu_grade: str | None = None, iono_unmatched: bool = False):
+def build(out: str, seed: int, n_clean: int, n_per_attack: int, weak: bool = False, workers: int = 8, quiet: dict | None = None, force_reset: bool = False, imu_grade: str | None = None, iono_unmatched: bool = False, commands: dict | None = None):
     """Per platform: ordinary attackers (all clean sessions plus half the attacks) and matched-power
     attackers (the other half, no clean sessions). Weak sets use power 0-1 dB and no matched attacker."""
     jobs = []
     for k, p in enumerate(PLATFORMS):
         if weak:
-            jobs.append((p, "o", seed + 10 * k, n_clean, n_per_attack, True, quiet, force_reset, imu_grade, iono_unmatched))
+            jobs.append((p, "o", seed + 10 * k, n_clean, n_per_attack, True, quiet, force_reset, imu_grade, iono_unmatched, commands))
         else:
             half = n_per_attack // 2
-            jobs.append((p, "o", seed + 10 * k, n_clean, n_per_attack - half, False, quiet, force_reset, imu_grade, iono_unmatched))
+            jobs.append((p, "o", seed + 10 * k, n_clean, n_per_attack - half, False, quiet, force_reset, imu_grade, iono_unmatched, commands))
             if half:
-                jobs.append((p, "m", seed + 10 * k + 1, 0, half, False, quiet, force_reset, imu_grade, iono_unmatched))
+                jobs.append((p, "m", seed + 10 * k + 1, 0, half, False, quiet, force_reset, imu_grade, iono_unmatched, commands))
     with ProcessPoolExecutor(workers) as ex:
         parts = list(ex.map(_job, jobs))
     sessions = [s for p, _ in parts for s in p]
@@ -70,12 +71,14 @@ def main() -> None:
     p.add_argument("--quiet-json", default=None, help="config file whose 'quiet' block sets the clean-flight nuisances (configs/sim_v5.json)")
     p.add_argument("--imu-grade", default=None, choices=["consumer", "tactical"], help="IMU noise grade (default: consumer, unchanged)")
     p.add_argument("--iono-unmatched-ordinary", action="store_true", help="ordinary attackers do not reproduce the ionospheric code-carrier divergence (configs/sim_v8_iono.json)")
+    p.add_argument("--commands-json", default=None, help="config file whose 'commands' block adds the ground-station velocity command columns (configs/kinematic_week3_plan.json)")
     p.add_argument("--force-reset", action="store_true", help="every attacker resets the receiver lock at onset")
     a = p.parse_args()
     import json
 
     quiet = json.loads(open(a.quiet_json).read())["quiet"] if a.quiet_json else None
-    n = build(a.out, a.seed, a.n_clean, a.n_per_attack, a.weak, a.workers, quiet, a.force_reset, a.imu_grade, a.iono_unmatched_ordinary)
+    commands = json.loads(open(a.commands_json).read())["commands"] if a.commands_json else None
+    n = build(a.out, a.seed, a.n_clean, a.n_per_attack, a.weak, a.workers, quiet, a.force_reset, a.imu_grade, a.iono_unmatched_ordinary, commands)
     print(f"wrote {n} sessions to {a.out}")
 
 

@@ -2,7 +2,7 @@
 
     python -m ten_layer_detector.v7_b3
 Calibrates (L, T, R) per IMU grade on clean calibration sessions only, then measures the maximum position error with
-and without the cap on the attacked evaluation sessions, against the session's unspoofed twin."""
+and without the cap on the attacked evaluation sessions, against the session's unspoofed paired session."""
 from __future__ import annotations
 
 import itertools
@@ -37,7 +37,7 @@ def _cal_job(frame):
     return [run_cap(frame, p)["hold_events"] for p in GRID], _hours(len(frame))
 
 
-def _twin(frame, meta, grade):
+def _paired(frame, meta, grade):
     sid = str(meta["session_id"])
     realism = {"imu": "realistic", "ionosphere": True, "multipath": True, "platform": platform(sid), "quiet": QUIET, "imu_grade": grade}
     return generate_session(60.0, 10.0, "clean", None, sid, int(meta["seed"]), realism=realism)
@@ -49,7 +49,7 @@ def _eval_job(args):
     n = len(frame)
     out = {"sid": str(meta["session_id"]), "platform": platform(str(meta["session_id"])), "type": session_type(frame), "events": r["hold_events"], "hours": _hours(n)}
     if attacked:
-        tw = _twin(frame, meta, grade)
+        tw = _paired(frame, meta, grade)
         tn, te = metric_xy(tw)
         gn, ge = metric_xy(frame)
         t = frame["t_gnss_s"].to_numpy(float)

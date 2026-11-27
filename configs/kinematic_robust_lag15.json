@@ -1,0 +1,8 @@
+{
+ "note": "command stream for the Week 3 robustness scenario lag15; the kinematic estimator features still assume lag 1.0 s and wind 0.3 m/s (configs/kinematic_week3_plan.json)",
+ "commands": {
+  "wind_tau_s": 20.0,
+  "lag_s": 1.5,
+  "wind_sigma_mps": 0.3
+ }
+}

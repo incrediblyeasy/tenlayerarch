@@ -1,0 +1,52 @@
+{
+  "version": 1,
+  "note": "Week 3 of the kinematic estimator proposal (RESEARCH_PROPOSAL.md sections 5-6, docs/plans/KINEMATIC_CONSISTENCY_PLAN.md Week 3). Written before any session of these seed blocks is generated.",
+  "world": "ten_layer_detector/world_v4.py with the v5 quiet block (configs/sim_v5.json), consumer IMU, and the Week 1/2 command stream (wind sigma 0.3 m/s, tau 20 s, lag 1.0 s). The kinematic estimator, T_ref 30 s and statistic are those of configs/kinematic_week1_amend2.json / kinematic_week2_plan.json.",
+  "datasets": {
+    "sim_t3_val": {"use": "train, calibration, validation (all choices)", "cmd": "python -m ten_layer_detector.world_v4 --out datasets/sim_t3_val --seed 111000 --n-clean 1000 --n-per-attack 15 --quiet-json configs/sim_v5.json --commands-json configs/kinematic_week3_plan.json"},
+    "sim_t3_weakval": {"use": "weak-power validation", "cmd": "python -m ten_layer_detector.world_v4 --out datasets/sim_t3_weakval --seed 112000 --n-clean 25 --n-per-attack 15 --weak --quiet-json configs/sim_v5.json --commands-json configs/kinematic_week3_plan.json"},
+    "sim_t3_fahold": {"use": "clean-only hold-out for false alarms; never used to fit or calibrate", "cmd": "python -m ten_layer_detector.world_v4 --out datasets/sim_t3_fahold --seed 115000 --n-clean 750 --n-per-attack 0 --quiet-json configs/sim_v5.json --commands-json configs/kinematic_week3_plan.json"},
+    "sim_t3_test": {"use": "sealed test, generated only after the lock, opened once", "cmd": "python -m ten_layer_detector.world_v4 --out datasets/sim_t3_test --seed 113000 --n-clean 1500 --n-per-attack 40 --quiet-json configs/sim_v5.json --commands-json configs/kinematic_week3_plan.json"},
+    "sim_t3_weaktest": {"use": "sealed weak-power test, opened once", "cmd": "python -m ten_layer_detector.world_v4 --out datasets/sim_t3_weaktest --seed 114000 --n-clean 50 --n-per-attack 40 --weak --quiet-json configs/sim_v5.json --commands-json configs/kinematic_week3_plan.json"}
+  },
+  "commands": {"wind_sigma_mps": 0.3, "wind_tau_s": 20.0, "lag_s": 1.0},
+  "step1_cleanup": {
+    "features": "the 20 features of S_v3 (configs/feature_rule_v4.json); the proposal's table of lat, alt_ellipsoid, eph, epv, vx, vy ... does not match the real features and is not used",
+    "rule": "Spearman |rho| > 0.85 between two features, on active rows of the train split of sim_t3_val (all rows, clean and attacked): drop the one with the lower LightGBM gain (LightGBM fit on the same rows, seed 0). Greedy: process pairs in descending |rho|, skipping pairs with a feature already dropped.",
+    "protected": "none; const_diff_m is kept or dropped by the rule alone, the dependence is reported (v4 ablation: 0.571 -> 0.379 without it)",
+    "result_name": "S_clean (set A)"
+  },
+  "step2_kinematic_features": {
+    "base": "kinematic_residual with T_ref 30 s, wind sigma 0.3, init 5 s, sigma_acc 0.3, sigma_bias_walk 0.01, cmd_var_floor 0.1, lag_comp 1.0; north and east residual components baseline-removed over [5,15) s, trailing 3 s mean; every kinematic estimator feature is 0 before 15 s (the earliest possible onset) and causal after",
+    "features": {
+      "residual_magnitude": "the Week 2 statistic: the 3 s smoothed horizontal residual magnitude, baseline-removed",
+      "residual_rate": "(statistic now - statistic 10 s earlier) / 10 s, m/s",
+      "residual_direction_n": "baseline-removed 3 s mean of the north residual component, m",
+      "residual_direction_e": "same for east",
+      "cusum_score": "S = max(0, S + (statistic - k) dt) from 15 s, k = 10.287 m (Week 2 calibration, frozen, not re-fitted), never reset",
+      "baro_vs_gps_alt": "(alt_m - baro_alt_m) minus its median over [5,15) s, trailing 3 s mean, signed",
+      "imu_vs_gps_accel": "the existing imu_att_resid_mps2 (attitude-aware IMU minus GNSS-implied acceleration); the proposal's description is that feature",
+      "residual_variance_10s": "trailing 10 s variance of the statistic"
+    },
+    "set": "set B = set A + these 8, then Step 1's rule is NOT re-run (so B contains any near-duplicate of an A feature; the baro_resid_m and imu_att_resid pairs are the expected ones and are reported)"
+  },
+  "step3_clock": {
+    "features": {"clock_bias_rate_mps": "absolute value of (trailing 10 s least-squares slope of clk_bias_ns minus its own mean over [10, 15) s), times 0.299792458 m/ns, so metres per second; 0 before 15 s. Changed from the first draft (raw slope) after a 5-session smoke test on a throwaway seed showed the raw slope is a constant ~20 m/s per-session clock frequency offset; no validation or sealed data had been looked at", "allan_dev_nsps": "already in S_v3 at tau = 1 s over 10 s (layers/l09_allan.py); added back to set C if step 1 dropped it"},
+    "set": "set C = set B + clock_bias_rate_mps + allan_dev_nsps"
+  },
+  "step4_5_models_and_rule": {
+    "model_for_the_rule": "LightGBM (as in configs/feature_rule_v4.json), fit on the train split of sim_t3_val, rule persistence k = 5, threshold calibrated on the calibration split at 0.5 false alarms per hour",
+    "baseline": "set A",
+    "accept_rule": "set B (then set C) replaces the previous set only if ALL hold, copied from configs/feature_rule_v4.json: (1) consistent_takeover detection on sim_t3_val validation rises by at least 0.03; (2) weak consistent_takeover on sim_t3_weakval rises by at least 0.03; (3) weak-power detection overall does not fall; (4) false alarms per hour on sim_t3_fahold do not exceed 1.0. C is compared with the accepted one of A/B. The accepted set is the 'full system'.",
+    "test": "The sealed sets are generated after the accepted set is written to configs/locked_kinematic_week3.json. Sets A, B and C are each scored once on sim_t3_test and sim_t3_weaktest with two recipes: LightGBM + persistence 5, and the locked v4 primary (0.25 LightGBM + 0.75 one-class SVM, persistence 5). Everything is reported whether or not the rule accepted it; the 'full system' label goes to the rule-accepted set only.",
+    "cross_validation": "Leave-one-session-out as written in the proposal is not used: it is not feasible at 5,000 sessions with a one-class SVM and the project's protocol (session-level train / calibration / validation split plus a sealed test) already prevents test leakage. Stated as a deviation from the proposal.",
+    "unused": "the CUSUM gate does not skip the classifier (Week 2 result); the classifier runs on every row"
+  },
+  "step6_metrics": {
+    "per_type_and_overall": ["detection (recall) with Wilson 95% interval", "precision = detected attacked sessions / (detected attacked sessions + false-alarm events on clean sessions)", "F1 from those two", "row-level PR-AUC (average precision of the model score on active rows against the label column)", "false alarms per hour with Poisson upper 95%", "delay median and p90"],
+    "note": "precision and F1 depend on the ratio of attacked to clean sessions in the test set (stated beside them); detection and false alarms per hour do not."
+  },
+  "targets_not_rules": {"overall_detection": 0.90, "consistent_takeover": 0.80, "slow_consistent_takeover_below_0.15": 0.65, "fa_per_hour_below": 0.5, "note": "from RESEARCH_PROPOSAL.md section 7. Reported against, not used to select. If missed, reported as missed."},
+  "not_claimed": ["a provable corridor bound (Week 2 check 1 failed)", "95% of rows skip the classifier", "hardware validation"],
+  "stop_rules": "No set, threshold or feature definition is changed after the validation numbers are seen and the run repeated on the same data. If something is wrong with the code, the fix and the first (wrong) result are both reported."
+}
