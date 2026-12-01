@@ -17,9 +17,9 @@ from sklearn.preprocessing import StandardScaler
 from xgboost import XGBClassifier
 
 from .baselines.gormus_full import FEATURES as GF, gormus_split
-from .v4_study import Rule, Scorer, Split, calibrate_rule
+from .v4_study import Rule, Split, calibrate_rule
 from .v9_phase12 import XIE, with_xie
-from .v9_stack import B, _fold, best_k, gather
+from .v9_stack import B, _fold, best_k
 from .v9_kinematic_week3 import CFG, extra_metrics, load, splits_from, whole
 
 PLAN = json.loads(Path("configs/baselines_tuned_plan.json").read_text())

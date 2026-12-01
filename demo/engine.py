@@ -13,11 +13,9 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from ten_layer_detector.config import ProjectConfig
 from ten_layer_detector.features import OPT_IN, available_features, compute_features, warmup_mask
 from ten_layer_detector.kinematic_features import kinematic_features
 from ten_layer_detector.sim import generate_session
-from ten_layer_detector.sim.realism import PLATFORMS
 from ten_layer_detector.v4_study import Rule, Scorer, calibrate_rule
 from ten_layer_detector.v9_kinematic_week3 import CFG, load, splits_from
 from ten_layer_detector.world_v4 import REALISM

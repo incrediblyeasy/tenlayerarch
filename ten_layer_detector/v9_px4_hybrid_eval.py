@@ -15,7 +15,7 @@ from .features import compute_features
 from .v4_study import Rule, Split, calibrate_rule
 from .v9_stack import B, LOCKF, Stack
 from .v9_kinematic_week3 import CFG, extra_metrics, load, splits_from
-from .kinematic_features import CLOCK_FEATURES, KINEMATIC_FEATURES, kinematic_features
+from .kinematic_features import KINEMATIC_FEATURES, kinematic_features
 
 PLAN = json.loads(Path("configs/px4_hybrid_eval_plan.json").read_text())
 DIVERGENT = ("834bb031", "bb622592", "d146fd4e", "ec6f3963")

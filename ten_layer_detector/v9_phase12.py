@@ -10,7 +10,7 @@ from pathlib import Path
 import numpy as np
 
 from .baselines.xie_layer1 import f_mad_dd, f_rho_va, f_slope_p, f_slope_v
-from .v4_study import run, session_scores
+from .v4_study import run
 from .v9_kinematic_week3 import CFG, LOCK, RULE, extra_metrics, load, splits_from, whole
 
 PLAN = json.loads(Path("configs/phase12_plan.json").read_text())

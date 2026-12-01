@@ -16,7 +16,7 @@ from .layers.base import is_clean_session
 from .metrics import wilson_interval
 from .v4_a3a4 import build
 from .v4_study import Rule, Split, calibrate_rule, run
-from .v9_kinematic_week3 import CFG, LOCK, PLAN as _P3, RULE, _plat, extra_metrics, load, splits_from, whole
+from .v9_kinematic_week3 import CFG, LOCK, RULE, _plat, extra_metrics, load, splits_from, whole
 
 PLAN = json.loads(Path("configs/kinematic_week3_followup_plan.json").read_text())
 PLATFORMS = ("multirotor_hover", "multirotor_maneuver", "fixed_wing", "large_slow")

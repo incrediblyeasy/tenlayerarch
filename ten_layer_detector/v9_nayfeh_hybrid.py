@@ -15,7 +15,7 @@ from .features import EARTH_R, compute_features
 from .metrics import wilson_interval
 from .sim.attacks import attack_offset
 from .v4_study import Rule, Split, calibrate_rule, fa_ci, measure, session_scores
-from .v9_kinematic_week3 import CFG, RULE, load, splits_from
+from .v9_kinematic_week3 import CFG, load, splits_from
 from .v4_study import Scorer
 from .v4_a3a4 import rule_kw
 
