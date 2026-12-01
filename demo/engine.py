@@ -6,6 +6,7 @@ Run from the project root:  python -m demo.engine --selftest
 from __future__ import annotations
 
 import json
+import os
 import pickle
 import sys
 from pathlib import Path
@@ -30,9 +31,18 @@ ATTACKS = ["clean", "step", "ramp", "static", "step_then_ramp", "ramp_then_step"
 
 
 def train(force: bool = False):
+    os.chdir(ROOT)  # the pipeline reads configs/ and datasets/ relative to the project root
     if MODEL.exists() and not force:
         return pickle.loads(MODEL.read_bytes())
-    d = load("sim_t3_val")
+    name = "sim_t3_val"
+    if not (ROOT / "datasets" / name / "sessions.csv.gz").exists():
+        # Shared copies do not ship the large datasets, so build a smaller training set from the simulator.
+        name = "demo_train"
+        if not (ROOT / "datasets" / name / "sessions.csv.gz").exists():
+            from ten_layer_detector.world_v4 import build
+            print("No datasets/ folder found: simulating a training set (a few minutes, once)...", flush=True)
+            build(str(ROOT / "datasets" / name), 52000, 250, 15, False, os.cpu_count() or 4, QUIET, False, None, False, COMMANDS)
+    d = load(name)
     tr, ca, _ = splits_from(d)
     scorer = Scorer("lightgbm", BCOLS, CFG).fit(tr)
     rule = Rule("persistence", CFG, k=5)

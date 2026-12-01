@@ -17,7 +17,7 @@ python -m demo.server                      # interactive demo, then open http://
 python dashboard/build_dashboard.py        # results dashboard -> dashboard/index.html (open in a browser)
 ```
 
-**The demo** trains the locked recipe on first start (about 20 s), simulates a flight with an attack you choose, and
+**The demo** trains the locked recipe on first start (about 20 s with the project's `datasets/`; about 3 minutes on a shared copy without them, where it simulates a smaller training set first, so its threshold and scores differ slightly from the paper's), simulates a flight with an attack you choose, and
 shows the true and GPS-reported path next to the detector score and alarm. You can also upload your own flight as CSV.
 
 ## Main results (sealed simulated test sets, 95% intervals in the paper)
