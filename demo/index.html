@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Spoofing Detector Demo</title>
+<style>
+:root{--bg:#f4f6f9;--panel:#fff;--fg:#17202c;--mut:#667085;--line:#dfe4ec;--acc:#1f6feb;--ok:#18794e;--bad:#c62828;--warn:#b45309;--okbg:#e6f4ec;--badbg:#fdecea;--grid:#edf0f5;--true:#8b97a8}
+@media(prefers-color-scheme:dark){:root{--bg:#0f141b;--panel:#171f29;--fg:#e7ecf3;--mut:#94a1b3;--line:#283341;--acc:#5aa2ff;--ok:#4cc38a;--bad:#ff7b6b;--warn:#f0a85a;--okbg:#12281d;--badbg:#321a19;--grid:#212b37;--true:#6b7789}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.5 system-ui,Segoe UI,Roboto,sans-serif}
+main{max-width:1200px;margin:0 auto;padding:20px max(16px,env(safe-area-inset-left)) 40px;display:flex;flex-direction:column;gap:16px}
+h1{margin:0;font-size:24px}h2{margin:0 0 8px;font-size:16px}.mut{color:var(--mut);font-size:13px}
+.layout{display:grid;grid-template-columns:300px 1fr;gap:16px}@media(max-width:900px){.layout{grid-template-columns:1fr}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px;min-width:0}
+label{display:block;font-size:13px;color:var(--mut);margin:12px 0 4px}select,input[type=number],input[type=file]{width:100%;font:inherit;padding:7px 8px;border:1px solid var(--line);border-radius:6px;background:var(--panel);color:var(--fg)}
+input[type=range]{width:100%}button{font:inherit;padding:9px 14px;border-radius:7px;border:1px solid var(--line);background:var(--panel);color:var(--fg);cursor:pointer}
+button.primary{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:600;width:100%;margin-top:14px}button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
+.banner{border-radius:10px;padding:14px 16px;border:1px solid var(--line);display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.banner b{font-size:20px}.banner.ok{background:var(--okbg);border-color:var(--ok)}.banner.bad{background:var(--badbg);border-color:var(--bad)}.banner.idle{background:var(--panel)}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}
+.step{border:1px solid var(--line);border-radius:8px;padding:10px 12px;position:relative;background:var(--panel)}.step h3{margin:0 0 4px;font-size:13px;color:var(--mut);font-weight:600;text-transform:uppercase;letter-spacing:.04em}
+.step .v{font-size:22px;font-weight:600;font-variant-numeric:tabular-nums}.step.hot{border-color:var(--bad)}.step.hot .v{color:var(--bad)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:16px}
+svg{display:block;width:100%;height:auto}svg text{fill:var(--mut);font-size:11px;font-variant-numeric:tabular-nums}
+.ctrl{display:flex;gap:10px;align-items:center;margin-top:8px}.ctrl input{flex:1}.err{color:var(--bad);margin-top:8px;font-size:13px}
+.legend span{margin-right:14px;font-size:12px;color:var(--mut)}.legend i{display:inline-block;width:10px;height:3px;margin-right:5px;vertical-align:middle}
+details summary{cursor:pointer;color:var(--acc);font-size:13px;margin-top:14px}
+</style></head><body><main>
+<div><h1>Spoofing Detector Demo</h1><p class="mut" style="margin:4px 0 0;max-width:80ch">Pick a flight, choose how it gets spoofed, and run the real trained detector on it. The map shows where the drone really is and where its GPS says it is. The chart below shows the detector's score crossing its alarm line.</p></div>
+<div class="layout">
+<div class="card">
+<h2>1. Give it a flight</h2>
+<label for="platform">Vehicle</label><select id="platform"></select>
+<label for="attack">Attack</label><select id="attack"></select>
+<div id="onsetw"><label for="onset">Attack starts at: <b id="onsetv">40</b> s</label><input type="range" id="onset" min="20" max="90" value="40"></div>
+<div id="strw"><label for="strength"><span id="strl">Strength</span>: <b id="strv"></b></label><input type="range" id="strength"></div>
+<label for="seed">Random flight (seed)</label><div class="ctrl"><input type="number" id="seed" value="7001"><button id="shuf" type="button">New</button></div>
+<button class="primary" id="run" type="button">Run detector</button>
+<div class="err" id="err" role="alert"></div>
+<details><summary>Or upload your own flight data</summary>
+<p class="mut">A CSV with columns t_gnss_s, lat_deg, lon_deg, vel_n_mps, vel_e_mps, and ideally IMU, baro and command columns. Missing signals are treated as zero, which weakens detection.</p>
+<input type="file" id="file" accept=".csv"><p class="mut"><a id="sample" href="#">Download an example CSV</a></p></details>
+</div>
+<div style="display:flex;flex-direction:column;gap:16px;min-width:0">
+<div class="banner idle" id="banner"><b>Ready</b><span class="mut">Choose an attack and press Run detector.</span></div>
+<div class="card"><h2>2. What the detector sees, as the flight plays</h2>
+<div class="steps" id="steps">
+<div class="step"><h3>GPS offset from truth</h3><div class="v" id="s_off">–</div><div class="mut">metres the reported position is off</div></div>
+<div class="step"><h3>Warning signs (features)</h3><div class="v" id="s_feat">–</div><div class="mut">velocity vs position mismatch, m/s</div></div>
+<div class="step" id="st_score"><h3>Model score</h3><div class="v" id="s_score">–</div><div class="mut">alarm line: <span id="s_thr">–</span></div></div>
+<div class="step" id="st_alarm"><h3>Alarm rule</h3><div class="v" id="s_alarm">–</div><div class="mut">score above the line for 5 samples in a row</div></div>
+</div>
+<div class="ctrl"><button id="play" type="button">Play</button><input type="range" id="cur" min="0" max="1199" value="0" aria-label="Time in flight"><span id="tlab" class="mut" style="min-width:70px;text-align:right">t = 0.0 s</span></div></div>
+<div class="grid2">
+<div class="card"><h2>Map: truth vs what GPS reports</h2><div id="map"></div><div class="legend"><span><i style="background:var(--true)"></i>True path</span><span><i style="background:var(--bad)"></i>GPS-reported path</span></div></div>
+<div class="card"><h2>Detector score</h2><div id="chart"></div><div class="legend"><span><i style="background:var(--acc)"></i>Score</span><span><i style="background:var(--warn)"></i>Alarm line</span><span><i style="background:var(--bad)"></i>Alarm</span></div></div>
+</div>
+<div class="card"><h2>Signals feeding the model</h2><div class="grid2" id="feats"></div></div>
+</div></div></main>
+<script>
+const $=id=>document.getElementById(id);let R=null,timer=null;
+const NAMES={clean:"No attack (clean flight)",step:"Position jump",ramp:"Slow drift",static:"Frozen position",step_then_ramp:"Jump, then drift",ramp_then_step:"Drift, then jump",consistent_takeover:"Slow takeover (hardest)",dynamic_takeover:"Moving takeover"};
+const STR={ramp:{l:"Drift speed (m/s)",min:.2,max:2,step:.1,v:1},consistent_takeover:{l:"Takeover acceleration (m/s²)",min:.05,max:.3,step:.01,v:.1}};
+const PN={multirotor_hover:"Multirotor, hovering",multirotor_maneuver:"Multirotor, manoeuvring",fixed_wing:"Fixed wing",large_slow:"Large slow vehicle"};
+fetch("/api/options").then(r=>r.json()).then(o=>{$("platform").innerHTML=o.platforms.map(p=>`<option value="${p}">${PN[p]||p}</option>`).join("");$("attack").innerHTML=o.attacks.map(a=>`<option value="${a}">${NAMES[a]||a}</option>`).join("");$("attack").value="consistent_takeover";sync();run()});
+function sync(){const a=$("attack").value,s=STR[a];$("strw").style.display=s?"block":"none";$("onsetw").style.display=a==="clean"?"none":"block";if(s){const e=$("strength");e.min=s.min;e.max=s.max;e.step=s.step;e.value=s.v;$("strl").textContent=s.l;$("strv").textContent=s.v}}
+$("attack").onchange=sync;$("onset").oninput=()=>$("onsetv").textContent=$("onset").value;$("strength").oninput=()=>$("strv").textContent=$("strength").value;
+$("shuf").onclick=()=>{$("seed").value=Math.floor(Math.random()*90000)+1000;run()};$("run").onclick=run;
+$("sample").onclick=e=>{e.preventDefault();location="/api/sample.csv?platform="+$("platform").value+"&attack="+$("attack").value+"&onset="+$("onset").value+"&seed="+$("seed").value};
+$("file").onchange=async e=>{const f=e.target.files[0];if(!f)return;busy(true);try{const r=await fetch("/api/upload",{method:"POST",body:await f.text()});show(await r.json())}catch(x){fail(x)}busy(false)};
+function busy(b){$("run").disabled=b;$("run").textContent=b?"Running…":"Run detector"}
+function fail(x){$("err").textContent=String(x.message||x)}
+async function run(){busy(true);$("err").textContent="";const a=$("attack").value,q=new URLSearchParams({platform:$("platform").value,attack:a,onset:$("onset").value,seed:$("seed").value});if(STR[a])q.set("strength",$("strength").value);try{show(await (await fetch("/api/run?"+q)).json())}catch(x){fail(x)}busy(false)}
+function show(r){if(r.error){fail(r.error);return}R=r;clearInterval(timer);$("play").textContent="Play";const n=r.t.length;$("cur").max=n-1;$("cur").value=n-1;
+ let msg;if(r.uploaded)msg="Uploaded flight";else msg=NAMES[r.attack];
+ const b=$("banner");if(r.first_alarm!=null){const ok=r.onset==null?false:true;if(r.onset==null&&r.uploaded){b.className="banner bad";b.innerHTML=`<b>SPOOFING ALARM at ${r.first_alarm.toFixed(1)} s</b><span class="mut">The uploaded flight has no attack label, so this cannot be scored as right or wrong.</span>`}else if(r.onset==null){b.className="banner bad";b.innerHTML=`<b>False alarm at ${r.first_alarm.toFixed(1)} s</b><span class="mut">${msg}: the detector raised an alarm with no spoofing${r.uploaded?" labelled":""}.</span>`}else{b.className="banner ok";b.innerHTML=`<b>SPOOFING DETECTED at ${r.first_alarm.toFixed(1)} s</b><span>${msg} began at ${r.onset.toFixed(1)} s, so detection took <b>${r.delay.toFixed(1)} s</b>.</span>`}}
+ else if(r.onset!=null){b.className="banner bad";b.innerHTML=`<b>MISSED: no alarm raised</b><span>${msg} began at ${r.onset.toFixed(1)} s and the detector never fired.</span>`}else{b.className="banner ok";b.innerHTML=`<b>No alarm</b><span>${r.uploaded?"The uploaded flight":"This clean flight"} passed without an alarm.</span>`}
+ if(r.missing_features&&r.missing_features.length)$("err").textContent="Missing signals treated as zero: "+r.missing_features.join(", ");
+ build();render()}
+function ext(a){let lo=1e9,hi=-1e9;a.forEach(v=>{if(v!=null){lo=Math.min(lo,v);hi=Math.max(hi,v)}});return[lo,hi]}
+const W=560,H=210,L=42,Rr=10,T=10,B=26;
+function lineChart(id,ys,opt){const t=R.t,tx=v=>L+(v/t[t.length-1])*(W-L-Rr);let lo=opt.lo,hi=opt.hi;if(lo==null||hi==null){const e=ext(ys.flatMap(y=>y.d));lo=opt.lo??e[0];hi=opt.hi??e[1];if(hi-lo<1e-9){hi=lo+1}}const pad=(hi-lo)*.06;lo-=pad;hi+=pad;const ty=v=>H-B-(v-lo)/(hi-lo)*(H-B-T);
+ let s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${opt.label}">`;for(let i=0;i<=4;i++){const v=lo+(hi-lo)*i/4;s+=`<line x1="${L}" x2="${W-Rr}" y1="${ty(v)}" y2="${ty(v)}" stroke="var(--grid)"/><text x="${L-5}" y="${ty(v)+4}" text-anchor="end">${(+v.toPrecision(3))}</text>`}
+ for(let x=0;x<=t[t.length-1];x+=20)s+=`<text x="${tx(x)}" y="${H-8}" text-anchor="middle">${x}s</text>`;
+ if(R.onset!=null)s+=`<rect x="${tx(R.onset)}" y="${T}" width="${tx(t[t.length-1])-tx(R.onset)}" height="${H-B-T}" fill="var(--bad)" opacity=".07"/><line x1="${tx(R.onset)}" x2="${tx(R.onset)}" y1="${T}" y2="${H-B}" stroke="var(--bad)" stroke-dasharray="4 3"/><text x="${tx(R.onset)+4}" y="${T+10}" fill="var(--bad)" style="fill:var(--bad)">attack starts</text>`;
+ if(opt.thr!=null)s+=`<line x1="${L}" x2="${W-Rr}" y1="${ty(opt.thr)}" y2="${ty(opt.thr)}" stroke="var(--warn)" stroke-dasharray="5 4"/>`;
+ ys.forEach(y=>{let p="",pen=false;y.d.forEach((v,i)=>{if(v==null){pen=false;return}p+=(pen?"L":"M")+tx(t[i]).toFixed(1)+" "+ty(v).toFixed(1);pen=true});s+=`<path d="${p}" fill="none" stroke="${y.c}" stroke-width="1.6"/>`});
+ if(R.first_alarm!=null&&opt.alarm)s+=`<line x1="${tx(R.first_alarm)}" x2="${tx(R.first_alarm)}" y1="${T}" y2="${H-B}" stroke="var(--bad)" stroke-width="2"/><text x="${tx(R.first_alarm)+4}" y="${T+24}" style="fill:var(--bad)">alarm</text>`;
+ s+=`<line class="cur" x1="0" x2="0" y1="${T}" y2="${H-B}" stroke="var(--fg)" opacity=".6"/></svg>`;$(id).innerHTML=s;const el=$(id).querySelector(".cur");(window._cur=window._cur||{})[id]=()=>{const x=tx(R.t[+$("cur").value]);el.setAttribute("x1",x);el.setAttribute("x2",x)}}
+let mapInfo;
+function build(){const sc=R.score;lineChart("chart",[{d:sc.map(v=>v==null?null:Math.max(v,-8)),c:"var(--acc)"}],{thr:R.threshold,alarm:true,label:"Detector score over time with alarm line"});
+ const F={posvel_mps:["Position vs velocity mismatch (m/s)"],imu_resid_mps2:["Position vs accelerometer mismatch (m/s²)"],cn0_shift_db:["Signal strength shift (dB)"],residual_magnitude:["Kinematic estimator residual (m/s)"]};
+ $("feats").innerHTML=Object.keys(F).filter(k=>R.feature_series[k]).map(k=>`<div><div class="mut">${F[k][0]}</div><div id="f_${k}"></div></div>`).join("");Object.keys(F).filter(k=>R.feature_series[k]).forEach(k=>lineChart("f_"+k,[{d:R.feature_series[k],c:"var(--acc)"}],{label:F[k][0]}));
+ const nn=[...R.rep_n,...(R.true_n||[])],ee=[...R.rep_e,...(R.true_e||[])],[n0,n1]=ext(nn),[e0,e1]=ext(ee),span=Math.max(n1-n0,e1-e0,20),cx=(e0+e1)/2,cy=(n0+n1)/2,S=360,m=20,sc2=(S-2*m)/span;
+ mapInfo={X:e=>S/2+(e-cx)*sc2,Y:n=>S/2-(n-cy)*sc2,S};
+ const path=(n,e)=>n.map((v,i)=>(i?"L":"M")+mapInfo.X(e[i]).toFixed(1)+" "+mapInfo.Y(v).toFixed(1)).join("");
+ $("map").innerHTML=`<svg viewBox="0 0 ${S} ${S}" role="img" aria-label="Map of true and GPS-reported path"><rect x="0" y="0" width="${S}" height="${S}" fill="var(--grid)" opacity=".4" rx="6"/>${R.true_n?`<path d="${path(R.true_n,R.true_e)}" fill="none" stroke="var(--true)" stroke-width="2"/>`:""}<path id="rp" d="" fill="none" stroke="var(--bad)" stroke-width="2"/><circle id="td" r="6" fill="var(--true)" stroke="var(--panel)" stroke-width="2"/><circle id="rd" r="6" fill="var(--bad)" stroke="var(--panel)" stroke-width="2"/><text x="10" y="${S-10}">scale: ${Math.round(span)} m across</text></svg>`}
+function render(){if(!R)return;const i=+$("cur").value,t=R.t[i];$("tlab").textContent="t = "+t.toFixed(1)+" s";
+ if(window._cur)Object.values(window._cur).forEach(f=>f());
+ const rp=$("rp");if(rp&&mapInfo){const n=R.rep_n.slice(0,i+1),e=R.rep_e.slice(0,i+1);rp.setAttribute("d",n.map((v,k)=>(k?"L":"M")+mapInfo.X(e[k]).toFixed(1)+" "+mapInfo.Y(v).toFixed(1)).join(""));const rd=$("rd");rd.setAttribute("cx",mapInfo.X(R.rep_e[i]));rd.setAttribute("cy",mapInfo.Y(R.rep_n[i]));const td=$("td");if(R.true_n){td.style.display="";td.setAttribute("cx",mapInfo.X(R.true_e[i]));td.setAttribute("cy",mapInfo.Y(R.true_n[i]))}else td.style.display="none"}
+ $("s_off").textContent=R.offset_m?R.offset_m[i].toFixed(1)+" m":"n/a";const pv=R.feature_series.posvel_mps?R.feature_series.posvel_mps[i]:null;$("s_feat").textContent=pv==null?"–":pv.toFixed(2);
+ const sc=R.score[i];$("s_score").textContent=sc==null?"warming up":sc.toFixed(2);$("s_thr").textContent=R.threshold.toFixed(2);
+ $("st_score").classList.toggle("hot",sc!=null&&sc>R.threshold);const al=R.alarm[i];$("s_alarm").textContent=al?"ALARM":"quiet";$("st_alarm").classList.toggle("hot",al)}
+$("cur").oninput=render;
+$("play").onclick=()=>{if(!R)return;if(timer){clearInterval(timer);timer=null;$("play").textContent="Play";return}if(+$("cur").value>=R.t.length-1)$("cur").value=0;$("play").textContent="Pause";timer=setInterval(()=>{const c=+$("cur").value+4;if(c>=R.t.length-1){$("cur").value=R.t.length-1;clearInterval(timer);timer=null;$("play").textContent="Play"}else $("cur").value=c;render()},40)};
+</script></body></html>

@@ -41,3 +41,4 @@ Research_Paper_Draft*.pdf
 # Real flight logs and generated hybrid data (large)
 data/
 *.zip
+demo/model.pkl

@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Spoofing Detector Dashboard</title>
+<style>
+:root{--bg:#f6f7f9;--panel:#fff;--fg:#1b2430;--mut:#667085;--line:#e2e6ec;--ours:#1f6feb;--other:#b6bfcc;--ok:#1a7f4b;--bad:#c0392b;--grid:#edf0f4}
+@media(prefers-color-scheme:dark){:root{--bg:#10151c;--panel:#18202a;--fg:#e6ebf2;--mut:#93a0b2;--line:#2a3441;--ours:#5aa2ff;--other:#4b586a;--ok:#4cc38a;--bad:#ff7b6b;--grid:#222c38}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.5 system-ui,Segoe UI,Roboto,sans-serif}
+main{max-width:1100px;margin:0 auto;padding:24px max(16px,env(safe-area-inset-left)) 48px;display:flex;flex-direction:column;gap:20px}
+h1{margin:0;font-size:26px;font-weight:650}h2{margin:0 0 4px;font-size:17px}p{margin:0}.mut{color:var(--mut);font-size:13px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.tile,.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px;min-width:0}
+.tile b{display:block;font-size:34px;font-weight:600;font-variant-numeric:tabular-nums}.tile span{font-size:13px;color:var(--mut)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;margin-top:10px}
+svg{display:block;width:100%;height:auto}svg text{fill:var(--mut);font-size:12px;font-variant-numeric:tabular-nums}
+.wrap{overflow-x:auto}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--line);white-space:nowrap}th{font-size:12px;color:var(--mut);font-weight:600}
+tr.ours td{font-weight:600}.good{color:var(--ok)}.warn{color:var(--bad)}
+select{font:inherit;padding:5px 8px;border:1px solid var(--line);border-radius:6px;background:var(--panel);color:var(--fg)}
+.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.legend span{margin-right:14px;font-size:13px;color:var(--mut)}.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px}
+</style></head><body><main>
+<div><h1>GPS Spoofing Detector Results</h1>
+<p id="lead" style="margin-top:6px;max-width:75ch"></p>
+<p class="mut" style="margin-top:4px">Simulated flights unless marked real. Each test set was opened once. Whiskers are 95% confidence intervals.</p></div>
+<div class="tiles" id="tiles"></div>
+<div class="card"><div class="row"><h2>Method comparison</h2>
+<select id="set" aria-label="Test set"><option>Test set 4</option><option>Test set 3</option></select></div>
+<p class="mut">Test set 4 compares every method with the same tuning budget. Test set 3 compares our model with the stacked variants.</p>
+<div class="grid"><div><div class="mut">Attacks detected, %</div><div id="c1"></div></div>
+<div><div class="mut">Slow takeovers detected, %</div><div id="c2"></div></div>
+<div><div class="mut">Alarms that were false, % (lower is better)</div><div id="c3"></div></div>
+<div><div class="mut">False alarms per hour of clean flying (lower is better)</div><div id="c4"></div></div></div></div>
+<div class="card"><h2>All numbers</h2><p class="mut">False discovery depends on how many clean and attacked sessions a set holds; false alarms per hour does not.</p>
+<div class="wrap"><table id="tbl"></table></div></div>
+<div class="card"><h2>Clean-only vs labeled-attack training, slow takeovers</h2>
+<p class="mut">Share detected by drift rate. Intervals overlap at the slowest drift, so that part of the choice rests on the argument and not on this test.</p>
+<div id="slow"></div><div class="legend"><span><i style="background:var(--ours)"></i>Clean flights only</span><span><i style="background:var(--other)"></i>With labeled attacks</span></div></div>
+<div class="card"><h2>Real PX4 flight logs with injected attacks</h2>
+<p class="mut">Only one real-GPS flight exists, 77 seconds long, so its false-alarm figure says almost nothing. Simulated-GPS logs are a pipeline check.</p>
+<div class="wrap"><table id="px"></table></div></div>
+<p class="mut">Still open: a real-hardware flight campaign, an estimator that copes with strong wind, and a LaTeX compile of the paper.</p>
+</main><script>
+const D={"rows": [{"group": "Test set 4", "method": "Our model (default)", "det": 0.9660714285714286, "det_ci": [0.9537740438145152, 0.9751824924090948], "ct": 0.8125, "ct_ci": [0.7449590373864503, 0.8653865647072791], "fa": 1.103999999999999, "fa_up": 1.4725812890540626, "fd": 4.078014184397163, "delay": 1.849793769999998, "p90": 14.474920551000002, "pr": 0.9507330938864521}, {"group": "Test set 4", "method": "Our model (tuned)", "det": 0.9517857142857142, "det_ci": [0.9376220175089355, 0.9628607551522651], "ct": 0.7875, "ct_ci": [0.7177577354595728, 0.8437602184666584], "fa": 0.8159999999999992, "fa_up": 1.140278210284873, "fd": 3.090909090909091, "delay": 2.284083384999999, "p90": 14.154585045000003, "pr": 0.9569840287282483}, {"group": "Test set 4", "method": "Xie [12] features", "det": 0.48928571428571427, "det_ci": [0.4600960189127522, 0.5185486584154406], "ct": 0.00625, "ct_ci": [0.00110410335439148, 0.03454984533751582], "fa": 0.8639999999999992, "fa_up": 1.1961401877416675, "fd": 6.164383561643835, "delay": 0.7867863700000015, "p90": 14.226244337, "pr": 0.5478111074210892}, {"group": "Test set 4", "method": "Gormus [13] features", "det": 0.31607142857142856, "det_ci": [0.2895096189157307, 0.3438906752182469], "ct": 0.225, "ct_ci": [0.1671816695685448, 0.29571420058897313], "fa": 2.159999999999998, "fa_up": 2.655006714957752, "fd": 20.27027027027027, "delay": 0.7502905799999997, "p90": 12.797666021999998, "pr": 0.6455560901757081}, {"group": "Test set 4", "method": "Gormus [13] (default)", "det": 0.22410714285714287, "det_ci": [0.20065206879693884, 0.24944837240402754], "ct": 0.2125, "ct_ci": [0.15623978153334162, 0.2822422645404271], "fa": 1.5359999999999985, "fa_up": 1.961437709013238, "fd": 20.317460317460316, "delay": 0.6274596400000014, "p90": 15.622556389999996, "pr": 0.5691279409358224}, {"group": "Test set 4", "method": "Kalman innovation [14]", "det": 0.8375, "det_ci": [0.8147468678304535, 0.8579457963314712], "ct": 0.00625, "ct_ci": [0.00110410335439148, 0.03454984533751582], "fa": 0.4559999999999996, "fa_up": 0.7121004857180534, "fd": 1.9853709508881923, "delay": 1.503933365, "p90": 12.119723611, "pr": 0.8748120866698422}, {"group": "Test set 3", "method": "Our model (locked)", "det": 0.9732142857142857, "det_ci": [0.9620193933536417, 0.9811740246511732], "ct": 0.83125, "ct_ci": [0.7656098584028624, 0.8813564798164909], "fa": 1.2479999999999989, "fa_up": 1.6365859617809477, "fd": 4.553415061295972, "delay": 1.7631671299999994, "p90": 14.763805118000004, "pr": 0.9551413052562073}, {"group": "Test set 3", "method": "Stack (default)", "det": 0.9714285714285714, "det_ci": [0.959944337044162, 0.9796898605153517], "ct": 0.83125, "ct_ci": [0.7656098584028624, 0.8813564798164909], "fa": 1.4879999999999987, "fa_up": 1.9075488450179081, "fd": 5.391304347826087, "delay": 1.978833485000001, "p90": 14.883180876, "pr": 0.9522775491229838}, {"group": "Test set 3", "method": "Stack (tuned)", "det": 0.9517857142857142, "det_ci": [0.9376220175089355, 0.9628607551522651], "ct": 0.83125, "ct_ci": [0.7656098584028624, 0.8813564798164909], "fa": 0.5279999999999995, "fa_up": 0.7993983452910048, "fd": 2.0220588235294117, "delay": 2.41753849, "p90": 14.95674886, "pr": 0.9590451124965604}], "px4": [{"name": "Real GPS (77 s flight)", "n": 29, "det": 0.8928571428571429, "ci": [0.7280377463234293, 0.9628823079452005], "fa": 0.0, "fa_up": 198.20844828074593, "hours": 0.018611111111111377, "fd": 0.0}, {"name": "Simulated GPS, converged logs", "n": 580, "det": 0.8446428571428571, "ci": [0.8123020705280729, 0.8722873602624185], "fa": 0.6452191056546056, "fa_up": 3.59493076572799, "hours": 1.5498611111111662, "fd": 0.2109704641350211}, {"name": "Simulated GPS, all logs", "n": 696, "det": 0.7976190476190477, "ci": [0.7655889468327419, 0.8262657126022501], "fa": 22.996181820820723, "fa_up": 30.871300737373357, "hours": 1.9133611111111688, "fd": 7.586206896551724}], "slow": [{"bin": "< 0.10 m/s\u00b2", "oc": 0.5757575757575758, "oc_ci": [0.4080697369146003, 0.7276464100497011], "bn": 0.6060606060606061, "bn_ci": [0.4368314280651038, 0.7531711776849179], "n": 33}, {"bin": "0.10 \u2013 0.15 m/s\u00b2", "oc": 0.7777777777777778, "oc_ci": [0.5924270453692919, 0.8939290451059105], "bn": 0.6296296296296297, "bn_ci": [0.442289046234463, 0.7846771293206314], "n": 27}, {"bin": "\u2265 0.15 m/s\u00b2", "oc": 0.94, "oc_ci": [0.8752303146877748, 0.9722142547333433], "bn": 0.88, "bn_ci": [0.8018773199709163, 0.9300066263473222], "n": 100}]}, pct=v=>Math.round(v*1000)/10, f2=v=>v.toFixed(2);
+const ours=r=>r.method.startsWith("Our");
+const T4=D.rows.find(r=>r.group==="Test set 4"&&r.method==="Our model (default)");
+document.getElementById("lead").innerHTML=`On the newest sealed test set the detector catches <b>${pct(T4.det)}%</b> of attacks and <b>${pct(T4.ct)}%</b> of the hardest slow takeovers, with <b>${f2(T4.fa)}</b> false alarms per hour of clean flying.`;
+document.getElementById("tiles").innerHTML=[[pct(T4.det)+"%","Attacks detected"],[pct(T4.ct)+"%","Slow takeovers detected"],[f2(T4.fa),"False alarms per hour"],[T4.fd.toFixed(1)+"%","Alarms that were false"],[T4.delay.toFixed(1)+" s","Median time to detect"]].map(([a,b])=>`<div class="tile"><b>${a}</b><span>${b}</span></div>`).join("");
+function bars(id,rows,val,ci,fmt,max){const el=document.getElementById(id),W=el.clientWidth||320,rh=30,lw=Math.min(150,W*.4),pad=48,H=rows.length*rh+4;
+ const x=v=>v/max*(W-lw-pad);let s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Bar chart">`;
+ rows.forEach((r,i)=>{const y=i*rh+2,v=val(r);s+=`<text x="0" y="${y+16}">${r.method}</text><rect x="${lw}" y="${y+4}" width="${Math.max(2,x(v))}" height="18" rx="3" fill="${ours(r)?"var(--ours)":"var(--other)"}"/>`;
+  const c=ci&&ci(r);if(c)s+=`<line x1="${lw+x(c[0])}" x2="${lw+x(c[1])}" y1="${y+13}" y2="${y+13}" stroke="var(--fg)" stroke-width="1.5"/>`;
+  s+=`<text x="${lw+x(c?c[1]:v)+6}" y="${y+17}">${fmt(v)}</text>`});el.innerHTML=s+"</svg>"}
+function draw(){const g=document.getElementById("set").value,rs=D.rows.filter(r=>r.group===g);
+ bars("c1",rs,r=>r.det*100,r=>r.det_ci.map(v=>v*100),v=>v.toFixed(1),100);
+ bars("c2",rs,r=>r.ct*100,r=>r.ct_ci.map(v=>v*100),v=>v.toFixed(0),100);
+ bars("c3",rs,r=>r.fd,null,v=>v.toFixed(1),Math.max(...rs.map(r=>r.fd))*1.1);
+ bars("c4",rs,r=>r.fa,null,f2,Math.max(...rs.map(r=>r.fa))*1.1);
+ document.getElementById("tbl").innerHTML="<tr><th>Test set</th><th>Method</th><th>Detected %</th><th>Slow takeovers %</th><th>False alarms / h</th><th>Upper 95% / h</th><th>False discovery %</th><th>Median delay s</th><th>p90 delay s</th><th>PR-AUC</th></tr>"+D.rows.map(r=>`<tr class="${ours(r)?"ours":""}"><td>${r.group}</td><td>${r.method}</td><td>${pct(r.det)}</td><td>${pct(r.ct)}</td><td>${f2(r.fa)}</td><td>${f2(r.fa_up)}</td><td>${r.fd.toFixed(1)}</td><td>${r.delay.toFixed(1)}</td><td>${r.p90.toFixed(1)}</td><td>${r.pr.toFixed(3)}</td></tr>`).join("");
+ const el=document.getElementById("slow"),W=el.clientWidth||500,H=220,L=34,B=46,bw=(W-L-8)/D.slow.length,y=v=>H-B-v*(H-B-10);let s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Slow takeover detection by drift rate">`;
+ [0,.25,.5,.75,1].forEach(t=>s+=`<line x1="${L}" x2="${W-8}" y1="${y(t)}" y2="${y(t)}" stroke="var(--grid)"/><text x="${L-6}" y="${y(t)+4}" text-anchor="end">${t*100}</text>`);
+ D.slow.forEach((r,i)=>{const x0=L+i*bw+bw*.15,w=bw*.33;[["oc","var(--ours)",0],["bn","var(--other)",1]].forEach(([k,c,j])=>{const v=r[k],xx=x0+j*(w+4),ci=r[k+"_ci"];
+  s+=`<rect x="${xx}" y="${y(v)}" width="${w}" height="${y(0)-y(v)}" rx="2" fill="${c}"/><line x1="${xx+w/2}" x2="${xx+w/2}" y1="${y(ci[0])}" y2="${y(ci[1])}" stroke="var(--fg)"/><text x="${xx+w/2}" y="${y(ci[1])-4}" text-anchor="middle">${pct(v)}</text>`});
+  s+=`<text x="${L+i*bw+bw/2}" y="${H-B+18}" text-anchor="middle">${r.bin}</text><text x="${L+i*bw+bw/2}" y="${H-B+34}" text-anchor="middle">${r.n} sessions</text>`});el.innerHTML=s+"</svg>";
+ document.getElementById("px").innerHTML="<tr><th>Log set</th><th>Attacked sessions</th><th>Detected %</th><th>95% interval</th><th>False alarms / h</th><th>Clean hours</th><th>Upper 95% / h</th><th>False discovery %</th></tr>"+D.px4.map(r=>`<tr><td>${r.name}</td><td>${r.n}</td><td>${pct(r.det)}</td><td>${pct(r.ci[0])} – ${pct(r.ci[1])}</td><td>${f2(r.fa)}</td><td>${r.hours.toFixed(2)}</td><td class="${r.fa_up>10?"warn":""}">${f2(r.fa_up)}</td><td>${r.fd.toFixed(1)}</td></tr>`).join("")}
+document.getElementById("set").onchange=draw;addEventListener("resize",draw);draw();
+</script></body></html>
