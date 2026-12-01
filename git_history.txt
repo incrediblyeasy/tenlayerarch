@@ -1,3 +1,5 @@
+5cd5341 Add local results dashboard and interactive spoofing-detector demo
+e37098a Refactor: standardize kinematic consistency terminology and add event-based FAR metric
 28dd927 Twin Week 2 result: checks 2 and 4 pass, check 1 (corridor) fails; gate misses slow takeovers
 01ea5bc Twin Week 2: CUSUM gate plan and rules, before any run
 95c05e9 Twin Week 1 amendment 2 result: rule met narrowly (third look); limits stated
@@ -26,5 +28,3 @@ e1b6cc3 Pre-register Spanghero comparison on validation
 ba76a87 Step 2 report wording
 0430771 CODE_FIX_PLAN step 2 result: cap calibrated to L=5 m, T=5 s, R=10 s; not accepted (consistent takeover error unchanged); tactical IMU helps slow ramps
 89f2510 Step 2 runner (mitigation)
-fdce1ec CODE_FIX_PLAN step 2: pre-registered mitigation config (grids, calibration rule from clean data only, error metric, acceptance)
-00c9926 Step 1 runner (IMU grade) and step 2 mitigation code with tests
