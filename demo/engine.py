@@ -74,8 +74,15 @@ def make_session(platform: str, attack: str, onset_s: float, seed: int, strength
 
 def _features(s: pd.DataFrame) -> pd.DataFrame:
     f = compute_features(s, list(available_features(s)) + list(OPT_IN), CFG)
-    e = kinematic_features(s, CFG, f)
-    return pd.concat([f, e.drop(columns=[c for c in e.columns if c in f.columns])], axis=1)
+    s2 = s.copy()
+    for _c in ("cmd_vn_mps", "cmd_ve_mps", "cmd_vd_mps"):  # hardware/public data has no ground-station commands
+        if _c not in s2.columns:
+            s2[_c] = 0.0
+    try:
+        e = kinematic_features(s2, CFG, f)
+        return pd.concat([f, e.drop(columns=[c for c in e.columns if c in f.columns])], axis=1)
+    except Exception:
+        return f
 
 
 def _score(s: pd.DataFrame):
@@ -126,6 +133,11 @@ def analyse_csv(text: str) -> dict:
     if bad:
         raise ValueError("CSV is missing required columns: " + ", ".join(bad) + ". Use the canonical session schema (see the sample file).")
     s = s.copy()
+    for _c in ("lock_ms", "pr_m", "cp_cycles", "cn0_dbhz", "cn0_std_dbhz",
+               "clk_bias_ns", "clk_drift_nsps",
+               "gal_lat_deg", "gal_lon_deg", "gal_alt_m"):
+        if _c not in s.columns:
+            s[_c] = float("nan")
     for c in ("session_id", "source", "attack_type"):
         if c not in s.columns:
             s[c] = "upload"
