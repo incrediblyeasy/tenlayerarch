@@ -1,0 +1,8 @@
+File          : logs/lab_spoof_test.csv
+Rows          : 3000
+Threshold     : 5.372   (persistence k=5)
+Max score     : 11.759
+Alarm epochs  : 2243
+First alarm   : t = 75.7 s
+Per-epoch time: 0.679 ms
+VERDICT       : SPOOFING SUSPECTED
