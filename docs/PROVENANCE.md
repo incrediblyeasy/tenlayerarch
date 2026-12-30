@@ -73,3 +73,12 @@ They are large (233 MB for `sim_fa2` alone) and are rebuilt deterministically fr
 The RXM-RAWX decoder, `UBXStream`, `read_serial` and the DataFlash `.bin` reader have been tested on synthetic bytes only. `io/assemble.py` turns decoded messages into detector rows (round-trip tested on synthetic frames only). A real recording will lack some simulator columns, so the model must be retrained on the available columns before real data can be scored.
 
 CODE_FIX_PLAN (2026-10-29): numbers in reports_v7/step1_imu_grade.md come from results/b1_imu_grade.json and results/b1_imu_grade_test.json (configs/b1_imu_grade.json, 1b5816f); step 3 from results/b2_checks.json (configs/b2_checks.json, 71df9a8). Simulated only.
+
+## 8. Simulator reference test (2026-12-29)
+
+`tests/test_simulator.py::test_consumer_imu_grade_is_bit_identical_to_the_previous_output` originally compared SHA-256 hashes of the output bytes. These are exact-bit checks, so any last-bit difference fails them.
+
+- **IMU output.** On x86 (numpy 2.5.3) the four exact hashes reproduce. On the Jetson (aarch64, numpy 1.26.4) the largest difference from the x86 output is 3.6e-15 on values near 10.6, which is rounding level (about machine epsilon). The test now compares against the stored x86 reference `tests/data/imu_reference.npz` with `rtol=1e-12, atol=1e-14`.
+- **Session columns.** The original hash `85e2815e40a35d16` is not reproduced even on x86, where the IMU hashes match. It gives `9c758d3ed8d865b7`. This is not a platform issue: the stored hash is stale, or the session generator changed after it was recorded. The test now compares against the x86 output, which pins current behaviour, but the discrepancy is unresolved. Check the commit history (`git_history.bundle`) before deciding whether the reference or the generator is the intended one.
+
+Reference file: `tests/data/imu_reference.npz` (arrays `out_0`..`out_3` and `session_cols`), generated on x86 with numpy 2.5.3 from the code in this archive.
