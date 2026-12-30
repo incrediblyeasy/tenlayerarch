@@ -1,0 +1,15 @@
+{
+  "primary": "M2_ensemble_0.25",
+  "columns": "S_v3",
+  "rule": "persistence_k5",
+  "threshold": 0.9964325237500011,
+  "fit_data": "datasets/sim_v4_val",
+  "clean_data": "datasets/sim_fa_clean_999000",
+  "n_sessions": 3000,
+  "fa_events": 14,
+  "clean_hours": 41.66666666666671,
+  "fa_per_hour": 0.3359999999999997,
+  "fa_upper95": 0.5637509069240533,
+  "target_per_hour": 0.5,
+  "accept_upper_bound_le_1": true
+}
