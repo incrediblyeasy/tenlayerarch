@@ -1,0 +1,45 @@
+{
+  "libraries_only": {
+    "peak_mb": 142.0
+  },
+  "Nayfeh LR": {
+    "model_size_kb": 0.8,
+    "fit_seconds": 0.02,
+    "predict_ms_per_row_median": 0.0001,
+    "peak_mb_fresh_process": 127.0
+  },
+  "Nayfeh DT": {
+    "model_size_kb": 1.4,
+    "fit_seconds": 0.01,
+    "predict_ms_per_row_median": 0.00014,
+    "peak_mb_fresh_process": 124.7
+  },
+  "Gormus XGB": {
+    "model_size_kb": 73.2,
+    "fit_seconds": 0.17,
+    "predict_ms_per_row_median": 0.00064,
+    "peak_mb_fresh_process": 223.7
+  },
+  "Ours LGBM": {
+    "model_size_kb": 146.2,
+    "fit_seconds": 0.18,
+    "predict_ms_per_row_median": 0.00407,
+    "peak_mb_fresh_process": 127.4
+  },
+  "test_rows": 3564,
+  "features": [
+    "s_variance_m_s",
+    "c_variance_rad",
+    "epv",
+    "hdop",
+    "vdop",
+    "noise_per_ms",
+    "jamming_indicator",
+    "vel_m_s",
+    "vel_n_m_s",
+    "vel_e_m_s",
+    "vel_d_m_s",
+    "cog_rad",
+    "satellites_used"
+  ]
+}

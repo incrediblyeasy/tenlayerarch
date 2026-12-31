@@ -79,12 +79,12 @@ def _cascade_job(args):
     return {"rows": r["rows"], "s_pos": r["s_pos"], "s_vel": r["s_vel"], "res": r["res"], "alarm": r["alarm"]}
 
 
-def cascade_stats(sessions, workers=20):
+def cascade_stats(sessions, workers=2):
     with ProcessPoolExecutor(workers) as ex:
         return list(ex.map(_cascade_job, [(s, None, True) for s in sessions], chunksize=8))
 
 
-def cascade_alarms(sessions, thr, workers=20):
+def cascade_alarms(sessions, thr, workers=2):
     t0 = time.perf_counter()
     with ProcessPoolExecutor(workers) as ex:
         res = list(ex.map(_cascade_job, [(s, thr, False) for s in sessions], chunksize=8))
