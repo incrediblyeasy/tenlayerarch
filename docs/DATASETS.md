@@ -1,7 +1,7 @@
 # Datasets (not in the archive; rebuilt from seeds)
 
 All use `configs/sim_v2.json` and the commands below. Rebuild, then check with
-`python -m ten_layer_detector.dataset_hash datasets/<name>`. Regeneration was checked to be bit-for-bit deterministic (same seed, same hash).
+`python -m ten_layer_detector.dataset_hash datasets/<name>`. Regeneration was checked to be deterministic on a single machine (same seed, same hash). Across machines the hashes can differ; see the v4 hash note below.
 
 | Name | Use | Command (after `python -m ten_layer_detector.cli --config configs/sim_v2.json generate`) | Sessions | Hash (sha256, first 16) |
 |---|---|---|---|---|
@@ -30,6 +30,9 @@ Earlier rounds: `sim_v1`, `sim_dev` (first comparison), `sim_fa` (small, 1620 se
 | `sim_v4_fahold` | clean-only false-alarm hold-out | `... --out datasets/sim_v4_fahold --seed 45000 --n-clean 750 --n-per-attack 0` | 3000 | `e3b48d0949ca9fe3` |
 | `sim_v4_test` | v4 test, opened once | `... --out datasets/sim_v4_test --seed 43000 --n-clean 1500 --n-per-attack 40` | 7120 | `f9158bccb30cca2d` |
 | `sim_v4_weaktest` | v4 weak-power test, opened once | `... --out datasets/sim_v4_weaktest --seed 44000 --n-clean 50 --n-per-attack 40 --weak` | 1320 | `dae37c57d9a1add9` |
+| `sim_fa_clean_999000` | clean-only false-alarm check of the locked detector (2026-12-30); not for tuning or threshold choice | `python -m ten_layer_detector.world_v4 --out datasets/sim_fa_clean_999000 --seed 999000 --n-clean 750 --n-per-attack 0` | 3000 | `bbdc4e226ab91098` (Jetson, aarch64); `e7b1c6b347f57384` (x86_64) |
+
+**Hash note (2026-12-31).** The `sim_v4_val` hash above was recorded in an earlier environment and is not reproduced on either machine it was regenerated on. The other v4 hashes have not been rechecked on this machine. Regenerating `sim_v4_val` with the commands above gave `686fa7e92f51f9da` on x86_64 and `c95e3460bd0db2c5` on aarch64 (Jetson, numpy 1.26.4, scipy 1.13.1). Each machine reproduces its own hash on rerun. The calibrated persistence k=5 threshold of the locked model matches to 16 digits on both machines (0.9964325237500011), so the platform difference does not change the threshold. The arrays themselves have not been compared element by element across machines.
 | `sim_v5_cal` | v5 false-alarm fix: threshold calibration (clean only) | `python -m ten_layer_detector.world_v4 --out datasets/sim_v5_cal --seed 51000 --n-clean 1500 --n-per-attack 0` | 6000 | `c6dd390c46f5e15f` |
 | `sim_v5_val` | v5 fix choice (validation) | `... --out datasets/sim_v5_val --seed 52000 --n-clean 1000 --n-per-attack 30` | 4840 | `618db6d845eda8bf` |
 
